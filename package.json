@@ -1,5 +1,5 @@
 {
-  "name": "contestlab",
+  "name": "codeforge",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,13 +12,25 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:seed": "tsx --conditions=react-server prisma/seed.ts",
+    "test": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "content:build": "python content/build_problems.py",
+    "content:verify": "tsx scripts/verify-content.ts"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.104.5",
+    "bcryptjs": "^3.0.3",
+    "cheerio": "^1.2.0",
+    "fflate": "^0.8.4",
+    "katex": "^0.19.1",
     "lucide-react": "^1.61.0",
     "monaco-editor": "0.57.0",
     "next": "16.4.2",
@@ -26,23 +38,39 @@
     "prisma": "^7.10.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
     "recharts": "^3.10.1",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "sanitize-html": "^2.18.2",
+    "server-only": "^0.0.1",
+    "turndown": "^7.2.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "^4",
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
+    "@types/turndown": "^5.0.6",
     "eslint": "^9",
     "eslint-config-next": "16.4.2",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "prisma@7.10.1": true,
     "@prisma/engines@7.10.1": true,
     "unrs-resolver@1.12.2": true
+  },
+  "prisma": {
+    "seed": "tsx --conditions=react-server prisma/seed.ts"
   }
 }

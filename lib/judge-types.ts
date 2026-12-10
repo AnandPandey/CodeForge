@@ -3,7 +3,7 @@ import type { Language, SubmissionKind, SubmissionStatus } from "@/app/generated
 /**
  * One test's outcome as stored in Submission.results and sent to the client.
  * Hidden tests carry only status and resource usage: never input, expected or
- * actual output.
+ * actual output, or anything the program printed.
  */
 export type TestResult = {
   index: number;
@@ -14,6 +14,8 @@ export type TestResult = {
   input?: string;
   expectedOutput?: string;
   actualOutput?: string;
+  /** FUNCTION mode: what the user's code printed itself (debug output). */
+  stdout?: string;
   stderr?: string;
 };
 

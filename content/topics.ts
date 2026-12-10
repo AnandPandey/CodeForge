@@ -1,0 +1,20 @@
+/** The DSA roadmap. Descriptions are original; prerequisites define the roadmap graph. */
+export const TOPICS = [
+  { slug: "arrays-hashing", name: "Arrays & Hashing", prerequisites: [], description: "Index arithmetic, counting, and hash maps/sets for O(1) lookups. The foundation for almost everything else." },
+  { slug: "two-pointers", name: "Two Pointers", prerequisites: ["arrays-hashing"], description: "Walk a sequence from both ends (or at two speeds) to replace nested loops with one pass." },
+  { slug: "stack", name: "Stack", prerequisites: ["arrays-hashing"], description: "Last-in, first-out processing: matching brackets, expression evaluation and monotonic stacks." },
+  { slug: "sliding-window", name: "Sliding Window", prerequisites: ["two-pointers"], description: "Maintain a window over a sequence and update it incrementally as it moves." },
+  { slug: "binary-search", name: "Binary Search", prerequisites: ["two-pointers"], description: "Halve the search space each step — on sorted data, or on the answer itself when a predicate is monotone." },
+  { slug: "linked-list", name: "Linked List", prerequisites: ["two-pointers"], description: "Pointer manipulation: reversal, merging, cycle detection and dummy heads." },
+  { slug: "trees", name: "Trees", prerequisites: ["binary-search", "linked-list"], description: "Recursive structure, DFS and BFS traversals, depth, diameter and parent/child relationships." },
+  { slug: "tries", name: "Tries", prerequisites: ["trees"], description: "Prefix trees for fast prefix queries over many strings." },
+  { slug: "heap", name: "Heap / Priority Queue", prerequisites: ["trees"], description: "Repeatedly extract the minimum or maximum: top-k, k-way merge and scheduling." },
+  { slug: "backtracking", name: "Backtracking", prerequisites: ["trees"], description: "Systematically explore choices, undoing them on the way back: subsets, permutations, puzzles." },
+  { slug: "graphs", name: "Graphs", prerequisites: ["backtracking"], description: "BFS/DFS on grids and adjacency lists, connected components and topological order." },
+  { slug: "dynamic-programming", name: "Dynamic Programming", prerequisites: ["backtracking"], description: "Break a problem into overlapping subproblems and reuse their answers — 1-D and 2-D tables." },
+  { slug: "intervals", name: "Intervals", prerequisites: ["heap"], description: "Sort by endpoints and sweep: merging, overlap counting and scheduling." },
+  { slug: "greedy", name: "Greedy", prerequisites: ["heap"], description: "Make the locally best choice and prove it never hurts." },
+  { slug: "advanced-graphs", name: "Advanced Graphs", prerequisites: ["graphs", "heap"], description: "Weighted shortest paths (Dijkstra), minimum spanning trees and union-find." },
+  { slug: "bit-manipulation", name: "Bit Manipulation", prerequisites: ["dynamic-programming"], description: "XOR tricks, masks and bit counting." },
+  { slug: "math-geometry", name: "Math & Geometry", prerequisites: ["graphs", "dynamic-programming"], description: "Matrices, number theory and exact geometric reasoning with integers." },
+] as const;

@@ -110,7 +110,7 @@ export function SignatureEditor({
         </Button>
       </div>
       <p className="text-xs text-ink-muted">
-        Supported types: {FUNCTION_TYPES.join(", ")}. Anything else (trees, graphs, custom classes, 2-D arrays)
+        Supported types: {FUNCTION_TYPES.join(", ")}. Anything else (trees, graphs, custom classes)
         should be a standard input/output problem.
       </p>
     </div>

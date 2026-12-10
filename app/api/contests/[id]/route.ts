@@ -1,29 +1,25 @@
-import { ApiError, json, notFound, parseBody, route } from "@/lib/api";
+import { ApiError, json, parseBody, route } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
-import { byIdOrSlug, problemSummarySelect, serializeProblemSummary } from "@/lib/problems";
+import { getCurrentUser, requireUser } from "@/lib/auth";
+import { requireEditableContest, requireVisibleContest } from "@/lib/access";
+import { getContest } from "@/lib/contests";
 import { contestUpdateSchema } from "@/lib/validation";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-async function requireContest(key: string) {
-  const contest = await prisma.contest.findFirst({ where: byIdOrSlug(key) });
-  if (!contest) throw notFound("Contest");
-  return contest;
-}
-
 export const GET = route<Ctx>(async (_req, { params }) => {
-  const contest = await requireContest((await params).id);
-  const problems = await prisma.problem.findMany({
-    where: { contestId: contest.id },
-    orderBy: [{ order: "asc" }, { label: "asc" }, { createdAt: "asc" }],
-    select: problemSummarySelect,
-  });
-  return json({ contest: { ...contest, problems: problems.map(serializeProblemSummary) } });
+  const viewer = await getCurrentUser();
+  const contest = await getContest(viewer, (await requireVisibleContest(viewer, (await params).id)).id);
+  return json({ contest });
 });
 
 export const PATCH = route<Ctx>(async (req, { params }) => {
-  const existing = await requireContest((await params).id);
-  const data = await parseBody(req, contestUpdateSchema);
+  const user = await requireUser();
+  const existing = await requireEditableContest(user, (await params).id);
+  const { confirmRights, ...data } = await parseBody(req, contestUpdateSchema);
+  if (data.visibility === "PUBLIC" && user.role !== "ADMIN" && !confirmRights) {
+    throw new ApiError(400, "rights_required", "Confirm you have permission to share this content publicly");
+  }
   const startTime = data.startTime !== undefined ? data.startTime : existing.startTime;
   const endTime = data.endTime !== undefined ? data.endTime : existing.endTime;
   if (startTime && endTime && endTime < startTime) {
@@ -35,7 +31,8 @@ export const PATCH = route<Ctx>(async (req, { params }) => {
 
 /** Deletes the contest and, via cascade, its problems, test cases, submissions and progress. */
 export const DELETE = route<Ctx>(async (_req, { params }) => {
-  const existing = await requireContest((await params).id);
+  const user = await requireUser();
+  const existing = await requireEditableContest(user, (await params).id);
   const problemsDeleted = await prisma.problem.count({ where: { contestId: existing.id } });
   await prisma.contest.delete({ where: { id: existing.id } });
   return json({ deleted: true, problemsDeleted });

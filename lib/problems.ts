@@ -1,69 +1,91 @@
 import { prisma } from "@/lib/prisma";
-import { notFound } from "@/lib/api";
+import { byIdOrSlug, canEditProblem, visibleProblemWhere, type Viewer } from "@/lib/access";
 import type { Prisma } from "@/app/generated/prisma/client";
-import type { Difficulty } from "@/app/generated/prisma/enums";
+import type { Difficulty, ProblemSource } from "@/app/generated/prisma/enums";
 
-/** Single-user mode until auth exists. */
-export const LOCAL_USER = "local";
+export { byIdOrSlug };
 
-/** Look up by id or slug so URLs can use either. */
-export const byIdOrSlug = (key: string) => ({ OR: [{ id: key }, { slug: key }] });
+/** userId that can never match a real row; used to filter per-user relations for guests. */
+const NOBODY = "__guest__";
+const uid = (viewer: Viewer) => viewer?.id ?? NOBODY;
 
-export async function requireProblemId(key: string) {
-  const problem = await prisma.problem.findFirst({ where: byIdOrSlug(key), select: { id: true } });
-  if (!problem) throw notFound("Problem");
-  return problem.id;
-}
+const topicSelect = { topic: { select: { slug: true, name: true } } } as const;
 
-/** Fields safe to send to the client. Never includes hidden test case content. */
-export const problemDetailInclude = {
-  contest: { select: { id: true, title: true, slug: true } },
-  testCases: {
-    where: { isSample: true },
-    orderBy: [{ order: "asc" }, { createdAt: "asc" }],
-    select: { id: true, input: true, expectedOutput: true, order: true },
-  },
-  states: {
-    where: { userId: LOCAL_USER },
-    select: { solved: true, solvedAt: true, attempts: true, lastStatus: true, lastSubmittedAt: true },
-  },
-  _count: { select: { testCases: { where: { isSample: false } } } },
-} satisfies Prisma.ProblemInclude;
+/** Fields safe to send to anyone who can see the problem. Never includes hidden test content. */
+export const problemDetailInclude = (viewer: Viewer) =>
+  ({
+    contest: { select: { id: true, title: true, slug: true } },
+    topics: { select: topicSelect },
+    testCases: {
+      where: { isSample: true },
+      orderBy: [{ order: "asc" }, { createdAt: "asc" }],
+      select: { id: true, input: true, expectedOutput: true, order: true },
+    },
+    states: {
+      where: { userId: uid(viewer) },
+      select: { solved: true, solvedAt: true, attempts: true, lastStatus: true, lastSubmittedAt: true },
+    },
+    bookmarks: { where: { userId: uid(viewer) }, select: { createdAt: true } },
+    _count: { select: { testCases: { where: { isSample: false } } } },
+  }) satisfies Prisma.ProblemInclude;
 
-type ProblemDetailRow = Prisma.ProblemGetPayload<{ include: typeof problemDetailInclude }>;
+type ProblemDetailRow = Prisma.ProblemGetPayload<{ include: ReturnType<typeof problemDetailInclude> }>;
 
-export function serializeProblemDetail(p: ProblemDetailRow) {
-  const { testCases, states, _count, ...rest } = p;
+export function serializeProblemDetail(p: ProblemDetailRow, viewer: Viewer) {
+  // Strip private fields: reference solution and the raw uploaded HTML.
+  const { testCases, states, bookmarks, _count, topics, referenceCode, referenceLanguage, originalHtml, ...rest } = p;
+  void referenceCode;
+  void originalHtml;
   return {
     ...rest,
+    topics: topics.map((t) => t.topic),
     sampleTestCases: testCases,
     hiddenTestCount: _count.testCases,
+    hasReference: Boolean(referenceLanguage),
     state: states[0] ?? null,
+    bookmarked: bookmarks.length > 0,
+    canEdit: canEditProblem(viewer, p),
   };
 }
 
-export const problemSummarySelect = {
-  id: true,
-  slug: true,
-  title: true,
-  label: true,
-  order: true,
-  difficulty: true,
-  mode: true,
-  topics: true,
-  contestId: true,
-  createdAt: true,
-  contest: { select: { id: true, title: true, slug: true } },
-  states: {
-    where: { userId: LOCAL_USER },
-    select: { solved: true, attempts: true, lastStatus: true, lastSubmittedAt: true },
-  },
-} satisfies Prisma.ProblemSelect;
+export type ProblemDetail = ReturnType<typeof serializeProblemDetail>;
 
-type ProblemSummaryRow = Prisma.ProblemGetPayload<{ select: typeof problemSummarySelect }>;
+export const problemSummarySelect = (viewer: Viewer) =>
+  ({
+    id: true,
+    slug: true,
+    title: true,
+    label: true,
+    order: true,
+    difficulty: true,
+    mode: true,
+    source: true,
+    visibility: true,
+    isDraft: true,
+    tags: true,
+    ownerId: true,
+    contestId: true,
+    createdAt: true,
+    topics: { select: topicSelect },
+    contest: { select: { id: true, title: true, slug: true } },
+    states: {
+      where: { userId: uid(viewer) },
+      select: { solved: true, attempts: true, lastStatus: true, lastSubmittedAt: true },
+    },
+    bookmarks: { where: { userId: uid(viewer) }, select: { createdAt: true } },
+    _count: { select: { testCases: { where: { isSample: false } } } },
+  }) satisfies Prisma.ProblemSelect;
 
-export function serializeProblemSummary({ states, ...rest }: ProblemSummaryRow) {
-  return { ...rest, state: states[0] ?? null };
+type ProblemSummaryRow = Prisma.ProblemGetPayload<{ select: ReturnType<typeof problemSummarySelect> }>;
+
+export function serializeProblemSummary({ states, bookmarks, topics, _count, ...rest }: ProblemSummaryRow) {
+  return {
+    ...rest,
+    topics: topics.map((t) => t.topic),
+    hiddenTestCount: _count.testCases,
+    state: states[0] ?? null,
+    bookmarked: bookmarks.length > 0,
+  };
 }
 
 export type ProblemSummary = ReturnType<typeof serializeProblemSummary>;
@@ -72,78 +94,157 @@ export type ProblemFilters = {
   contestId?: string;
   difficulty?: Difficulty;
   topic?: string;
+  tag?: string;
+  source?: ProblemSource | "MINE";
   status?: "solved" | "attempted" | "unattempted";
+  bookmarked?: boolean;
   q?: string;
+  sort?: "title" | "difficulty" | "newest" | "default";
+  page?: number;
+  pageSize?: number;
 };
 
-/** Problem summaries matching the filters, newest first. Shared by the API and pages. */
-export async function listProblems({ contestId, difficulty, topic, status, q }: ProblemFilters) {
-  const local = { userId: LOCAL_USER };
-  const statusFilter: Prisma.ProblemWhereInput | undefined =
-    status === "solved"
-      ? { states: { some: { ...local, solved: true } } }
-      : status === "attempted"
-        ? { states: { some: { ...local, solved: false, attempts: { gt: 0 } } } }
-        : status === "unattempted"
-          ? { states: { none: { ...local, attempts: { gt: 0 } } } }
-          : undefined;
+const DIFFICULTY_RANK: Record<Difficulty, number> = { EASY: 0, MEDIUM: 1, HARD: 2 };
 
-  const problems = await prisma.problem.findMany({
-    where: {
-      contestId,
-      difficulty,
-      topics: topic ? { has: topic } : undefined,
-      title: q ? { contains: q, mode: "insensitive" } : undefined,
-      ...statusFilter,
-    },
-    orderBy: [{ createdAt: "desc" }],
-    select: problemSummarySelect,
-  });
-  return problems.map(serializeProblemSummary);
+export function problemFilterWhere(viewer: Viewer, f: ProblemFilters): Prisma.ProblemWhereInput {
+  const me = { userId: uid(viewer) };
+  const and: Prisma.ProblemWhereInput[] = [visibleProblemWhere(viewer)];
+  if (f.contestId) and.push({ contestId: f.contestId });
+  if (f.difficulty) and.push({ difficulty: f.difficulty });
+  if (f.topic) and.push({ topics: { some: { topic: { slug: f.topic } } } });
+  if (f.tag) and.push({ tags: { has: f.tag } });
+  if (f.source === "MINE") and.push({ ownerId: uid(viewer) });
+  else if (f.source) and.push({ source: f.source });
+  if (f.bookmarked) and.push({ bookmarks: { some: me } });
+  if (f.status === "solved") and.push({ states: { some: { ...me, solved: true } } });
+  if (f.status === "attempted") and.push({ states: { some: { ...me, solved: false, attempts: { gt: 0 } } } });
+  if (f.status === "unattempted") and.push({ states: { none: { ...me, attempts: { gt: 0 } } } });
+  if (f.q) {
+    const q = f.q.trim();
+    and.push({
+      OR: [
+        { title: { contains: q, mode: "insensitive" } },
+        { tags: { has: q.toLowerCase() } },
+        { topics: { some: { topic: { name: { contains: q, mode: "insensitive" } } } } },
+      ],
+    });
+  }
+  return { AND: and };
 }
 
-/** Public problem view (sample tests only) plus the user's saved code, for the workspace. */
-export async function getWorkspaceData(key: string) {
-  const problem = await prisma.problem.findFirst({ where: byIdOrSlug(key), include: problemDetailInclude });
-  if (!problem) return null;
-  const state = await prisma.userProblemState.findUnique({
-    where: { userId_problemId: { userId: LOCAL_USER, problemId: problem.id } },
-    select: { savedCode: true },
+/** Problem summaries matching the filters, paginated. Shared by the API and pages. */
+export async function listProblems(viewer: Viewer, f: ProblemFilters) {
+  const where = problemFilterWhere(viewer, f);
+  const pageSize = Math.min(Math.max(f.pageSize ?? 50, 1), 200);
+  const page = Math.max(f.page ?? 1, 1);
+  const orderBy: Prisma.ProblemOrderByWithRelationInput[] =
+    f.sort === "title"
+      ? [{ title: "asc" }]
+      : f.sort === "newest"
+        ? [{ createdAt: "desc" }]
+        : f.sort === "difficulty"
+          ? [{ difficulty: "asc" }, { title: "asc" }]
+          : [{ source: "asc" }, { order: "asc" }, { createdAt: "asc" }];
+  const [total, rows] = await Promise.all([
+    prisma.problem.count({ where }),
+    prisma.problem.findMany({
+      where,
+      orderBy,
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+      select: problemSummarySelect(viewer),
+    }),
+  ]);
+  let problems = rows.map(serializeProblemSummary);
+  // Postgres sorts enums by declaration order (EASY < MEDIUM < HARD) already; keep stable for clarity.
+  if (f.sort === "difficulty") problems = problems.sort((a, b) => DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty]);
+  return { problems, total, page, pageSize, pageCount: Math.max(1, Math.ceil(total / pageSize)) };
+}
+
+/** Public problem view (sample tests only) plus the user's saved code and note, for the workspace. */
+export async function getWorkspaceData(viewer: Viewer, key: string) {
+  const problem = await prisma.problem.findFirst({
+    where: { AND: [byIdOrSlug(key), visibleProblemWhere(viewer)] },
+    include: problemDetailInclude(viewer),
   });
+  if (!problem) return null;
+  const [state, note, related] = await Promise.all([
+    viewer
+      ? prisma.userProblemState.findUnique({
+          where: { userId_problemId: { userId: viewer.id, problemId: problem.id } },
+          select: { savedCode: true },
+        })
+      : null,
+    viewer
+      ? prisma.problemNote.findUnique({
+          where: { userId_problemId: { userId: viewer.id, problemId: problem.id } },
+          select: { content: true, updatedAt: true },
+        })
+      : null,
+    problem.topics.length
+      ? prisma.problem.findMany({
+          where: {
+            AND: [
+              visibleProblemWhere(viewer),
+              { id: { not: problem.id } },
+              { topics: { some: { topic: { slug: { in: problem.topics.map((t) => t.topic.slug) } } } } },
+            ],
+          },
+          select: { slug: true, title: true, difficulty: true },
+          take: 5,
+          orderBy: { order: "asc" },
+        })
+      : [],
+  ]);
   return {
-    problem: serializeProblemDetail(problem),
+    problem: serializeProblemDetail(problem, viewer),
     savedCode: (state?.savedCode ?? {}) as Partial<Record<string, string>>,
+    note: note?.content ?? "",
+    related,
   };
 }
 
-/** Everything the problem editor needs. Hidden test cases come back as metadata only. */
+/** Everything the problem editor needs. Callers must have checked edit permission. */
 export async function getProblemForEdit(key: string) {
   const problem = await prisma.problem.findFirst({
     where: byIdOrSlug(key),
     include: {
       contest: { select: { id: true, title: true, slug: true } },
+      topics: { select: topicSelect },
       testCases: { orderBy: [{ isSample: "desc" }, { order: "asc" }, { createdAt: "asc" }] },
     },
   });
   if (!problem) return null;
-  const { testCases, ...rest } = problem;
-  return { ...rest, testCases: testCases.map(serializeTestCase) };
+  const { testCases, topics, ...rest } = problem;
+  return { ...rest, topics: topics.map((t) => t.topic.slug), testCases: testCases.map(serializeTestCaseForOwner) };
 }
 
-/** Hidden cases expose only metadata; their input/output stays on the server. */
-export function serializeTestCase(tc: {
+const MAX_INLINE_TEST_BYTES = 64 * 1024;
+
+/**
+ * Test cases as shown to the problem's owner/admin in the editor. Hidden tests
+ * are the owner's own data, so they are shown — but large ones only as sizes.
+ * This is never used for public endpoints.
+ */
+export function serializeTestCaseForOwner(tc: {
   id: string;
   input: string;
   expectedOutput: string;
   isSample: boolean;
   order: number;
 }) {
-  if (tc.isSample) return tc;
+  const inputBytes = Buffer.byteLength(tc.input);
+  const outputBytes = Buffer.byteLength(tc.expectedOutput);
+  const large = inputBytes + outputBytes > MAX_INLINE_TEST_BYTES;
   return {
     id: tc.id,
-    isSample: false,
+    isSample: tc.isSample,
     order: tc.order,
-    inputBytes: Buffer.byteLength(tc.input),
-    outputBytes: Buffer.byteLength(tc.expectedOutput),
+    inputBytes,
+    outputBytes,
+    input: large ? null : tc.input,
+    expectedOutput: large ? null : tc.expectedOutput,
   };
 }
+
+export type OwnerTestCase = ReturnType<typeof serializeTestCaseForOwner>;

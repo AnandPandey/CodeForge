@@ -1,0 +1,5 @@
+{
+  "note": "Local development test accounts used for manual and E2E testing. Local dev only — never real credentials.",
+  "admin": { "email": "admin@codeforge.local", "password": "dev-admin-pass-1234" },
+  "user": { "email": "student@codeforge.local", "password": "dev-student-pass-1234" }
+}
