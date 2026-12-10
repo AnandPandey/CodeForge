@@ -1,30 +1,14 @@
 import Link from "next/link";
-import { Clock, Cpu, Pencil } from "lucide-react";
+import { Clock, Cpu, ExternalLink, Pencil, TriangleAlert } from "lucide-react";
 import type { FunctionSpec } from "@/lib/templates";
-import type { ProblemMode, Difficulty, SubmissionStatus } from "@/app/generated/prisma/enums";
+import type { ProblemDetail } from "@/lib/problems";
+import type { Difficulty } from "@/app/generated/prisma/enums";
 import { DifficultyBadge } from "@/components/ui/difficulty-badge";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { Markdown } from "@/components/markdown";
+import { BookmarkButton } from "@/components/problems/bookmark-button";
 
 type Example = { input: string; output: string; explanation?: string };
-
-export type StatementProblem = {
-  slug: string;
-  title: string;
-  label: string | null;
-  difficulty: Difficulty;
-  mode: ProblemMode;
-  topics: string[];
-  statement: string;
-  inputFormat: string | null;
-  outputFormat: string | null;
-  constraints: string | null;
-  examples: unknown;
-  functionSpec: unknown;
-  timeLimitMs: number;
-  memoryLimitKb: number;
-  contest: { title: string; slug: string } | null;
-  state: { solved: boolean; lastStatus: SubmissionStatus | null } | null;
-};
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -35,13 +19,19 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-const pre =
-  "overflow-x-auto rounded-md border border-line bg-surface p-3 font-mono text-[13px] leading-relaxed whitespace-pre-wrap text-ink-2";
+const pre = "overflow-x-auto rounded-md border border-line bg-surface p-3 font-mono text-[13px] leading-relaxed whitespace-pre-wrap text-ink-2";
 
-export function ProblemStatement({ problem }: { problem: StatementProblem }) {
+export function ProblemStatement({
+  problem,
+  signedIn,
+  related,
+}: {
+  problem: ProblemDetail;
+  signedIn: boolean;
+  related: { slug: string; title: string; difficulty: Difficulty }[];
+}) {
   const examples = (problem.examples as Example[]) ?? [];
   const spec = problem.functionSpec as FunctionSpec | null;
-
   return (
     <article className="space-y-6 p-5">
       <header className="space-y-3">
@@ -50,67 +40,65 @@ export function ProblemStatement({ problem }: { problem: StatementProblem }) {
             {problem.label && <span className="mr-2 text-ink-muted">{problem.label}.</span>}
             {problem.title}
           </h1>
-          <Link
-            href={`/problems/${problem.slug}/edit`}
-            className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs text-ink-muted hover:bg-surface-2 hover:text-ink"
-          >
-            <Pencil className="size-3.5" aria-hidden />
-            Edit
-          </Link>
+          <div className="flex shrink-0 items-center gap-1">
+            {signedIn && <BookmarkButton problemId={problem.id} initial={problem.bookmarked} size="md" />}
+            {problem.canEdit && (
+              <Link href={`/problems/${problem.slug}/edit`} className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs text-ink-muted hover:bg-surface-2 hover:text-ink">
+                <Pencil className="size-3.5" aria-hidden /> Edit
+              </Link>
+            )}
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-muted">
           <DifficultyBadge difficulty={problem.difficulty} />
-          {problem.state?.solved ? (
-            <StatusBadge status="ACCEPTED" />
-          ) : (
-            problem.state?.lastStatus && <StatusBadge status={problem.state.lastStatus} />
-          )}
-          <span className="inline-flex items-center gap-1">
-            <Clock className="size-3.5" aria-hidden /> {problem.timeLimitMs} ms
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Cpu className="size-3.5" aria-hidden /> {Math.round(problem.memoryLimitKb / 1024)} MB
-          </span>
-          {problem.contest && (
-            <Link href={`/contests/${problem.contest.slug}`} className="hover:text-ink-2">
-              {problem.contest.title}
-            </Link>
+          {problem.state?.solved ? <StatusBadge status="ACCEPTED" /> : problem.state?.lastStatus && <StatusBadge status={problem.state.lastStatus} />}
+          <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden /> {problem.timeLimitMs} ms</span>
+          <span className="inline-flex items-center gap-1"><Cpu className="size-3.5" aria-hidden /> {Math.round(problem.memoryLimitKb / 1024)} MB</span>
+          {problem.contest && <Link href={`/contests/${problem.contest.slug}`} className="hover:text-ink-2">{problem.contest.title}</Link>}
+          {problem.externalUrl && (
+            <a href={problem.externalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink-2">
+              <ExternalLink className="size-3.5" aria-hidden /> Source
+            </a>
           )}
         </div>
-        {problem.topics.length > 0 && (
+        {(problem.topics.length > 0 || problem.tags.length > 0) && (
           <div className="flex flex-wrap gap-1">
             {problem.topics.map((t) => (
-              <span key={t} className="rounded bg-surface-2 px-1.5 py-0.5 text-xs text-ink-2">
-                {t}
-              </span>
+              <Link key={t.slug} href={`/roadmap/${t.slug}`} className="rounded bg-surface-2 px-1.5 py-0.5 text-xs text-ink-2 hover:text-ink">{t.name}</Link>
+            ))}
+            {problem.tags.map((t) => (
+              <Link key={t} href={`/problems?tag=${encodeURIComponent(t)}`} className="rounded border border-line px-1.5 py-0.5 text-xs text-ink-muted hover:text-ink">{t}</Link>
             ))}
           </div>
         )}
       </header>
 
-      <div className="text-sm leading-relaxed whitespace-pre-wrap text-ink-2">{problem.statement}</div>
+      {problem.hiddenTestCount === 0 && (
+        <div className="flex gap-2.5 rounded-lg border border-warning/40 bg-warning/5 p-3 text-xs text-ink-2">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
+          <p>
+            Only sample tests are configured for this problem, so submissions are checked against the samples only and cannot be
+            officially accepted. CodeForge cannot guarantee correctness without the official judge tests.
+            {problem.canEdit && <> <Link href={`/problems/${problem.slug}/edit#tests`} className="text-accent underline">Add hidden tests</Link>.</>}
+          </p>
+        </div>
+      )}
+
+      <Markdown>{problem.statement}</Markdown>
 
       {problem.mode === "FUNCTION" && spec && (
         <Section title="Function">
           <p className="text-xs text-ink-muted">
-            Implement this function. Input parsing and output are handled for you.
+            Implement <code className="font-mono">Solution.{spec.name}</code>. Input parsing and output are handled for you; tests give one
+            argument per line in JSON notation.
           </p>
           <pre className={pre}>
             {spec.name}({spec.params.map((p) => `${p.name}: ${p.type}`).join(", ")}) → {spec.returnType}
           </pre>
         </Section>
       )}
-
-      {problem.inputFormat && (
-        <Section title="Input">
-          <p className="text-sm whitespace-pre-wrap text-ink-2">{problem.inputFormat}</p>
-        </Section>
-      )}
-      {problem.outputFormat && (
-        <Section title="Output">
-          <p className="text-sm whitespace-pre-wrap text-ink-2">{problem.outputFormat}</p>
-        </Section>
-      )}
+      {problem.inputFormat && <Section title="Input"><Markdown>{problem.inputFormat}</Markdown></Section>}
+      {problem.outputFormat && <Section title="Output"><Markdown>{problem.outputFormat}</Markdown></Section>}
 
       {examples.map((ex, i) => (
         <Section key={i} title={`Example ${i + 1}`}>
@@ -124,20 +112,57 @@ export function ProblemStatement({ problem }: { problem: StatementProblem }) {
               <pre className={pre}>{ex.output}</pre>
             </div>
             {ex.explanation && (
-              <p className="text-sm whitespace-pre-wrap text-ink-2">
-                <span className="text-ink-muted">Explanation: </span>
-                {ex.explanation}
-              </p>
+              <div className="text-sm text-ink-2">
+                <span className="text-xs text-ink-muted">Explanation</span>
+                <Markdown>{ex.explanation}</Markdown>
+              </div>
             )}
           </div>
         </Section>
       ))}
 
-      {problem.constraints && (
-        <Section title="Constraints">
-          <pre className={pre}>{problem.constraints}</pre>
+      {problem.constraints && <Section title="Constraints"><Markdown>{problem.constraints}</Markdown></Section>}
+
+      {related.length > 0 && (
+        <Section title="Related problems">
+          <ul className="space-y-1.5">
+            {related.map((r) => (
+              <li key={r.slug} className="flex items-center justify-between gap-3 text-sm">
+                <Link href={`/problems/${r.slug}`} className="text-ink-2 hover:text-accent">{r.title}</Link>
+                <DifficultyBadge difficulty={r.difficulty} />
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
+      {problem.attribution && <p className="border-t border-line pt-4 text-xs text-ink-muted">{problem.attribution}</p>}
     </article>
+  );
+}
+
+export function EditorialPanel({ hints, editorial }: { hints: string[]; editorial: string | null }) {
+  return (
+    <div className="space-y-6 p-5">
+      {hints.length > 0 && (
+        <Section title="Hints">
+          <div className="space-y-2">
+            {hints.map((h, i) => (
+              <details key={i} className="rounded-lg border border-line px-3 py-2">
+                <summary className="cursor-pointer text-sm text-ink-2">Hint {i + 1}</summary>
+                <div className="pt-2"><Markdown>{h}</Markdown></div>
+              </details>
+            ))}
+          </div>
+        </Section>
+      )}
+      {editorial && (
+        <Section title="Editorial">
+          <details className="rounded-lg border border-line px-3 py-2">
+            <summary className="cursor-pointer text-sm text-ink-2">Reveal the approach</summary>
+            <div className="pt-2"><Markdown>{editorial}</Markdown></div>
+          </details>
+        </Section>
+      )}
+    </div>
   );
 }

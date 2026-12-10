@@ -1,4 +1,8 @@
-// ContestLab schema. Learn more: https://pris.ly/d/prisma-schema
+// CodeForge schema. Learn more: https://pris.ly/d/prisma-schema
+//
+// One unified judge model: curated DSA problems and user-imported contest
+// problems are both rows in Problem (distinguished by `source`), share TestCase
+// and Submission, and are judged by the same execution service.
 
 generator client {
   provider = "prisma-client"
@@ -9,95 +13,248 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  USER
+  ADMIN
+}
+
 enum Difficulty {
   EASY
   MEDIUM
   HARD
 }
 
+/// FUNCTION problems wrap the user's Solution class in a generated I/O driver;
+/// STDIN_STDOUT problems are full programs (typical for contest problems).
 enum ProblemMode {
   FUNCTION
   STDIN_STDOUT
 }
 
+enum ProblemSource {
+  CURATED
+  CUSTOM
+}
+
+enum Visibility {
+  PRIVATE
+  PUBLIC
+}
+
 enum Language {
   JAVA
   PYTHON
-  C
   CPP
+  JAVASCRIPT
+}
+
+/// How program output is compared with the expected output.
+enum Checker {
+  /// Compare line by line, ignoring trailing whitespace and trailing blank lines.
+  LINES
+  /// Compare whitespace-separated tokens.
+  TOKENS
+  /// Tokens, numbers compared with 1e-6 absolute/relative tolerance.
+  FLOAT
 }
 
 enum SubmissionStatus {
   PENDING
   RUNNING
   ACCEPTED
+  /// All configured tests passed but the problem has no hidden tests: not an official verdict.
+  PASSED_SAMPLES
   WRONG_ANSWER
   COMPILATION_ERROR
   RUNTIME_ERROR
   TIME_LIMIT_EXCEEDED
   MEMORY_LIMIT_EXCEEDED
+  OUTPUT_LIMIT_EXCEEDED
   INTERNAL_ERROR
 }
 
-/// RUN executes sample tests only; SUBMIT executes every test and can mark a problem solved.
+/// RUN executes sample (or custom) tests only; SUBMIT executes every test and can mark a problem solved.
 enum SubmissionKind {
   RUN
   SUBMIT
 }
 
+enum TokenType {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+// ---------------------------------------------------------------------------
+// Users & auth
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  /// Supabase Auth user id when AUTH_PROVIDER=supabase.
+  authId        String?   @unique
+  /// bcrypt hash when AUTH_PROVIDER=local. Never selected outside lib/auth.
+  passwordHash  String?
+  name          String?
+  username      String?   @unique
+  bio           String?
+  role          Role      @default(USER)
+  emailVerified DateTime?
+  preferredLanguage Language @default(PYTHON)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sessions    Session[]
+  tokens      AuthToken[]
+  submissions Submission[]
+  states      UserProblemState[]
+  bookmarks   Bookmark[]
+  notes       ProblemNote[]
+  contests    Contest[]
+  problems    Problem[]          @relation("ProblemOwner")
+  plans       StudyPlan[]
+  planChecks  StudyPlanCheck[]
+}
+
+model Session {
+  /// SHA-256 of the cookie token; the raw token is never stored.
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model AuthToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      TokenType
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, type])
+}
+
+// ---------------------------------------------------------------------------
+// Content
+// ---------------------------------------------------------------------------
+
+model Topic {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  description   String
+  order         Int      @default(0)
+  /// Slugs of topics that should be learned first.
+  prerequisites String[] @default([])
+
+  problems ProblemTopic[]
+}
+
+model ProblemTopic {
+  problemId String
+  topicId   String
+  problem   Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  topic     Topic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([problemId, topicId])
+  @@index([topicId])
+}
+
+/// A custom/university contest archive entry. Owned by a user.
 model Contest {
-  id          String    @id @default(cuid())
+  id          String     @id @default(cuid())
   title       String
-  slug        String    @unique
+  slug        String     @unique
+  university  String?
+  year        Int?
+  round       String?
   platform    String?
   url         String?
   description String?
   startTime   DateTime?
   endTime     DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  ownerId     String?
+  owner       User?      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  visibility  Visibility @default(PRIVATE)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
 
   problems Problem[]
+
+  @@index([ownerId])
+  @@index([visibility])
 }
 
 model Problem {
   id        String   @id @default(cuid())
-  /// Deleting a contest deletes its problems (and, transitively, their tests, submissions and state).
   contestId String?
   contest   Contest? @relation(fields: [contestId], references: [id], onDelete: Cascade)
   /// Position label inside the contest, e.g. "A", "B1".
   label     String?
   order     Int      @default(0)
 
+  source     ProblemSource @default(CUSTOM)
+  /// Null for platform (curated) problems.
+  ownerId    String?
+  owner      User?         @relation("ProblemOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  visibility Visibility    @default(PRIVATE)
+  /// Drafts are visible only to their owner (and admins).
+  isDraft    Boolean       @default(false)
+
   title        String
   slug         String      @unique
   difficulty   Difficulty  @default(MEDIUM)
   mode         ProblemMode @default(STDIN_STDOUT)
-  topics       String[]    @default([])
+  /// Free-form tags (e.g. "hash-map", "prefix-sum"). Roadmap topics use ProblemTopic.
+  tags         String[]    @default([])
   statement    String
   inputFormat  String?
   outputFormat String?
   constraints  String?
+  hints        String[]    @default([])
+  editorial    String?
   /// Displayed examples: [{ input, output, explanation? }]
   examples     Json        @default("[]")
+  externalUrl  String?
+  attribution  String?
 
   /// FUNCTION mode only: { name, params: [{ name, type }], returnType }.
   functionSpec     Json?
   /// Starter code keyed by Language, e.g. { "PYTHON": "...", "JAVA": "..." }.
   starterTemplates Json  @default("{}")
 
-  timeLimitMs   Int @default(2000)
-  memoryLimitKb Int @default(262144)
+  checker       Checker @default(LINES)
+  timeLimitMs   Int     @default(2000)
+  memoryLimitKb Int     @default(262144)
+
+  /// Trusted reference solution (owner/admin only). Used to generate/verify expected outputs.
+  referenceLanguage Language?
+  referenceCode     String?
+
+  /// Original uploaded HTML, kept as a private attachment for the owner. Never rendered unsanitized.
+  originalHtml String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  topics      ProblemTopic[]
   testCases   TestCase[]
   submissions Submission[]
   states      UserProblemState[]
+  bookmarks   Bookmark[]
+  notes       ProblemNote[]
+  planItems   StudyPlanItem[]
 
   @@index([contestId, order])
   @@index([difficulty])
+  @@index([source, visibility])
+  @@index([ownerId])
 }
 
 model TestCase {
@@ -115,8 +272,14 @@ model TestCase {
   @@index([problemId, isSample, order])
 }
 
+// ---------------------------------------------------------------------------
+// Judging & progress
+// ---------------------------------------------------------------------------
+
 model Submission {
   id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   problemId String
   problem   Problem          @relation(fields: [problemId], references: [id], onDelete: Cascade)
   kind      SubmissionKind   @default(SUBMIT)
@@ -126,7 +289,7 @@ model Submission {
 
   passedCount   Int?
   totalCount    Int?
-  /// Max wall/CPU time and memory across test cases, as reported by the judge.
+  /// Max time and memory across test cases, as reported by the judge.
   timeMs        Int?
   memoryKb      Int?
   compileOutput String?
@@ -138,15 +301,15 @@ model Submission {
   updatedAt   DateTime  @updatedAt
   completedAt DateTime?
 
+  @@index([userId, problemId, createdAt])
+  @@index([userId, createdAt])
   @@index([problemId, createdAt])
-  @@index([createdAt])
-  @@index([status])
 }
 
 model UserProblemState {
   id        String  @id @default(cuid())
-  /// Single-user for now; kept so auth can be added without reshaping data.
-  userId    String  @default("local")
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   problemId String
   problem   Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
 
@@ -155,7 +318,7 @@ model UserProblemState {
   attempts        Int               @default(0)
   lastStatus      SubmissionStatus?
   lastSubmittedAt DateTime?
-  /// Saved editor code keyed by Language.
+  /// Saved editor drafts keyed by Language.
   savedCode       Json              @default("{}")
 
   createdAt DateTime @default(now())
@@ -163,4 +326,78 @@ model UserProblemState {
 
   @@unique([userId, problemId])
   @@index([problemId])
+}
+
+model Bookmark {
+  userId    String
+  problemId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problem   Problem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, problemId])
+  @@index([problemId])
+}
+
+model ProblemNote {
+  userId    String
+  problemId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problem   Problem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, problemId])
+  @@index([problemId])
+}
+
+// ---------------------------------------------------------------------------
+// Study plans
+// ---------------------------------------------------------------------------
+
+model StudyPlan {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  description String
+  /// Platform plans have no owner.
+  ownerId     String?
+  owner       User?      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  visibility  Visibility @default(PUBLIC)
+  order       Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  items StudyPlanItem[]
+}
+
+/// A plan entry. Links to a local problem when one exists; otherwise it is an
+/// external reference (title + URL) that users tick off manually.
+model StudyPlanItem {
+  id          String      @id @default(cuid())
+  planId      String
+  plan        StudyPlan   @relation(fields: [planId], references: [id], onDelete: Cascade)
+  order       Int
+  section     String
+  problemId   String?
+  problem     Problem?    @relation(fields: [problemId], references: [id], onDelete: SetNull)
+  title       String
+  difficulty  Difficulty
+  externalUrl String?
+
+  checks StudyPlanCheck[]
+
+  @@index([planId, order])
+  @@index([problemId])
+}
+
+model StudyPlanCheck {
+  userId    String
+  itemId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item      StudyPlanItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  createdAt DateTime      @default(now())
+
+  @@id([userId, itemId])
 }

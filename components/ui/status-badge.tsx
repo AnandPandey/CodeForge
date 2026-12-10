@@ -2,6 +2,7 @@ import {
   Ban,
   CircleAlert,
   CircleCheck,
+  CircleDashed,
   CircleX,
   LoaderCircle,
   MemoryStick,
@@ -18,11 +19,13 @@ export const STATUS_META: Record<
   PENDING: { label: "Pending", icon: LoaderCircle, color: "text-ink-muted" },
   RUNNING: { label: "Running", icon: LoaderCircle, color: "text-ink-muted" },
   ACCEPTED: { label: "Accepted", icon: CircleCheck, color: "text-good" },
+  PASSED_SAMPLES: { label: "Passed samples (unofficial)", icon: CircleDashed, color: "text-warning" },
   WRONG_ANSWER: { label: "Wrong Answer", icon: CircleX, color: "text-critical" },
   COMPILATION_ERROR: { label: "Compilation Error", icon: CircleAlert, color: "text-serious" },
   RUNTIME_ERROR: { label: "Runtime Error", icon: TriangleAlert, color: "text-critical" },
   TIME_LIMIT_EXCEEDED: { label: "Time Limit Exceeded", icon: Timer, color: "text-serious" },
   MEMORY_LIMIT_EXCEEDED: { label: "Memory Limit Exceeded", icon: MemoryStick, color: "text-serious" },
+  OUTPUT_LIMIT_EXCEEDED: { label: "Output Limit Exceeded", icon: TriangleAlert, color: "text-serious" },
   INTERNAL_ERROR: { label: "Judge Error", icon: Ban, color: "text-warning" },
 };
 

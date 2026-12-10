@@ -1,10 +1,13 @@
 import { z } from "zod";
 import {
+  Checker,
   Difficulty,
   Language,
   ProblemMode,
+  ProblemSource,
   SubmissionKind,
   SubmissionStatus,
+  Visibility,
 } from "@/app/generated/prisma/enums";
 import { FUNCTION_TYPES, MAX_CODE_BYTES } from "@/constants/languages";
 
@@ -34,6 +37,12 @@ export const languageCodeMap = z.partialRecord(languageSchema, code);
 const contestFields = {
   title: text(200),
   slug: slug.optional(),
+  university: optionalText(200),
+  year: z.number().int().min(1950).max(2100).nullish(),
+  round: optionalText(100),
+  visibility: z.enum(Visibility).optional(),
+  /** Required to make a contest public: the user confirms they may redistribute its content. */
+  confirmRights: z.boolean().optional(),
   platform: optionalText(100),
   url: z.url().max(500).nullish(),
   description: optionalText(20_000),
@@ -77,8 +86,22 @@ const problemFields = {
   slug: slug.optional(),
   difficulty: z.enum(Difficulty).optional(),
   mode: z.enum(ProblemMode).optional(),
-  topics: z.array(text(50)).max(20).optional(),
+  /** Roadmap topic slugs. */
+  topics: z.array(slug).max(10).optional(),
+  tags: z.array(z.string().trim().toLowerCase().min(1).max(40)).max(20).optional(),
   statement: text(100_000),
+  hints: z.array(z.string().trim().min(1).max(2_000)).max(10).optional(),
+  editorial: optionalText(50_000),
+  externalUrl: z.url().max(500).nullish(),
+  attribution: optionalText(500),
+  checker: z.enum(Checker).optional(),
+  visibility: z.enum(Visibility).optional(),
+  isDraft: z.boolean().optional(),
+  source: z.enum(ProblemSource).optional(),
+  confirmRights: z.boolean().optional(),
+  referenceLanguage: languageSchema.nullish(),
+  referenceCode: z.string().max(MAX_CODE_BYTES).nullish(),
+  originalHtml: z.string().max(2_000_000).nullish(),
   inputFormat: optionalText(20_000),
   outputFormat: optionalText(20_000),
   constraints: optionalText(20_000),
@@ -103,8 +126,14 @@ export const problemQuerySchema = z.object({
   contestId: id.optional(),
   difficulty: z.enum(Difficulty).optional(),
   topic: z.string().trim().max(50).optional(),
+  tag: z.string().trim().max(50).optional(),
+  source: z.enum(["CURATED", "CUSTOM", "MINE"]).optional(),
   status: z.enum(["solved", "attempted", "unattempted"]).optional(),
+  bookmarked: z.enum(["true", "false"]).transform((v) => v === "true").optional(),
   q: z.string().trim().max(100).optional(),
+  sort: z.enum(["title", "difficulty", "newest", "default"]).optional(),
+  page: z.coerce.number().int().min(1).max(10_000).optional(),
+  pageSize: z.coerce.number().int().min(1).max(200).optional(),
 });
 
 // ---------- Test cases ----------
@@ -118,7 +147,15 @@ export const testCaseCreateSchema = z.object({
 
 export const testCaseBulkCreateSchema = z.object({
   testCases: z.array(testCaseCreateSchema).min(1).max(200),
+  /** Replace all existing tests instead of appending. */
+  replace: z.boolean().optional(),
 });
+
+export const testCaseReorderSchema = z.object({ order: z.array(id).max(500) });
+
+// ---------- Notes, bookmarks, plans ----------
+
+export const noteSchema = z.object({ content: z.string().max(50_000) });
 
 export const testCaseUpdateSchema = testCaseCreateSchema.partial();
 
@@ -136,6 +173,8 @@ export const submissionCreateSchema = z.object({
   language: languageSchema,
   code: code.refine((s) => s.trim().length > 0, "Code is empty"),
   kind: z.enum(SubmissionKind).optional(),
+  /** Run only: execute against this input instead of the sample tests. */
+  customInput: z.string().max(1_000_000).nullish(),
 });
 
 export const submissionQuerySchema = z.object({

@@ -7,7 +7,7 @@ export type FunctionSpec = {
   returnType: FunctionType;
 };
 
-const JAVA: Record<FunctionType, string> = {
+export const JAVA_TYPES: Record<FunctionType, string> = {
   int: "int",
   long: "long",
   double: "double",
@@ -16,10 +16,12 @@ const JAVA: Record<FunctionType, string> = {
   "int[]": "int[]",
   "long[]": "long[]",
   "double[]": "double[]",
+  "boolean[]": "boolean[]",
   "string[]": "String[]",
+  "int[][]": "int[][]",
 };
 
-const CPP: Record<FunctionType, string> = {
+export const CPP_TYPES: Record<FunctionType, string> = {
   int: "int",
   long: "long long",
   double: "double",
@@ -28,10 +30,12 @@ const CPP: Record<FunctionType, string> = {
   "int[]": "vector<int>",
   "long[]": "vector<long long>",
   "double[]": "vector<double>",
+  "boolean[]": "vector<bool>",
   "string[]": "vector<string>",
+  "int[][]": "vector<vector<int>>",
 };
 
-const PY: Record<FunctionType, string> = {
+const PY_TYPES: Record<FunctionType, string> = {
   int: "int",
   long: "int",
   double: "float",
@@ -40,42 +44,35 @@ const PY: Record<FunctionType, string> = {
   "int[]": "List[int]",
   "long[]": "List[int]",
   "double[]": "List[float]",
+  "boolean[]": "List[bool]",
   "string[]": "List[str]",
+  "int[][]": "List[List[int]]",
 };
 
-/** C scalar / element types. Arrays are passed as pointer + `<name>Size`. */
-const C_ELEM: Record<FunctionType, string> = {
-  int: "int",
-  long: "long long",
-  double: "double",
-  boolean: "bool",
-  string: "char*",
-  "int[]": "int",
-  "long[]": "long long",
-  "double[]": "double",
-  "string[]": "char*",
+const JS_TYPES: Record<FunctionType, string> = {
+  int: "number",
+  long: "number",
+  double: "number",
+  boolean: "boolean",
+  string: "string",
+  "int[]": "number[]",
+  "long[]": "number[]",
+  "double[]": "number[]",
+  "boolean[]": "boolean[]",
+  "string[]": "string[]",
+  "int[][]": "number[][]",
 };
 
 const isArray = (t: FunctionType) => t.endsWith("[]");
 
-function cParam(name: string, type: FunctionType) {
-  if (!isArray(type)) return type === "string" ? `const char* ${name}` : `${C_ELEM[type]} ${name}`;
-  return `${C_ELEM[type]}* ${name}, int ${name}Size`;
-}
-
-/**
- * Builds a LeetCode-style stub for a FUNCTION-mode problem. Java, C++ and Python
- * use a `Solution` class; C uses a free function where arrays are passed as
- * pointer + size and array results are returned via an `int* returnSize`
- * out-parameter (the result must be heap-allocated).
- */
+/** LeetCode-style stub for a FUNCTION-mode problem: the user implements Solution.<name>. */
 export function functionStarter(spec: FunctionSpec, language: Language): string {
   const { name, params, returnType } = spec;
   switch (language) {
     case "JAVA":
       return [
         "class Solution {",
-        `    public ${JAVA[returnType]} ${name}(${params.map((p) => `${JAVA[p.type]} ${p.name}`).join(", ")}) {`,
+        `    public ${JAVA_TYPES[returnType]} ${name}(${params.map((p) => `${JAVA_TYPES[p.type]} ${p.name}`).join(", ")}) {`,
         "        ",
         "    }",
         "}",
@@ -83,13 +80,13 @@ export function functionStarter(spec: FunctionSpec, language: Language): string 
       ].join("\n");
     case "CPP": {
       const args = params.map((p) => {
-        const t = CPP[p.type];
+        const t = CPP_TYPES[p.type];
         return isArray(p.type) || p.type === "string" ? `${t}& ${p.name}` : `${t} ${p.name}`;
       });
       return [
         "class Solution {",
         "public:",
-        `    ${CPP[returnType]} ${name}(${args.join(", ")}) {`,
+        `    ${CPP_TYPES[returnType]} ${name}(${args.join(", ")}) {`,
         "        ",
         "    }",
         "};",
@@ -101,25 +98,24 @@ export function functionStarter(spec: FunctionSpec, language: Language): string 
       return [
         ...(usesList ? ["from typing import List", "", ""] : []),
         "class Solution:",
-        `    def ${name}(self${params.map((p) => `, ${p.name}: ${PY[p.type]}`).join("")}) -> ${PY[returnType]}:`,
+        `    def ${name}(self${params.map((p) => `, ${p.name}: ${PY_TYPES[p.type]}`).join("")}) -> ${PY_TYPES[returnType]}:`,
         "        pass",
         "",
       ].join("\n");
     }
-    case "C": {
-      const args = params.map((p) => cParam(p.name, p.type));
-      if (isArray(returnType)) args.push("int* returnSize");
-      const ret = isArray(returnType) ? `${C_ELEM[returnType]}*` : C_ELEM[returnType];
-      const needsBool = [...params.map((p) => p.type), returnType].some((t) => t === "boolean");
+    case "JAVASCRIPT":
       return [
-        ...(needsBool ? ["#include <stdbool.h>", ""] : []),
-        ...(isArray(returnType) ? ["// Return a malloc'd array and set *returnSize to its length.", ""] : []),
-        `${ret} ${name}(${args.join(", ")}) {`,
-        "    ",
+        "class Solution {",
+        "    /**",
+        ...params.map((p) => `     * @param {${JS_TYPES[p.type]}} ${p.name}`),
+        `     * @return {${JS_TYPES[returnType]}}`,
+        "     */",
+        `    ${name}(${params.map((p) => p.name).join(", ")}) {`,
+        "        ",
+        "    }",
         "}",
         "",
       ].join("\n");
-    }
   }
 }
 
@@ -141,6 +137,7 @@ export const STDIO_STARTERS: Record<Language, string> = {
     "import java.util.*;",
     "import java.io.*;",
     "",
+    "// The public class must be named Main.",
     "public class Main {",
     "    public static void main(String[] args) throws IOException {",
     "        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));",
@@ -149,10 +146,22 @@ export const STDIO_STARTERS: Record<Language, string> = {
     "}",
     "",
   ].join("\n"),
-  PYTHON: ["import sys", "", "def main():", "    data = sys.stdin.read().split()", "    ", "", "main()", ""].join(
-    "\n",
-  ),
-  C: ["#include <stdio.h>", "#include <stdlib.h>", "", "int main(void) {", "    ", "    return 0;", "}", ""].join(
-    "\n",
-  ),
+  PYTHON: ["import sys", "", "def main():", "    data = sys.stdin.read().split()", "    ", "", "main()", ""].join("\n"),
+  JAVASCRIPT: [
+    'const data = require("fs").readFileSync(0, "utf8").split(/\s+/).filter(Boolean);',
+    "let pos = 0;",
+    "const next = () => data[pos++];",
+    "",
+    "",
+  ].join("\n"),
 };
+
+export function starterFor(
+  problem: { mode: string; functionSpec: unknown; starterTemplates: unknown },
+  lang: Language,
+): string {
+  const authored = (problem.starterTemplates as Partial<Record<Language, string>> | null)?.[lang];
+  if (authored?.trim()) return authored;
+  const spec = problem.functionSpec as FunctionSpec | null;
+  return problem.mode === "FUNCTION" && spec ? functionStarter(spec, lang) : STDIO_STARTERS[lang];
+}

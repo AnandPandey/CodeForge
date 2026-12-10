@@ -3,7 +3,7 @@
 import Editor, { type OnMount } from "@monaco-editor/react";
 import { useEffect, useState } from "react";
 import { LoaderCircle } from "lucide-react";
-import { MONACO_THEME, setupMonaco } from "./monaco-setup";
+import { MONACO_LIGHT_THEME, MONACO_THEME, setupMonaco } from "./monaco-setup";
 
 export type EditorMount = Parameters<OnMount>;
 
@@ -17,7 +17,11 @@ export function CodeEditor({
   defaultValue,
   onChange,
   onMount,
+  theme = "dark",
+  fontSize = 14,
 }: {
+  theme?: "dark" | "light";
+  fontSize?: number;
   path: string;
   language: string;
   defaultValue: string;
@@ -61,7 +65,7 @@ export function CodeEditor({
           onChange={(e) => onChange(e.target.value)}
           spellCheck={false}
           aria-label="Code"
-          className="min-h-0 flex-1 resize-none bg-[#141413] p-3 font-mono text-[13px] text-ink focus:outline-none [tab-size:4]"
+          className="min-h-0 flex-1 resize-none bg-editor p-3 font-mono text-[13px] text-ink focus:outline-none [tab-size:4]"
         />
       </div>
     );
@@ -72,12 +76,12 @@ export function CodeEditor({
       path={path}
       language={language}
       defaultValue={defaultValue}
-      theme={MONACO_THEME}
+      theme={theme === "light" ? MONACO_LIGHT_THEME : MONACO_THEME}
       loading={loading}
       onChange={(v) => onChange(v ?? "")}
       onMount={onMount}
       options={{
-        fontSize: 14,
+        fontSize,
         fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
         minimap: { enabled: false },
         scrollBeyondLastLine: false,

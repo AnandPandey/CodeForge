@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodeForge
 
-## Getting Started
+A free, self-hostable coding practice platform in the spirit of NeetCode and LeetCode:
 
-First, run the development server:
+- a **DSA roadmap** (17 topics) and **44 original curated problems**, each with hidden judge tests;
+- a **real online judge** for **Python, Java, C++ and JavaScript**, running in a sandboxed Docker container;
+- an **importer for university contest problems**: upload `.html` / `.htm` pages (or a `.zip` with test files), review and correct what was extracted, add hidden tests, and solve them in the same workspace;
+- a Monaco **coding workspace**, study plans, a contest archive, bookmarks, notes, submissions, progress tracking, Ctrl+K search, an admin panel, and dark/light themes.
+
+Everything runs locally with Docker Compose. No paid APIs, no credit card.
+
+> The original statements are written for CodeForge. Where a problem practices the same idea as a well-known public problem, it links to it for further study.
+
+---
+
+## Quick start (local, ~5 minutes)
+
+Prerequisites: **Node.js 20+**, **Docker** (Docker Desktop on Windows/macOS), **Git**. Python 3 is only needed if you rebuild the curated content.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/AnandPandey/CodeForge.git
+cd CodeForge
+cp .env.example .env            # defaults work as-is for local development
+docker compose up -d --build    # PostgreSQL (port 5433) + judge (port 2358); first build takes a few minutes
+npm install
+npx prisma migrate deploy       # create the schema
+npm run db:seed                 # topics, 44 curated problems with tests, study plans (no users, no fake progress)
+npm run dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000, click **Sign up**, and start solving. Accounts whose email is listed in `ADMIN_EMAILS` (default `admin@codeforge.local`) become admins.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Check the stack: `curl http://localhost:3000/api/health` reports the database and judge status.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Email in local mode
+There is no free SMTP by default. Verification and password-reset links are **printed in the server log**, and in development they are also shown on screen. (With `AUTH_PROVIDER=supabase`, Supabase sends real emails.)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Next.js dev server |
+| `npm run build` / `npm start` | Production build / server |
+| `npm run lint`, `npm run typecheck` | ESLint, TypeScript |
+| `npm test` | Unit tests (parser, ZIP safety, test pairing, checkers, drivers, streaks) |
+| `npm run test:integration` | Judge integration tests (needs the judge running) — real Java/C++/JS/Python solutions |
+| `npm run test:e2e` | Playwright end-to-end tests (needs the whole stack; run `npx playwright install chromium` once) |
+| `npm run db:seed` | Seed/refresh curated content (idempotent) |
+| `npm run content:build` | Regenerate `content/problems.json` from `content/build_problems.py` |
+| `npm run content:verify` | Run every curated reference solution through the real judge |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## How it works (short version)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+Browser ──► Next.js (App Router, route handlers) ──► PostgreSQL (Prisma)
+                     │
+                     └── HTTP + token ──► Judge container (judge/server.mjs)
+                                            compiles & runs code as an unprivileged
+                                            per-slot user with rlimits, no network
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **One problem model** for curated and imported problems; both use the same tests, submissions and judge.
+- **FUNCTION problems** (LeetCode style): you implement `class Solution`; a generated driver feeds JSON arguments and prints the result. **STDIN/STDOUT problems** (contest style): you write the whole program.
+- **Run** executes samples (or your custom input). **Submit** executes every test; a problem is **solved only when all tests pass**. Problems without hidden tests return **“Passed samples (unofficial)”**, never “Accepted”.
+- **Hidden tests never leave the server**: the browser only gets status/time/memory for them.
+
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Security: [docs/SECURITY.md](docs/SECURITY.md) · Hosting & free-tier limits: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) · Progress log: [PROJECT_STATUS.md](PROJECT_STATUS.md)
+
+---
+
+## Importing contest problems
+
+1. **Contest Archive → New contest** (name, university, year, round).
+2. **Import HTML**: drag in one or more `.html`/`.htm` files, or a `.zip`:
+   ```
+   problem.zip
+     statement.html
+     tests/1.in  tests/1.out
+     tests/2.in  tests/2.out
+   ```
+   (`input1.txt`/`output1.txt`, `.ans` and a `tests.json` are also understood; one folder per problem works for multi-problem ZIPs.)
+3. Review each extracted problem. Fields that weren't found are highlighted; nothing is invented. For unusual page layouts, supply CSS selectors under *Custom extraction rules*.
+4. Save. Examples become visible sample tests; ZIP test files become hidden tests. Add more in the test manager (manual, JSON, or ZIP), reorder them, and optionally check them against a **reference solution** run in the same sandbox.
+
+JSON test format:
+```json
+[
+  { "input": "5\n1 2 3 4 5", "expectedOutput": "15" },
+  { "input": "3\n10 20 30", "expectedOutput": "60" }
+]
+```
+
+Contests can be exported as a `.codeforge.json` package (including tests) and imported elsewhere.
+
+---
+
+## Adding curated problems
+
+Admins can import a JSON dataset (**Admin → Import JSON problem dataset**) in the format of `content/problems.json` (see `lib/dataset.ts` for the schema). To author many problems, follow `content/build_problems.py`: write the statement, a Python reference solution and a test generator; the script computes expected outputs, and `npm run content:verify` proves they pass on the real judge.
+
+## Study plans
+
+Bundled: **CodeForge Core** (all curated problems in roadmap order), **Blind 75 (reference list)** — titles and links to the public list, with CodeForge equivalents linked where they exist — and a **University Contest Prep Sprint**. NeetCode 150/250 are proprietary curations and are not bundled; admins can add any list as a plan from JSON (Admin page).
+
+## License / content
+Code: your repository's license. Curated statements in `content/` are original to this project.

@@ -1,30 +1,39 @@
 import Link from "next/link";
-import { CodeXml, Plus } from "lucide-react";
-import { Suspense } from "react";
-import { NavLinks, NavList } from "./nav-links";
+import { getCurrentUser } from "@/lib/auth";
+import { ButtonLink } from "@/components/ui/form";
+import { Logo } from "./logo";
+import { NavLinks } from "./nav-links";
+import { SearchButton, SearchDialog } from "./search-dialog";
+import { ThemeToggle } from "./theme-toggle";
+import { UserMenu } from "./user-menu";
+import { MobileNav } from "./mobile-nav";
 
-export function AppHeader() {
+export async function AppHeader({ wide = false }: { wide?: boolean }) {
+  const user = await getCurrentUser();
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:gap-8 sm:px-6">
-        <Link href="/dashboard" className="flex items-center gap-2 font-semibold tracking-tight">
-          <span className="grid size-7 place-items-center rounded-md bg-accent/15 text-accent">
-            <CodeXml className="size-4" aria-hidden />
-          </span>
-          <span className="hidden sm:inline">ContestLab</span>
-        </Link>
-        <Suspense fallback={<NavList pathname={null} />}>
-          <NavLinks />
-        </Suspense>
-        <Link
-          href="/problems/new"
-          className="ml-auto inline-flex items-center gap-1.5 rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink"
-        >
-          <Plus className="size-4" aria-hidden />
-          <span className="hidden sm:inline">New problem</span>
-          <span className="sr-only sm:hidden">New problem</span>
-        </Link>
+      <div className={`mx-auto flex h-14 items-center gap-3 px-4 sm:px-6 ${wide ? "" : "max-w-7xl"}`}>
+        <MobileNav />
+        <Logo href={user ? "/dashboard" : "/"} />
+        <NavLinks className="ml-4 hidden md:flex" />
+        <div className="ml-auto flex items-center gap-2">
+          <SearchButton />
+          <ThemeToggle />
+          {user ? (
+            <UserMenu user={{ name: user.name, email: user.email, role: user.role }} />
+          ) : (
+            <>
+              <Link href="/login" className="rounded-md px-2.5 py-1.5 text-sm text-ink-2 hover:text-ink">
+                Log in
+              </Link>
+              <ButtonLink href="/signup" className="py-1.5">
+                Sign up
+              </ButtonLink>
+            </>
+          )}
+        </div>
       </div>
+      <SearchDialog />
     </header>
   );
 }

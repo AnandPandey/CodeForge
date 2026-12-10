@@ -3,24 +3,27 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const NAV = [
+export const NAV = [
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/contests", label: "Contests" },
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "/problems", label: "Problems" },
+  { href: "/plans", label: "Study Plans" },
+  { href: "/contests", label: "Contest Archive" },
 ];
 
-/** Renders the nav; `pathname` is null in the prerendered shell (no active item). */
-export function NavList({ pathname }: { pathname: string | null }) {
+export function NavLinks({ className = "" }: { className?: string }) {
+  const pathname = usePathname();
   return (
-    <nav className="flex items-center gap-1 text-sm">
+    <nav className={`items-center gap-0.5 text-sm ${className}`} aria-label="Main">
       {NAV.map((item) => {
-        const active = pathname != null && (pathname === item.href || pathname.startsWith(`${item.href}/`));
+        const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (
           <Link
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-md px-3 py-1.5 transition-colors hover:bg-surface-2 hover:text-ink ${
-              active ? "text-ink" : "text-ink-2"
+            className={`rounded-md px-2.5 py-1.5 whitespace-nowrap transition-colors hover:bg-surface-2 hover:text-ink ${
+              active ? "bg-surface-2 text-ink" : "text-ink-2"
             }`}
           >
             {item.label}
@@ -29,8 +32,4 @@ export function NavList({ pathname }: { pathname: string | null }) {
       })}
     </nav>
   );
-}
-
-export function NavLinks() {
-  return <NavList pathname={usePathname()} />;
 }

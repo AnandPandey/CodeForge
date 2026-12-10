@@ -1,20 +1,25 @@
-import { ApiError, json, parseBody, parseQuery, route } from "@/lib/api";
+import { json, parseBody, parseQuery, route } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
-import { requireProblemId } from "@/lib/problems";
+import { requireUser } from "@/lib/auth";
+import { requireVisibleProblem } from "@/lib/access";
+import { judgeSubmission } from "@/lib/judge/run";
+import { rateLimit } from "@/lib/rate-limit";
 import { submissionCreateSchema, submissionQuerySchema } from "@/lib/validation";
 
+/** The signed-in user's own submissions only. */
 export const GET = route(async (req) => {
+  const user = await requireUser();
   const { problemId, status, kind, limit, cursor } = parseQuery(req, submissionQuerySchema);
   const rows = await prisma.submission.findMany({
     where: {
-      problemId: problemId ? await requireProblemId(problemId) : undefined,
+      userId: user.id,
+      problemId: problemId ? (await requireVisibleProblem(user, problemId)).id : undefined,
       status,
       kind,
     },
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     take: limit + 1,
     ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
-    // Code is omitted from the list; fetch /api/submissions/[id] for it.
     select: {
       id: true,
       kind: true,
@@ -35,15 +40,24 @@ export const GET = route(async (req) => {
 });
 
 /**
- * Code execution arrives with the Judge0 integration (Milestone E). Until then the
- * request is validated but rejected rather than stored with a fabricated verdict.
+ * Run (samples or custom input) or Submit (every test). Judged synchronously
+ * by the self-hosted judge; the stored submission is returned.
  */
 export const POST = route(async (req) => {
+  const user = await requireUser();
   const body = await parseBody(req, submissionCreateSchema);
-  await requireProblemId(body.problemId);
-  throw new ApiError(
-    503,
-    "judge_not_configured",
-    "Code execution is not configured yet (Judge0 integration is pending)",
-  );
+  const kind = body.kind ?? "SUBMIT";
+  rateLimit(`judge:${user.id}`, 12, 60_000);
+  if (kind === "SUBMIT") rateLimit(`submit:${user.id}`, 6, 60_000);
+  const { id: problemId } = await requireVisibleProblem(user, body.problemId);
+  const id = await judgeSubmission({
+    userId: user.id,
+    problemId,
+    language: body.language,
+    code: body.code,
+    kind,
+    customInput: kind === "RUN" ? body.customInput : null,
+  });
+  const submission = await prisma.submission.findUniqueOrThrow({ where: { id } });
+  return json({ submission }, 201);
 });

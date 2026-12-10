@@ -7,12 +7,29 @@ export type SaveStatus = "idle" | "pending" | "saving" | "saved" | "error";
 
 const DEBOUNCE_MS = 800;
 
+export const localDraftKey = (problemId: string, lang: Language) => `cf-draft:${problemId}:${lang}`;
+
+/** Guest drafts saved in this browser. */
+export function readLocalDrafts(problemId: string, langs: readonly Language[]) {
+  const out: Partial<Record<Language, string>> = {};
+  try {
+    for (const l of langs) {
+      const v = localStorage.getItem(localDraftKey(problemId, l));
+      if (v !== null) out[l] = v;
+    }
+  } catch {
+    /* storage unavailable */
+  }
+  return out;
+}
+
 /**
- * Debounced per-language code saving to PUT /api/problems/[id]/code. Pending
- * edits are flushed when the page is hidden or closed (keepalive request), and a
- * failed save is retried with the next edit or flush.
+ * Debounced per-language draft saving. Signed-in users save to
+ * PUT /api/problems/[id]/code (PostgreSQL); guests save to localStorage.
+ * Pending edits are flushed when the page is hidden or closed (keepalive
+ * request), and a failed save is retried with the next edit or flush.
  */
-export function useAutosave(problemId: string) {
+export function useAutosave(problemId: string, mode: "server" | "local" = "server") {
   const [status, setStatus] = useState<SaveStatus>("idle");
   const pending = useRef(new Map<Language, string>());
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -25,6 +42,16 @@ export function useAutosave(problemId: string) {
       const batch = [...pending.current.entries()];
       if (batch.length === 0) return true;
       pending.current.clear();
+      if (mode === "local") {
+        try {
+          for (const [lang, code] of batch) localStorage.setItem(localDraftKey(problemId, lang), code);
+          setStatus("saved");
+          return true;
+        } catch {
+          setStatus("error");
+          return false;
+        }
+      }
       setStatus("saving");
       try {
         await Promise.all(
@@ -42,13 +69,12 @@ export function useAutosave(problemId: string) {
         return true;
       } catch (err) {
         console.error("[autosave]", err);
-        // Re-queue anything newer than what we tried to save.
         for (const [lang, code] of batch) if (!pending.current.has(lang)) pending.current.set(lang, code);
         setStatus("error");
         return false;
       }
     },
-    [endpoint],
+    [endpoint, mode, problemId],
   );
 
   const queue = useCallback(

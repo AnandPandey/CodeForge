@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><title>Problem - A - Example Round</title>
+<script>alert("xss")</script></head>
+<body>
+<div class="problem-statement">
+  <div class="header">
+    <div class="title">A. Sum of Range</div>
+    <div class="time-limit"><div class="property-title">time limit per test</div>1 second</div>
+    <div class="memory-limit"><div class="property-title">memory limit per test</div>256 megabytes</div>
+  </div>
+  <div><p>You are given $$$n$$$ integers. Print their sum.</p><p onclick="steal()">Be careful about overflow.</p></div>
+  <div class="input-specification"><div class="section-title">Input</div>
+    <p>The first line contains one integer $$$n$$$ ($$$1 \le n \le 10^5$$$).</p>
+    <p>The second line contains $$$n$$$ integers $$$a_i$$$.</p></div>
+  <div class="output-specification"><div class="section-title">Output</div><p>Print one integer — the sum.</p></div>
+  <div class="sample-tests"><div class="section-title">Examples</div>
+    <div class="sample-test">
+      <div class="input"><div class="title">Input</div><pre>5
+1 2 3 4 5
+</pre></div>
+      <div class="output"><div class="title">Output</div><pre>15
+</pre></div>
+      <div class="input"><div class="title">Input</div><pre>3
+10 20 30</pre></div>
+      <div class="output"><div class="title">Output</div><pre>60</pre></div>
+    </div>
+  </div>
+  <div class="note"><div class="section-title">Note</div><p>In the first example 1+2+3+4+5 = 15.</p></div>
+</div>
+</body></html>

@@ -20,3 +20,6 @@ export function formatRelative(date: Date, now: number) {
 export function formatDate(date: Date) {
   return date.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
 }
+
+/** Current time in ms; a function so server components can read it outside render purity rules. */
+export const nowMs = () => Date.now();
