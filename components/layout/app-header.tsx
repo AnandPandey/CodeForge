@@ -12,21 +12,21 @@ export async function AppHeader({ wide = false }: { wide?: boolean }) {
   const user = await getCurrentUser();
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur">
-      <div className={`mx-auto flex h-14 items-center gap-3 px-4 sm:px-6 ${wide ? "" : "max-w-7xl"}`}>
+      <div className={`mx-auto flex h-14 items-center gap-2 px-4 sm:gap-3 sm:px-6 ${wide ? "" : "max-w-7xl"}`}>
         <MobileNav />
         <Logo href={user ? "/dashboard" : "/"} />
         <NavLinks className="ml-4 hidden md:flex" />
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
           <SearchButton />
           <ThemeToggle />
           {user ? (
             <UserMenu user={{ name: user.name, email: user.email, role: user.role }} />
           ) : (
             <>
-              <Link href="/login" className="rounded-md px-2.5 py-1.5 text-sm text-ink-2 hover:text-ink">
+              <Link href="/login" className="hidden rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap text-ink-2 hover:text-ink sm:inline-block">
                 Log in
               </Link>
-              <ButtonLink href="/signup" className="py-1.5">
+              <ButtonLink href="/signup" className="py-1.5 whitespace-nowrap">
                 Sign up
               </ButtonLink>
             </>
