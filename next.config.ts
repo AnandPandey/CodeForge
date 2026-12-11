@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  serverExternalPackages: ["sanitize-html", "turndown"],
+  serverExternalPackages: ["turndown"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
