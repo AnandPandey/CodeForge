@@ -1,24 +1,26 @@
 import Link from "next/link";
 import {
-  ArrowRight, ArrowUpRight, Braces, CheckCheck, Code2, FileCode2, FlaskConical, Gauge, GitBranch, Layers, Lock, Map as MapIcon,
+  ArrowRight, Braces, CheckCheck, Code2, FileCode2, FlaskConical, Gauge, GitBranch, Layers, Lock, Map as MapIcon,
   Rocket, Server, ShieldCheck, Sparkles, Upload,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { listCollections } from "@/lib/collections";
 import { AppHeader } from "@/components/layout/app-header";
+import { PlanCard } from "@/components/plans/plan-card";
 import { ButtonLink } from "@/components/ui/form";
 
 export const dynamic = "force-dynamic";
 
-async function stats() {
-  const [problems, judged, hiddenTests, topics, plans] = await Promise.all([
+async function stats(viewer: Awaited<ReturnType<typeof getCurrentUser>>) {
+  const [problems, judged, hiddenTests, topics, cols] = await Promise.all([
     prisma.problem.count({ where: { visibility: "PUBLIC", isDraft: false } }),
     prisma.problem.count({ where: { visibility: "PUBLIC", isDraft: false, testCases: { some: {} } } }),
     prisma.testCase.count({ where: { isSample: false, problem: { visibility: "PUBLIC", isDraft: false } } }),
     prisma.topic.findMany({ orderBy: { order: "asc" }, select: { slug: true, name: true, _count: { select: { problems: true } } } }),
-    prisma.collection.findMany({ where: { visibility: "PUBLIC", problems: { some: {} } }, orderBy: [{ kind: "asc" }, { order: "asc" }], select: { slug: true, name: true, description: true, _count: { select: { problems: true } } } }),
+    listCollections(viewer),
   ]);
-  return { problems, judged, hiddenTests, topics, plans };
+  return { problems, judged, hiddenTests, topics, plans: cols.filter((c) => c.kind === "PLAN" && c.total > 0), lists: cols.filter((c) => c.kind === "LIST" && c.total > 0) };
 }
 
 const FEATURES = [
@@ -38,7 +40,8 @@ const LANGS = [
 ] as const;
 
 export default async function Landing() {
-  const [user, s] = await Promise.all([getCurrentUser(), stats()]);
+  const user = await getCurrentUser();
+  const s = await stats(user);
   const start = user ? "/dashboard" : "/roadmap";
   const STATS = [
     { label: "Problems in the catalog", value: s.problems, icon: Layers, tone: "blue" },
@@ -151,46 +154,43 @@ export default async function Landing() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-          <div className="space-y-4">
-            <div className="space-y-1">
-              <p className="tone-teal tone-text text-xs font-semibold tracking-wider uppercase">Learn in order</p>
-              <h2 className="text-2xl font-semibold tracking-tight">The roadmap</h2>
-            </div>
-            <p className="text-sm text-ink-muted">Start with arrays and hashing; work toward graphs and dynamic programming.</p>
-            <ol className="flex flex-wrap gap-2">
-              {s.topics.map((t, i) => (
-                <li key={t.slug}>
-                  <Link href={`/roadmap/${t.slug}`} className={`hue-${i % 6} card-glow inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm text-ink-2 hover:text-ink`}>
-                    <span className="tone-chip grid size-5 place-items-center rounded-md text-[11px] font-semibold tabular-nums">{i + 1}</span>
-                    {t.name}
-                    <span className="tone-text text-xs font-medium tabular-nums">{t._count.problems}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
+        <section className="mx-auto max-w-6xl space-y-4 px-4 pb-16 sm:px-6">
+          <div className="space-y-1">
+            <p className="tone-teal tone-text text-xs font-semibold tracking-wider uppercase">Learn in order</p>
+            <h2 className="text-2xl font-semibold tracking-tight">The roadmap</h2>
           </div>
-          <div className="space-y-4">
+          <p className="text-sm text-ink-muted">Start with arrays and hashing; work toward graphs and dynamic programming.</p>
+          <ol className="flex flex-wrap gap-2">
+            {s.topics.map((t, i) => (
+              <li key={t.slug}>
+                <Link href={`/roadmap/${t.slug}`} className={`hue-${i % 6} card-glow inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm text-ink-2 hover:text-ink`}>
+                  <span className="tone-chip grid size-5 place-items-center rounded-md text-[11px] font-semibold tabular-nums">{i + 1}</span>
+                  {t.name}
+                  <span className="tone-text text-xs font-medium tabular-nums">{t._count.problems}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mx-auto max-w-6xl space-y-5 px-4 pb-20 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="space-y-1">
-              <p className="tone-amber tone-text text-xs font-semibold tracking-wider uppercase">Curated sets</p>
-              <h2 className="text-2xl font-semibold tracking-tight">Lists and study plans</h2>
+              <p className="tone-amber tone-text text-xs font-semibold tracking-wider uppercase">Follow a plan</p>
+              <h2 className="text-2xl font-semibold tracking-tight">Study plans</h2>
+              <p className="max-w-xl text-sm text-ink-muted">Pick a level and a time frame. Each plan is an ordered path through problems that are judged here, with your progress tracked as you go.</p>
             </div>
-            <ul className="space-y-2.5">
-              {s.plans.map((p, i) => (
-                <li key={p.slug}>
-                  <Link href={`/plans/${p.slug}`} className={`hue-${(i + 3) % 6} tone-edge card-glow group block rounded-xl border border-line bg-surface p-4`}>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-medium">{p.name}</span>
-                      <span className="tone-chip inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium">
-                        {p._count.problems} problems <ArrowUpRight className="size-3 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
-                      </span>
-                    </div>
-                    <p className="mt-1 line-clamp-2 text-sm text-ink-muted">{p.description}</p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Link href="/plans" className="inline-flex items-center gap-1 text-sm text-accent hover:underline">All plans and lists <ArrowRight className="size-3.5" aria-hidden /></Link>
           </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {s.plans.map((p, i) => <PlanCard key={p.slug} c={p} index={i + 3} signedIn={Boolean(user)} />)}
+          </div>
+          <p className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+            Problem lists:
+            {s.lists.map((l, i) => (
+              <Link key={l.slug} href={`/plans/${l.slug}`} className={`hue-${i % 6} tone-chip rounded-full px-2.5 py-1 font-medium hover:opacity-80`}>{l.name} · {l.total}</Link>
+            ))}
+          </p>
         </section>
 
         <section className="border-y border-line bg-surface">

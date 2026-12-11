@@ -29,7 +29,7 @@ The judge is a separate process/container. **User code is never executed in the 
 - `UserProblemState` — solved/attempts/last verdict + code drafts (JSON per language).
 - `Bookmark`, `ProblemNote` — per user.
 - `Contest` — university contest archive (owner, university, year, round, visibility).
-- `Collection` + `CollectionProblem` — lists (Blind 75, NeetCode 150, …) and study plans; members are problems, never copies. `Company` + `ProblemCompany` — admin-imported tags. `Problem.leetcodeSlug` is unique, so a real problem exists once.
+- `Collection` + `CollectionProblem` — lists (Blind 75, CodeForge 150, …) and study plans; members are problems, never copies. `Company` + `ProblemCompany` — admin-imported tags. `Problem.leetcodeSlug` is unique, so a real problem exists once.
 - `UserProblemState.selfReported` — progress for problems CodeForge cannot judge.
 - `GithubConnection` (encrypted token, repo, settings) and `GithubSync` (one row per user/problem/language with status and error).
 

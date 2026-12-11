@@ -1,14 +1,17 @@
 import { expect, test } from "@playwright/test";
 import { signup, uniqueEmail } from "./helpers";
 
-test("lists: one record per problem across Blind 75 / NeetCode 150 / practice list, with real counts", async ({ page, request }) => {
+test("lists: one record per problem across Blind 75 / CodeForge 150 / practice list, with real counts", async ({ page, request }) => {
   await page.goto("/plans");
-  await expect(page.getByRole("link", { name: /^Blind 75/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /^NeetCode 150/ })).toBeVisible();
-  await page.getByRole("link", { name: /^Blind 75/ }).click();
+  // A card is a link containing its heading (the heading is the stable part of its accessible name).
+  const card = (name: string) => page.getByRole("link").filter({ has: page.getByRole("heading", { name, exact: true }) });
+  await expect(card("Blind 75")).toBeVisible();
+  await expect(card("CodeForge 150")).toBeVisible();
+  await expect(card("Beginner 30-Day Plan")).toBeVisible();
+  await card("Blind 75").click();
   await expect(page.getByRole("heading", { name: "Blind 75" })).toBeVisible();
   await expect(page.getByText(/0 of 75 solved/)).toBeVisible();
-  // NeetCode 250 is not bundled: it is listed as an empty, admin-importable collection.
+  // CodeForge 250 is not bundled: it is listed as an empty, admin-importable collection.
   await page.goto("/plans/neetcode-250");
   await expect(page.getByText("This list has no problems yet.")).toBeVisible();
 

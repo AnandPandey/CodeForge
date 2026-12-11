@@ -89,7 +89,7 @@ export const leetcodeUrl = (slug: string) => `https://leetcode.com/problems/${sl
 /** Statement shown for catalog problems CodeForge does not judge yet. */
 export function referenceStatement(e: CatalogEntry) {
   return [
-    `**${e.title}** is part of the NeetCode practice list (${e.pattern}).`,
+    `**${e.title}** is part of the CodeForge practice list (${e.pattern}).`,
     "",
     "CodeForge does not host a statement or tests for this problem yet, so it cannot be run or judged here. " +
       `Read and solve it on ${e.premium && e.freeLink ? "LintCode (free) or LeetCode (premium)" : "LeetCode"}, then mark it as solved to track your progress. ` +

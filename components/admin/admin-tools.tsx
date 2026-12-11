@@ -119,7 +119,7 @@ export function DatasetImport() {
 
 const COLLECTION_EXAMPLE = `{
   "slug": "neetcode-250",
-  "name": "NeetCode 250",
+  "name": "CodeForge 250",
   "description": "Imported list.",
   "kind": "LIST",
   "attribution": "List supplied by the administrator.",

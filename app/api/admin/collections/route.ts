@@ -4,7 +4,7 @@ import { collectionSchema, saveCollection } from "@/lib/collection-write";
 
 /**
  * Admin: create or replace a public platform list/plan (e.g. an imported
- * NeetCode 250 list the admin is allowed to use). Members must already exist.
+ * CodeForge 250 list the admin is allowed to use). Members must already exist.
  */
 export const POST = route(async (req) => {
   const user = await requireAdmin();

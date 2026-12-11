@@ -1,0 +1,3091 @@
+[
+ {
+  "slug": "3sum",
+  "title": "3Sum",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "add-two-numbers",
+  "title": "Add Two Numbers",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list",
+   "math-geometry"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "alien-dictionary",
+  "title": "Alien Dictionary",
+  "difficulty": "HARD",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "arc-trio-count",
+  "title": "Arc Trio Count",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "autosuggest-most-used-word",
+  "title": "Autosuggest Most Used Word",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "tries"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "balance-tape-longest-run",
+  "title": "Balance Tape Longest Run",
+  "difficulty": "HARD",
+  "topics": [
+   "stack",
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "balanced-binary-tree",
+  "title": "Balanced Binary Tree",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "balanced-rival-teams",
+  "title": "Balanced Rival Teams",
+  "difficulty": "HARD",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "band-sum-subarrays",
+  "title": "Band Sum Subarrays",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "banner-panel-layouts",
+  "title": "Banner Panel Layouts",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "beacon-distance-total",
+  "title": "Beacon Distance Total",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "beacon-walk-counts",
+  "title": "Beacon Walk Counts",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry",
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "best-crew-score",
+  "title": "Best Crew Score",
+  "difficulty": "HARD",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "best-time-to-buy-and-sell-stock",
+  "title": "Best Time to Buy and Sell Stock",
+  "difficulty": "EASY",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+  "title": "Best Time to Buy and Sell Stock with Cooldown",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "binary-search",
+  "title": "Binary Search",
+  "difficulty": "EASY",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "binary-tree-level-order-traversal",
+  "title": "Binary Tree Level Order Traversal",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "binary-tree-maximum-path-sum",
+  "title": "Binary Tree Maximum Path Sum",
+  "difficulty": "HARD",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "binary-tree-right-side-view",
+  "title": "Binary Tree Right Side View",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "bit-transition-counts",
+  "title": "Bit Transition Counts",
+  "difficulty": "EASY",
+  "topics": [
+   "bit-manipulation"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "blackout-reach",
+  "title": "Blackout Reach",
+  "difficulty": "EASY",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "block-interleave-lists",
+  "title": "Block Interleave Lists",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "bookend-subarrays",
+  "title": "Bookend Subarrays",
+  "difficulty": "EASY",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "bracket-slice-census",
+  "title": "Bracket Slice Census",
+  "difficulty": "HARD",
+  "topics": [
+   "stack",
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "bst-rank-queries",
+  "title": "BST Rank Queries",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees",
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "budgeted-rooted-cluster",
+  "title": "Budgeted Rooted Cluster",
+  "difficulty": "HARD",
+  "topics": [
+   "trees",
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "burst-balloons",
+  "title": "Burst Balloons",
+  "difficulty": "HARD",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "cable-cut-rebuild-costs",
+  "title": "Cable Cut Rebuild Costs",
+  "difficulty": "HARD",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "calm-segment-count",
+  "title": "Calm Segment Count",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "calm-subarray-census",
+  "title": "Calm Subarray Census",
+  "difficulty": "HARD",
+  "topics": [
+   "two-pointers",
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "car-fleet",
+  "title": "Car Fleet",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "chain-lamp-resets",
+  "title": "Chain Lamp Resets",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "cheapest-flights-within-k-stops",
+  "title": "Cheapest Flights Within K Stops",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "cheapest-network",
+  "title": "Cheapest Connecting Network",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "original",
+  "module": "originals"
+ },
+ {
+  "slug": "cheapest-stage-lighting",
+  "title": "Cheapest Stage Lighting",
+  "difficulty": "HARD",
+  "topics": [
+   "intervals",
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "cheapest-window-equalizer",
+  "title": "Cheapest Window Equalizer",
+  "difficulty": "HARD",
+  "topics": [
+   "heap",
+   "sliding-window"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "checkout-lane-dispatch",
+  "title": "Checkout Lane Dispatch",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "chokepoint-tasks",
+  "title": "Chokepoint Tasks",
+  "difficulty": "HARD",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "circle-size-spread",
+  "title": "Friend Circle Size Spread",
+  "difficulty": "EASY",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "difficulty": "EASY",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "clone-graph",
+  "title": "Clone Graph",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_core"
+ },
+ {
+  "slug": "closest-calibration-weights",
+  "title": "Closest Calibration Weights",
+  "difficulty": "EASY",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "coin-change",
+  "title": "Coin Change",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "coin-change-ii",
+  "title": "Coin Change II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "collapsing-bridges",
+  "title": "Collapsing Bridges",
+  "difficulty": "HARD",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "combination-sum",
+  "title": "Combination Sum",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "combination-sum-ii",
+  "title": "Combination Sum II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "container-with-most-water",
+  "title": "Container With Most Water",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "contains-duplicate",
+  "title": "Contains Duplicate",
+  "difficulty": "EASY",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "copy-list-with-random-pointer",
+  "title": "Copy List With Random Pointer",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_core"
+ },
+ {
+  "slug": "count-good-nodes-in-binary-tree",
+  "title": "Count Good Nodes in Binary Tree",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "counting-bits",
+  "title": "Counting Bits",
+  "difficulty": "EASY",
+  "topics": [
+   "bit-manipulation",
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "coupon-shopping-spree",
+  "title": "Coupon Shopping Spree",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "coupon-stack-checkout",
+  "title": "Coupon Stack Checkout",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "courier-pairs-at-distance",
+  "title": "Courier Pairs at Exact Distance",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees",
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "course-schedule",
+  "title": "Course Schedule",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "course-schedule-ii",
+  "title": "Course Schedule II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "critical-junction-count",
+  "title": "Critical Junction Count",
+  "difficulty": "HARD",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "daily-temperatures",
+  "title": "Daily Temperatures",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "decode-ways",
+  "title": "Decode Ways",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "design-add-and-search-words-data-structure",
+  "title": "Design Add and Search Words Data Structure",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "tries"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "design-twitter",
+  "title": "Design Twitter",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "detect-squares",
+  "title": "Detect Squares",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "diameter-of-binary-tree",
+  "title": "Diameter of Binary Tree",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "digit-twin-pairs",
+  "title": "Digit Twin Pairs",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "disjoint-mask-pairs",
+  "title": "Disjoint Mask Pairs",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "bit-manipulation",
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "distinct-subsequences",
+  "title": "Distinct Subsequences",
+  "difficulty": "HARD",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "divisor-ladders",
+  "title": "Divisor Ladders",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking",
+   "math-geometry"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "donation-goal-day",
+  "title": "Donation Goal Day",
+  "difficulty": "EASY",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "double-cancellation-savings",
+  "title": "Double Cancellation Savings",
+  "difficulty": "HARD",
+  "topics": [
+   "intervals"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "double-tag-shortest-window",
+  "title": "Double Tag Shortest Window",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "drifting-transcript-match",
+  "title": "Drifting Transcript Match",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "dual-feed-longest-segment",
+  "title": "Dual Feed Longest Segment",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "earliest-peak-overlap",
+  "title": "Earliest Peak Overlap",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "intervals"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "echo-pairs",
+  "title": "Echo Pairs",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "edit-distance",
+  "title": "Edit Distance",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "encode-and-decode-strings",
+  "title": "Encode and Decode Strings",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "evaluate-reverse-polish-notation",
+  "title": "Evaluate Reverse Polish Notation",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "even-census-subarrays",
+  "title": "Even Census Subarrays",
+  "difficulty": "HARD",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "even-odd-balanced-windows",
+  "title": "Even-Odd Balanced Windows",
+  "difficulty": "EASY",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "evenly-split-nodes",
+  "title": "Evenly Split Nodes",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "exact-crowd-duration",
+  "title": "Exact Crowd Duration",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "intervals"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "exact-gcd-pair-count",
+  "title": "Exact GCD Pair Count",
+  "difficulty": "HARD",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "exact-hop-guests",
+  "title": "Exact Hop Guests",
+  "difficulty": "EASY",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "exclusive-sorted-values",
+  "title": "Exclusive Sorted Values",
+  "difficulty": "EASY",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "fewest-beacons-cover",
+  "title": "Fewest Beacons Cover",
+  "difficulty": "HARD",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "find-median-from-data-stream",
+  "title": "Find Median From Data Stream",
+  "difficulty": "HARD",
+  "topics": [
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "title": "Find Minimum in Rotated Sorted Array",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "find-the-duplicate-number",
+  "title": "Find the Duplicate Number",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list",
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "folded-message-kth-letter",
+  "title": "Folded Message Kth Letter",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "frequency-regroup-list",
+  "title": "Frequency Regroup List",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "fresh-hue-nodes",
+  "title": "Fresh Hue Nodes",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "gas-station",
+  "title": "Gas Station",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "gear-alignment-time",
+  "title": "Gear Alignment Time",
+  "difficulty": "EASY",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "generate-parentheses",
+  "title": "Generate Parentheses",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack",
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "gentle-slope-codes",
+  "title": "Gentle Slope Codes",
+  "difficulty": "EASY",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "gentle-slope-landscaping",
+  "title": "Gentle Slope Landscaping",
+  "difficulty": "EASY",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "geometric-chime-sums",
+  "title": "Geometric Chime Sums",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "graph-valid-tree",
+  "title": "Graph Valid Tree",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "group-anagrams",
+  "title": "Group Anagrams",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "hand-of-straights",
+  "title": "Hand of Straights",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "happy-number",
+  "title": "Happy Number",
+  "difficulty": "EASY",
+  "topics": [
+   "math-geometry",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "harmonic-row",
+  "title": "Harmonic Row",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "hill-elevation-band-counts",
+  "title": "Hill Elevation Band Counts",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "house-robber",
+  "title": "House Robber",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "house-robber-ii",
+  "title": "House Robber II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "hummed-tune-stretch",
+  "title": "Hummed Tune Stretch",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "implement-trie-prefix-tree",
+  "title": "Implement Trie Prefix Tree",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "tries"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "insert-interval",
+  "title": "Insert Interval",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "intervals"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "interleaving-string",
+  "title": "Interleaving String",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "invert-binary-tree",
+  "title": "Invert Binary Tree",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "jump-game",
+  "title": "Jump Game",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "jump-game-ii",
+  "title": "Jump Game II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "k-closest-points-to-origin",
+  "title": "K Closest Points to Origin",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "koko-eating-bananas",
+  "title": "Koko Eating Bananas",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "kth-beacon-flash",
+  "title": "Kth Beacon Flash",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "kth-cross-gap",
+  "title": "Kth Smallest Cross Gap",
+  "difficulty": "HARD",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "kth-largest-element-in-a-stream",
+  "title": "Kth Largest Element in a Stream",
+  "difficulty": "EASY",
+  "topics": [
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "kth-largest-element-in-an-array",
+  "title": "Kth Largest Element in an Array",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "kth-smallest-element-in-a-bst",
+  "title": "Kth Smallest Element in a BST",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "lantern-disc-lattice-count",
+  "title": "Lantern Disc Lattice Count",
+  "difficulty": "EASY",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "largest-circle-timeline",
+  "title": "Largest Circle Timeline",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "largest-rectangle-in-histogram",
+  "title": "Largest Rectangle in Histogram",
+  "difficulty": "HARD",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "last-stone-weight",
+  "title": "Last Stone Weight",
+  "difficulty": "EASY",
+  "topics": [
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "latest-chore-start",
+  "title": "Latest Chore Start",
+  "difficulty": "EASY",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "leaf-depth-weighted-sum",
+  "title": "Leaf Depth Weighted Sum",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "ledger-route-drift",
+  "title": "Ledger Route Drift",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "letter-combinations-of-a-phone-number",
+  "title": "Letter Combinations of a Phone Number",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "level-widths-from-parents",
+  "title": "Level Widths from Parent Array",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "linked-list-cycle",
+  "title": "Linked List Cycle",
+  "difficulty": "EASY",
+  "topics": [
+   "linked-list",
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_core"
+ },
+ {
+  "slug": "lone-lamp-cells",
+  "title": "Lone Lamp Cells",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "intervals"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "longest-consecutive-sequence",
+  "title": "Longest Consecutive Sequence",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "longest-increasing-path-in-a-matrix",
+  "title": "Longest Increasing Path in a Matrix",
+  "difficulty": "HARD",
+  "topics": [
+   "dynamic-programming",
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming",
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "longest-palindromic-substring",
+  "title": "Longest Palindromic Substring",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming",
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "longest-quiet-stretch",
+  "title": "Longest Quiet Stretch",
+  "difficulty": "EASY",
+  "topics": [
+   "intervals"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "longest-repeating-character-replacement",
+  "title": "Longest Repeating Character Replacement",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "longest-substring-without-repeating-characters",
+  "title": "Longest Substring Without Repeating Characters",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+  "title": "Lowest Common Ancestor of a Binary Search Tree",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_core"
+ },
+ {
+  "slug": "lru-cache",
+  "title": "LRU Cache",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "magnet-chain-reduction",
+  "title": "Magnet Chain Reduction",
+  "difficulty": "EASY",
+  "topics": [
+   "stack"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "majority-switch-mask",
+  "title": "Majority Switch Mask",
+  "difficulty": "EASY",
+  "topics": [
+   "bit-manipulation"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "matching-door-pairs",
+  "title": "Matching Door Pairs",
+  "difficulty": "EASY",
+  "topics": [
+   "stack"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "max-area-of-island",
+  "title": "Max Area of Island",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "max-points-on-a-line",
+  "title": "Max Points on a Line",
+  "difficulty": "HARD",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "catalog",
+  "module": "extras_neetcode"
+ },
+ {
+  "slug": "maximum-depth-of-binary-tree",
+  "title": "Maximum Depth of Binary Tree",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "maximum-product-subarray",
+  "title": "Maximum Product Subarray",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "maximum-subarray",
+  "title": "Maximum Subarray",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy",
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "median-of-two-sorted-arrays",
+  "title": "Median of Two Sorted Arrays",
+  "difficulty": "HARD",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "meeting-rooms",
+  "title": "Meeting Rooms",
+  "difficulty": "EASY",
+  "topics": [
+   "intervals"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "meeting-rooms-ii",
+  "title": "Meeting Rooms II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "intervals",
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "merge-intervals",
+  "title": "Merge Intervals",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "intervals"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "merge-k-sorted-lists",
+  "title": "Merge K Sorted Lists",
+  "difficulty": "HARD",
+  "topics": [
+   "linked-list",
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "merge-triplets-to-form-target-triplet",
+  "title": "Merge Triplets to Form Target Triplet",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "merge-two-sorted-lists",
+  "title": "Merge Two Sorted Lists",
+  "difficulty": "EASY",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "min-cost-climbing-stairs",
+  "title": "Min Cost Climbing Stairs",
+  "difficulty": "EASY",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "min-cost-to-connect-all-points",
+  "title": "Min Cost to Connect All Points",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "min-stack",
+  "title": "Min Stack",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "nc150_core"
+ },
+ {
+  "slug": "minimum-interval-to-include-each-query",
+  "title": "Minimum Interval to Include Each Query",
+  "difficulty": "HARD",
+  "topics": [
+   "intervals",
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "minimum-seed-posts",
+  "title": "Minimum Seed Posts",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "advanced-graphs",
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "minimum-window-substring",
+  "title": "Minimum Window Substring",
+  "difficulty": "HARD",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "mirror-fold-sums",
+  "title": "Mirror Fold Sums",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "missing-number",
+  "title": "Missing Number",
+  "difficulty": "EASY",
+  "topics": [
+   "bit-manipulation",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "mixed-fruit-pairs",
+  "title": "Mixed Fruit Pairs",
+  "difficulty": "EASY",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "multiply-strings",
+  "title": "Multiply Strings",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "n-queens",
+  "title": "N Queens",
+  "difficulty": "HARD",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "n-queens-ii",
+  "title": "N Queens II",
+  "difficulty": "HARD",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "extras_neetcode"
+ },
+ {
+  "slug": "nested-call-calculator",
+  "title": "Nested Call Calculator",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "nested-difference-quadruples",
+  "title": "Nested Difference Quadruples",
+  "difficulty": "HARD",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "network-delay-time",
+  "title": "Network Delay Time",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "next-twin-index",
+  "title": "Next Twin Index",
+  "difficulty": "EASY",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "non-overlapping-intervals",
+  "title": "Non Overlapping Intervals",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "intervals",
+   "greedy"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "number-of-1-bits",
+  "title": "Number of 1 Bits",
+  "difficulty": "EASY",
+  "topics": [
+   "bit-manipulation"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "number-of-connected-components-in-an-undirected-graph",
+  "title": "Number of Connected Components in an Undirected Graph",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "number-of-islands",
+  "title": "Number of Islands",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "one-free-ferry",
+  "title": "One Free Ferry",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "one-leap-garden-toll",
+  "title": "One-Leap Garden Toll",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "ordered-depot-tour",
+  "title": "Ordered Depot Tour",
+  "difficulty": "HARD",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "ordered-laundry-trips",
+  "title": "Ordered Laundry Trips",
+  "difficulty": "EASY",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "pacific-atlantic-water-flow",
+  "title": "Pacific Atlantic Water Flow",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "paired-lantern-release",
+  "title": "Paired Lantern Release",
+  "difficulty": "HARD",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "pairwise-prefix-total",
+  "title": "Pairwise Prefix Total",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "tries"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "palindrome-partitioning",
+  "title": "Palindrome Partitioning",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking",
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "palindromic-substrings",
+  "title": "Palindromic Substrings",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming",
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "parity-level-gap",
+  "title": "Parity Level Gap",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "partition-equal-subset-sum",
+  "title": "Partition Equal Subset Sum",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "partition-labels",
+  "title": "Partition Labels",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy",
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "peak-values-list",
+  "title": "Peak Values List",
+  "difficulty": "EASY",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "permutation-in-string",
+  "title": "Permutation in String",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "permutations",
+  "title": "Permutations",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "plank-floor-tilings",
+  "title": "Plank Floor Tilings",
+  "difficulty": "HARD",
+  "topics": [
+   "backtracking",
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "plus-one",
+  "title": "Plus One",
+  "difficulty": "EASY",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "polygon-interior-lattice-points",
+  "title": "Polygon Interior Lattice Points",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "powx-n",
+  "title": "Pow(x, n)",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "prefix-counter",
+  "title": "Prefix Counter",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "tries"
+  ],
+  "origin": "original",
+  "module": "originals"
+ },
+ {
+  "slug": "product-ceiling-pairs",
+  "title": "Product Ceiling Pairs",
+  "difficulty": "HARD",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "product-of-array-except-self",
+  "title": "Product of Array Except Self",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "pylon-ring-placements",
+  "title": "Pylon Ring Placements",
+  "difficulty": "HARD",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "quiet-cut-links",
+  "title": "Quiet Cut Links",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "quiet-lamp-ring",
+  "title": "Quiet Lamp Ring",
+  "difficulty": "EASY",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "quietest-window-start",
+  "title": "Quietest Window Start",
+  "difficulty": "EASY",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "rain-barrel-balancer",
+  "title": "Rain Barrel Balancer",
+  "difficulty": "EASY",
+  "topics": [
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "range-shared-prefix",
+  "title": "Range Shared Prefix",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "tries",
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "reconstruct-itinerary",
+  "title": "Reconstruct Itinerary",
+  "difficulty": "HARD",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "record-high-subarray-total",
+  "title": "Record High Subarray Total",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "redundant-connection",
+  "title": "Redundant Connection",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "regular-expression-matching",
+  "title": "Regular Expression Matching",
+  "difficulty": "HARD",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "remove-nth-node-from-end-of-list",
+  "title": "Remove Nth Node From End of List",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list",
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "reorder-list",
+  "title": "Reorder List",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "catalog",
+  "module": "nc150_core"
+ },
+ {
+  "slug": "repeat-allowance-stretch",
+  "title": "Repeat Allowance Stretch",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "rescue-triage-desk",
+  "title": "Rescue Triage Desk",
+  "difficulty": "EASY",
+  "topics": [
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "reservoir-fill-level",
+  "title": "Reservoir Fill Level",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "reverse-bits",
+  "title": "Reverse Bits",
+  "difficulty": "EASY",
+  "topics": [
+   "bit-manipulation"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "reverse-integer",
+  "title": "Reverse Integer",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "bit-manipulation",
+   "math-geometry"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "reverse-linked-list",
+  "title": "Reverse Linked List",
+  "difficulty": "EASY",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "catalog",
+  "module": "nc150_core"
+ },
+ {
+  "slug": "reverse-nodes-in-k-group",
+  "title": "Reverse Nodes in K Group",
+  "difficulty": "HARD",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "rhythm-route",
+  "title": "Rhythm Route",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "ring-melody-paths",
+  "title": "Ring Melody Paths",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "ring-road-nearest-stop",
+  "title": "Ring Road Nearest Stop",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "ring-stall-regret-picks",
+  "title": "Ring Stall Regret Picks",
+  "difficulty": "HARD",
+  "topics": [
+   "greedy",
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "rival-tally-subarrays",
+  "title": "Rival Tally Subarrays",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "rolling-bottom-sums",
+  "title": "Rolling Bottom Sums",
+  "difficulty": "HARD",
+  "topics": [
+   "sliding-window",
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "rolling-keyword-tally",
+  "title": "Rolling Keyword Tally",
+  "difficulty": "HARD",
+  "topics": [
+   "tries"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "rotate-image",
+  "title": "Rotate Image",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "rotation-families",
+  "title": "Rotation Families",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "rotting-oranges",
+  "title": "Rotting Oranges",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "run-sum-list",
+  "title": "Collapse Runs into Sums",
+  "difficulty": "EASY",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "running-favorite",
+  "title": "Running Favorite",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "running-podium-points",
+  "title": "Running Podium Points",
+  "difficulty": "EASY",
+  "topics": [
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "rush-hour-dish-order",
+  "title": "Rush Hour Dish Order",
+  "difficulty": "HARD",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "same-tree",
+  "title": "Same Tree",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "search-a-2d-matrix",
+  "title": "Search a 2D Matrix",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "search-in-rotated-sorted-array",
+  "title": "Search in Rotated Sorted Array",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "serialize-and-deserialize-binary-tree",
+  "title": "Serialize and Deserialize Binary Tree",
+  "difficulty": "HARD",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_core"
+ },
+ {
+  "slug": "set-matrix-zeroes",
+  "title": "Set Matrix Zeroes",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "shadowed-nodes-removal",
+  "title": "Remove Shadowed Nodes",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list",
+   "stack"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "shared-prefix-lengths",
+  "title": "Shared Prefix Lengths",
+  "difficulty": "EASY",
+  "topics": [
+   "tries"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "shelf-packing-penalty",
+  "title": "Shelf Packing Penalty",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "single-number",
+  "title": "Single Number",
+  "difficulty": "EASY",
+  "topics": [
+   "bit-manipulation"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "skyline-sightline-counts",
+  "title": "Skyline Sightline Counts",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "sliding-mode-board",
+  "title": "Sliding Mode Board",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "sliding-window-maximum",
+  "title": "Sliding Window Maximum",
+  "difficulty": "HARD",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "smallest-no-twin-shuffle",
+  "title": "Smallest No-Twin Shuffle",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "smallest-quiet-seating",
+  "title": "Smallest Quiet Seating",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "sorted-band-counts",
+  "title": "Sorted Band Counts",
+  "difficulty": "EASY",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "spaced-stall-openings",
+  "title": "Spaced Stall Openings",
+  "difficulty": "EASY",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "spiral-matrix",
+  "title": "Spiral Matrix",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "sprinkler-min-radius",
+  "title": "Sprinkler Minimum Radius",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search",
+   "greedy"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "stage-show-streak-limit",
+  "title": "Stage Show Streak Limit",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "staggered-block-rotation",
+  "title": "Staggered Block Rotation",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "original",
+  "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "steady-step-segments",
+  "title": "Steady Step Segments",
+  "difficulty": "EASY",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "streak-length-variety",
+  "title": "Streak Length Variety",
+  "difficulty": "EASY",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "strongest-shared-switches",
+  "title": "Strongest Shared Switches",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "bit-manipulation",
+   "greedy"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ },
+ {
+  "slug": "subsets",
+  "title": "Subsets",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "subsets-ii",
+  "title": "Subsets II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "subtree-of-another-tree",
+  "title": "Subtree of Another Tree",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "subtree-value-threshold-counts",
+  "title": "Subtree Value Threshold Counts",
+  "difficulty": "HARD",
+  "topics": [
+   "trees",
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "sum-capped-gap-pairs",
+  "title": "Sum-Capped Gap Pairs",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "sum-of-two-integers",
+  "title": "Sum of Two Integers",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "bit-manipulation"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "surrounded-regions",
+  "title": "Surrounded Regions",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "swap-list-halves",
+  "title": "Swap List Halves",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "original",
+  "module": "originals_search_lists"
+ },
+ {
+  "slug": "swim-in-rising-water",
+  "title": "Swim in Rising Water",
+  "difficulty": "HARD",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "tag-registry-hierarchy",
+  "title": "Tag Registry Hierarchy",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "tries"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "tangled-bookings",
+  "title": "Tangled Bookings",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "intervals"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "target-sum",
+  "title": "Target Sum",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming",
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "task-scheduler",
+  "title": "Task Scheduler",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap",
+   "greedy"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "tasting-panel-trios",
+  "title": "Tasting Panel Trios",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "original",
+  "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "ticket-resale-visits",
+  "title": "Ticket Resale Visits",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "tight-price-windows",
+  "title": "Tight Price Windows",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "original",
+  "module": "originals_window_stack"
+ },
+ {
+  "slug": "tightest-bottleneck-route",
+  "title": "Tightest Bottleneck Route",
+  "difficulty": "EASY",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "time-based-key-value-store",
+  "title": "Time Based Key Value Store",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search",
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "tolerant-handshakes",
+  "title": "Tolerant Handshakes",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "top-k-frequent-elements",
+  "title": "Top K Frequent Elements",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing",
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "trapping-rain-water",
+  "title": "Trapping Rain Water",
+  "difficulty": "HARD",
+  "topics": [
+   "two-pointers",
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "treasure-trail-maximizer",
+  "title": "Treasure Trail Maximizer",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "tree-diameter",
+  "title": "Tree Diameter",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees",
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals"
+ },
+ {
+  "slug": "tree-height",
+  "title": "Tree Height from Parent Array",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "original",
+  "module": "originals"
+ },
+ {
+  "slug": "trim-dead-end-roads",
+  "title": "Trim the Dead-End Roads",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "original",
+  "module": "originals_graphs"
+ },
+ {
+  "slug": "trimmed-ledger",
+  "title": "Trimmed Ledger",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap"
+  ],
+  "origin": "original",
+  "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "EASY",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_core"
+ },
+ {
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "title": "Two Sum II Input Array Is Sorted",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "undo-redo-word-log",
+  "title": "Undo Redo Word Log",
+  "difficulty": "EASY",
+  "topics": [
+   "stack"
+  ],
+  "origin": "original",
+  "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "unique-paths",
+  "title": "Unique Paths",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming",
+   "math-geometry"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "unique-paths-ii",
+  "title": "Unique Paths II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "extras_neetcode"
+ },
+ {
+  "slug": "valid-anagram",
+  "title": "Valid Anagram",
+  "difficulty": "EASY",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "valid-palindrome",
+  "title": "Valid Palindrome",
+  "difficulty": "EASY",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "difficulty": "EASY",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "valid-parenthesis-string",
+  "title": "Valid Parenthesis String",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy",
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "valid-sudoku",
+  "title": "Valid Sudoku",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "validate-binary-search-tree",
+  "title": "Validate Binary Search Tree",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "vowel-mirror",
+  "title": "Vowel Mirror",
+  "difficulty": "EASY",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "waiting-ferries",
+  "title": "Waiting Ferries",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "advanced-graphs"
+  ],
+  "origin": "original",
+  "module": "originals_b2_heap_graphs"
+ },
+ {
+  "slug": "walls-and-gates",
+  "title": "Walls and Gates",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "widest-price-band",
+  "title": "Widest Price Band",
+  "difficulty": "EASY",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "original",
+  "module": "originals_arrays_pointers"
+ },
+ {
+  "slug": "word-break",
+  "title": "Word Break",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "nc150_dp"
+ },
+ {
+  "slug": "word-ladder",
+  "title": "Word Ladder",
+  "difficulty": "HARD",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "nc150_graphs"
+ },
+ {
+  "slug": "word-search",
+  "title": "Word Search",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "word-search-ii",
+  "title": "Word Search II",
+  "difficulty": "HARD",
+  "topics": [
+   "tries",
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "nc150_trees"
+ },
+ {
+  "slug": "xor-pairs-at-least-threshold",
+  "title": "XOR Pairs at Least Threshold",
+  "difficulty": "HARD",
+  "topics": [
+   "tries",
+   "bit-manipulation"
+  ],
+  "origin": "original",
+  "module": "originals_trees_tries"
+ },
+ {
+  "slug": "xor-subset-count",
+  "title": "Xor Subset Count",
+  "difficulty": "HARD",
+  "topics": [
+   "bit-manipulation",
+   "math-geometry"
+  ],
+  "origin": "original",
+  "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "zigzag-cable-descent",
+  "title": "Zigzag Cable Descent",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "original",
+  "module": "originals_b2_dp_misc"
+ }
+]
