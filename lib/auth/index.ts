@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { ApiError } from "@/lib/api";
 import { AUTH_PROVIDER, isBootstrapAdmin } from "./config";
-import { sessionUserId } from "./session";
+import { sessionUser } from "./session";
 import { supabaseServer } from "./supabase";
 
 /** Fields of the signed-in user that are safe to use anywhere (no password hash). */
@@ -69,9 +69,7 @@ async function loadSupabaseUser(): Promise<CurrentUser | null> {
 /** The signed-in user for this request, or null for guests. Cached per request. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   if (AUTH_PROVIDER === "supabase") return loadSupabaseUser();
-  const userId = await sessionUserId();
-  if (!userId) return null;
-  return prisma.user.findUnique({ where: { id: userId }, select: publicUserSelect });
+  return sessionUser(publicUserSelect);
 });
 
 /** For API routes: the signed-in user or a 401. */

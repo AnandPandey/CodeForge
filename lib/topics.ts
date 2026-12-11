@@ -1,29 +1,28 @@
 import { prisma } from "@/lib/prisma";
-import { visibleProblemWhere, type Viewer } from "@/lib/access";
+import type { Viewer } from "@/lib/access";
+import { publicTopicStructure } from "@/lib/public-data";
 
 /** Roadmap topics with per-user progress and difficulty distribution. */
 export async function getRoadmap(viewer: Viewer) {
-  const topics = await prisma.topic.findMany({
-    orderBy: { order: "asc" },
-    include: {
-      problems: {
-        where: { problem: visibleProblemWhere(viewer) },
-        select: {
-          problem: {
-            select: { difficulty: true, states: { where: { userId: viewer?.id ?? "__guest__" }, select: { solved: true, attempts: true } } },
-          },
-        },
-      },
-    },
-  });
-  const rows = topics.map(({ problems, ...t }) => {
-    const ps = problems.map((p) => p.problem);
-    const solved = ps.filter((p) => p.states[0]?.solved).length;
+  // Public structure is cached; per-user progress and the viewer's own unpublished problems are read fresh.
+  const [{ topics, problemsByTopic }, states, own] = await Promise.all([
+    publicTopicStructure(),
+    viewer ? prisma.userProblemState.findMany({ where: { userId: viewer.id }, select: { problemId: true, solved: true, attempts: true } }) : [],
+    viewer
+      ? prisma.problem.findMany({
+          where: { ownerId: viewer.id, OR: [{ visibility: { not: "PUBLIC" } }, { isDraft: true }] },
+          select: { id: true, difficulty: true, topics: { select: { topicId: true } } },
+        })
+      : [],
+  ]);
+  const state = new Map(states.map((s) => [s.problemId, s]));
+  const rows = topics.map((t) => {
+    const ps = [...(problemsByTopic[t.id] ?? []), ...own.filter((p) => p.topics.some((x) => x.topicId === t.id)).map((p) => ({ id: p.id, difficulty: p.difficulty }))];
     return {
       ...t,
       total: ps.length,
-      solved,
-      attempted: ps.filter((p) => (p.states[0]?.attempts ?? 0) > 0).length,
+      solved: ps.filter((p) => state.get(p.id)?.solved).length,
+      attempted: ps.filter((p) => (state.get(p.id)?.attempts ?? 0) > 0).length,
       difficulty: {
         EASY: ps.filter((p) => p.difficulty === "EASY").length,
         MEDIUM: ps.filter((p) => p.difficulty === "MEDIUM").length,

@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@/app/generated/prisma/client";
 import { SESSION_COOKIE, SESSION_DAYS } from "./config";
 import { newToken, sha256 } from "./tokens";
 
@@ -30,6 +31,23 @@ export async function sessionUserId(): Promise<string | null> {
     return null;
   }
   return session.userId;
+}
+
+/**
+ * The signed-in user for the current session cookie in ONE query (session joined to user), or null.
+ * `select` is the user fields to return. Expired sessions are removed.
+ */
+export async function sessionUser<S extends Prisma.UserSelect>(select: S) {
+  const store = await cookies();
+  const token = store.get(SESSION_COOKIE)?.value;
+  if (!token) return null;
+  const session = await prisma.session.findUnique({ where: { id: sha256(token) }, select: { id: true, expiresAt: true, user: { select: select } } });
+  if (!session) return null;
+  if (session.expiresAt < new Date()) {
+    await prisma.session.delete({ where: { id: session.id } }).catch(() => {});
+    return null;
+  }
+  return session.user as Prisma.UserGetPayload<{ select: S }>;
 }
 
 export async function destroySession() {

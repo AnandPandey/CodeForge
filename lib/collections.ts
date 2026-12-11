@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { visibleProblemWhere, type Viewer } from "@/lib/access";
+import { publicCollectionStructure } from "@/lib/public-data";
 import type { Prisma } from "@/app/generated/prisma/client";
 
 const collectionWhere = (viewer: Viewer): Prisma.CollectionWhereInput =>
@@ -52,16 +53,28 @@ async function items(viewer: Viewer, collectionIds: string[]) {
 export type CollectionItem = Awaited<ReturnType<typeof items>>[number];
 
 export async function listCollections(viewer: Viewer) {
-  const cols = await prisma.collection.findMany({ where: collectionWhere(viewer), orderBy: [{ kind: "asc" }, { order: "asc" }, { createdAt: "asc" }] });
-  const all = await items(viewer, cols.map((c) => c.id));
+  // Public lists and plans use the cached structure plus the viewer's solved set (one small query).
+  // Collections the viewer owns privately fall back to loading their items directly.
+  const [cols, structure, solvedRows] = await Promise.all([
+    prisma.collection.findMany({ where: collectionWhere(viewer), orderBy: [{ kind: "asc" }, { order: "asc" }, { createdAt: "asc" }] }),
+    publicCollectionStructure(),
+    viewer ? prisma.userProblemState.findMany({ where: { userId: viewer.id, solved: true }, select: { problemId: true } }) : [],
+  ]);
+  const solved = new Set(solvedRows.map((r) => r.problemId));
+  const privateIds = cols.filter((c) => c.visibility !== "PUBLIC").map((c) => c.id);
+  const privateItems = privateIds.length ? await items(viewer, privateIds) : [];
+  const difficulties = ["EASY", "MEDIUM", "HARD"] as const;
   return cols.map((c) => {
-    const mine = all.filter((i) => i.collectionId === c.id);
+    const mine =
+      c.visibility === "PUBLIC"
+        ? (structure[c.id] ?? []).map((i) => ({ difficulty: i.difficulty, judged: i.judged, solved: solved.has(i.problemId) }))
+        : privateItems.filter((i) => i.collectionId === c.id).map((i) => ({ difficulty: i.problem.difficulty, judged: i.problem.judged, solved: i.solved }));
     return {
       ...c,
       total: mine.length,
       done: mine.filter((i) => i.solved).length,
-      judged: mine.filter((i) => i.problem.judged).length,
-      byDifficulty: (["EASY", "MEDIUM", "HARD"] as const).map((d) => ({ difficulty: d, total: mine.filter((i) => i.problem.difficulty === d).length })),
+      judged: mine.filter((i) => i.judged).length,
+      byDifficulty: difficulties.map((d) => ({ difficulty: d, total: mine.filter((i) => i.difficulty === d).length })),
     };
   });
 }

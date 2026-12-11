@@ -150,6 +150,11 @@ export function problemFilterWhere(viewer: Viewer, f: ProblemFilters): Prisma.Pr
 }
 
 /** Problem summaries matching the filters, paginated. Shared by the API and pages. */
+/** Number of problems matching the filters, without loading any rows (for headers and totals). */
+export function countProblems(viewer: Viewer, f: ProblemFilters = {}) {
+  return prisma.problem.count({ where: problemFilterWhere(viewer, f) });
+}
+
 export async function listProblems(viewer: Viewer, f: ProblemFilters) {
   const where = problemFilterWhere(viewer, f);
   const pageSize = Math.min(Math.max(f.pageSize ?? 50, 1), 200);
