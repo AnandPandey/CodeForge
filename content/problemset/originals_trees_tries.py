@@ -84,11 +84,11 @@ def _tag_ops(rng, n, alpha, maxlen):
         r = rng.random()
         t = rng.choice(pool)
         if r < 0.3:
-            ops.append("register")
+            ops.append("addTag")
             args.append([t])
             live.append(t)
         elif r < 0.45:
-            ops.append("unregister")
+            ops.append("removeTag")
             args.append([rng.choice(live) if live and rng.random() < 0.7 else t])
         elif r < 0.75:
             ops.append("countUnder")
@@ -654,23 +654,23 @@ class Solution:
 A content system lets editors register tags such as `news` or `newsfeed`. Implement `TagRegistry`:
 
 - `TagRegistry()` creates an empty registry.
-- `register(tag)` adds `tag`. Returns `true` if it was not registered at that moment, `false` if it already was.
-- `unregister(tag)` removes `tag`. Returns `true` if it was registered, `false` otherwise.
+- `addTag(tag)` adds `tag`. Returns `true` if it was not registered at that moment, `false` if it already was.
+- `removeTag(tag)` removes `tag`. Returns `true` if it was registered, `false` otherwise.
 - `countUnder(prefix)` returns how many **currently registered** tags start with `prefix` (a tag starts with itself).
 - `hasAncestor(tag)` returns `true` if some currently registered tag is a **proper** prefix of `tag` (shorter, and equal to its beginning). `tag` itself need not be registered.
 
 Tests list the operations and their arguments; the expected output lists each operation's return value.
 """,
         constraints="- `1 <= tag.length, prefix.length <= 30`, lowercase letters only.\n- At most `3 * 10^4` calls in total.",
-        hints=["A trie node can hold both an `is registered` flag and a counter of registered tags in its subtree.", "`unregister` just clears the flag and decrements the counters along the path; there is no need to delete nodes."],
-        editorial="Trie where each node has `end` (a tag stops here) and `sub` (registered tags in the subtree). register/unregister first check `end` along the path, then adjust `sub` on every node of the path. countUnder returns the `sub` of the prefix node. hasAncestor walks the tag and checks `end` on every node except the last. All O(length).",
-        signature=cls("TagRegistry", [], [("register", [("tag", "string")], "boolean"), ("unregister", [("tag", "string")], "boolean"), ("countUnder", [("prefix", "string")], "int"), ("hasAncestor", [("tag", "string")], "boolean")]),
+        hints=["A trie node can hold both an `is registered` flag and a counter of registered tags in its subtree.", "`removeTag` just clears the flag and decrements the counters along the path; there is no need to delete nodes."],
+        editorial="Trie where each node has `end` (a tag stops here) and `sub` (registered tags in the subtree). addTag/removeTag first check `end` along the path, then adjust `sub` on every node of the path. countUnder returns the `sub` of the prefix node. hasAncestor walks the tag and checks `end` on every node except the last. All O(length).",
+        signature=cls("TagRegistry", [], [("addTag", [("tag", "string")], "boolean"), ("removeTag", [("tag", "string")], "boolean"), ("countUnder", [("prefix", "string")], "int"), ("hasAncestor", [("tag", "string")], "boolean")]),
         samples=[
-            ([["TagRegistry", "register", "register", "register", "countUnder", "hasAncestor", "unregister", "countUnder"], [[], ["news"], ["newsfeed"], ["news"], ["new"], ["newsfeed"], ["news"], ["new"]]],
+            ([["TagRegistry", "addTag", "addTag", "addTag", "countUnder", "hasAncestor", "removeTag", "countUnder"], [[], ["news"], ["newsfeed"], ["news"], ["new"], ["newsfeed"], ["news"], ["new"]]],
              "Registering \"news\" again returns false. Two tags start with \"new\"; \"news\" is a proper prefix of \"newsfeed\". After removing \"news\" one tag remains."),
         ],
         hidden=lambda rng: [
-            [["TagRegistry", "hasAncestor", "countUnder", "unregister", "register", "hasAncestor", "hasAncestor"], [[], ["a"], ["a"], ["a"], ["a"], ["a"], ["ab"]]],
+            [["TagRegistry", "hasAncestor", "countUnder", "removeTag", "addTag", "hasAncestor", "hasAncestor"], [[], ["a"], ["a"], ["a"], ["a"], ["a"], ["ab"]]],
             _tag_ops(rng, 40, "ab", 4),
             _tag_ops(rng, 500, "abc", 6),
             _tag_ops(rng, 3000, "ab", 10),
@@ -691,7 +691,7 @@ class TagRegistry:
                 return None
         return node
 
-    def register(self, tag: str) -> bool:
+    def addTag(self, tag: str) -> bool:
         node = self._find(tag)
         if node is not None and node.get("$"):
             return False
@@ -702,7 +702,7 @@ class TagRegistry:
         node["$"] = True
         return True
 
-    def unregister(self, tag: str) -> bool:
+    def removeTag(self, tag: str) -> bool:
         node = self._find(tag)
         if node is None or not node.get("$"):
             return False

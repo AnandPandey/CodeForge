@@ -98,3 +98,22 @@ describe("starter code and program building", () => {
     expect(remapErrorLines("JAVA", "Main.java:4: error")).toBe("Main.java:4: error");
   });
 });
+
+describe("validateSig reserved names", () => {
+  const cls = (method: string, param = "tag") => ({
+    kind: "class" as const,
+    className: "Registry",
+    constructorParams: [],
+    methods: [{ name: method, params: [{ name: param, type: "string" as const }], returnType: "boolean" as const }],
+  });
+  it("rejects names that are keywords in a supported language", () => {
+    for (const bad of ["register", "delete", "new", "class", "default", "lambda", "final"]) {
+      expect(validateSig(cls(bad)), bad).toMatch(/Invalid method name/);
+      expect(validateSig(cls("ok", bad)), bad).toMatch(/Invalid parameter name/);
+    }
+  });
+  it("accepts ordinary names", () => {
+    expect(validateSig(cls("addTag"))).toBeNull();
+    expect(validateSig(cls("unregister"))).toBeNull();
+  });
+});
