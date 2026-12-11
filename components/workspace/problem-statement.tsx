@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Clock, Cpu, ExternalLink, Pencil, TriangleAlert } from "lucide-react";
-import type { FunctionSpec } from "@/lib/templates";
+import { isClassSig, isRoundtripSig, type Param, type ProblemSig } from "@/lib/judge/spec";
 import type { ProblemDetail } from "@/lib/problems";
 import type { Difficulty } from "@/app/generated/prisma/enums";
 import { DifficultyBadge } from "@/components/ui/difficulty-badge";
@@ -19,6 +19,15 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+const params = (ps: Param[]) => ps.map((p) => `${p.name}: ${p.type}`).join(", ");
+function signatureText(spec: ProblemSig): string {
+  if (isClassSig(spec)) {
+    return [`${spec.className}(${params(spec.constructorParams)})`, ...spec.methods.map((m) => `${m.name}(${params(m.params)}) → ${m.returnType}`)].join("\n");
+  }
+  if (isRoundtripSig(spec)) return [`${spec.encode}(value: ${spec.valueType}) → string`, `${spec.decode}(data: string) → ${spec.valueType}`].join("\n");
+  return `${spec.name}(${params(spec.params)}) → ${spec.returnType}${spec.returnType === "void" ? `  (answer: final state of ${spec.params[spec.outputParam ?? 0].name})` : ""}`;
+}
+
 const pre = "overflow-x-auto rounded-md border border-line bg-surface p-3 font-mono text-[13px] leading-relaxed whitespace-pre-wrap text-ink-2";
 
 export function ProblemStatement({
@@ -31,7 +40,7 @@ export function ProblemStatement({
   related: { slug: string; title: string; difficulty: Difficulty }[];
 }) {
   const examples = (problem.examples as Example[]) ?? [];
-  const spec = problem.functionSpec as FunctionSpec | null;
+  const spec = problem.functionSpec as ProblemSig | null;
   return (
     <article className="space-y-6 p-5">
       <header className="space-y-3">
@@ -87,14 +96,16 @@ export function ProblemStatement({
       <Markdown>{problem.statement}</Markdown>
 
       {problem.mode === "FUNCTION" && spec && (
-        <Section title="Function">
+        <Section title={isClassSig(spec) ? "Class" : isRoundtripSig(spec) ? "Codec" : "Function"}>
           <p className="text-xs text-ink-muted">
-            Implement <code className="font-mono">Solution.{spec.name}</code>. Input parsing and output are handled for you; tests give one
-            argument per line in JSON notation.
+            {isClassSig(spec)
+              ? "Implement this class. The judge calls the operations in the order the test lists them."
+              : isRoundtripSig(spec)
+                ? "Implement both methods. The judge encodes with one instance, decodes with another and compares the result with the original."
+                : <>Implement <code className="font-mono">Solution.{spec.name}</code>. Input parsing and output are handled for you.</>}{" "}
+            Tests write each argument as JSON; linked lists, trees and nodes use LeetCode&apos;s conventions.
           </p>
-          <pre className={pre}>
-            {spec.name}({spec.params.map((p) => `${p.name}: ${p.type}`).join(", ")}) → {spec.returnType}
-          </pre>
+          <pre className={pre}>{signatureText(spec)}</pre>
         </Section>
       )}
       {problem.inputFormat && <Section title="Input"><Markdown>{problem.inputFormat}</Markdown></Section>}

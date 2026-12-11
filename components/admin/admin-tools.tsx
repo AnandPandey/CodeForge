@@ -5,10 +5,12 @@ import { useRef, useState } from "react";
 import { FileUp } from "lucide-react";
 import { apiFetch, errorMessage } from "@/lib/client-api";
 import { Button, Field, FormError, inputClass, monoInputClass } from "@/components/ui/form";
+import { useConfirm } from "@/components/confirm";
 
 type Topic = { id: string; slug: string; name: string; description: string; order: number; prerequisites: string[]; _count: { problems: number } };
 
 export function TopicManager({ topics }: { topics: Topic[] }) {
+  const confirm = useConfirm();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
@@ -35,7 +37,7 @@ export function TopicManager({ topics }: { topics: Topic[] }) {
     }
   }
   async function remove(t: Topic) {
-    if (!window.confirm(`Delete topic "${t.name}"? Problems keep existing but lose this topic.`)) return;
+    if (!(await confirm({ title: `Delete topic "${t.name}"?`, description: "Problems keep existing but lose this topic.", confirmLabel: "Delete", destructive: true }))) return;
     try {
       await apiFetch(`/api/admin/topics/${t.id}`, { method: "DELETE" });
       router.refresh();
@@ -115,20 +117,28 @@ export function DatasetImport() {
   );
 }
 
-const PLAN_EXAMPLE = `{
-  "slug": "graphs-week",
-  "name": "Graphs Week",
-  "description": "Seven days of graph problems.",
-  "platform": true,
+const COLLECTION_EXAMPLE = `{
+  "slug": "neetcode-250",
+  "name": "NeetCode 250",
+  "description": "Imported list.",
+  "kind": "LIST",
+  "attribution": "List supplied by the administrator.",
   "items": [
-    { "section": "Day 1", "problem": "island-count" },
-    { "section": "Day 2", "title": "Clone Graph", "difficulty": "MEDIUM", "url": "https://leetcode.com/problems/clone-graph/" }
+    { "problem": "two-sum", "section": "Arrays & Hashing" },
+    { "problem": "valid-anagram", "section": "Arrays & Hashing" }
   ]
 }`;
 
-export function PlanCreator() {
+const COMPANY_EXAMPLE = `{
+  "replace": false,
+  "companies": [
+    { "name": "Example Corp", "problems": ["two-sum", "lru-cache"] }
+  ]
+}`;
+
+function JsonPost({ label, hint, example, endpoint }: { label: string; hint: string; example: string; endpoint: string }) {
   const router = useRouter();
-  const [text, setText] = useState(PLAN_EXAMPLE);
+  const [text, setText] = useState(example);
   const [msg, setMsg] = useState<string | null>(null);
   async function submit() {
     setMsg(null);
@@ -139,8 +149,8 @@ export function PlanCreator() {
       return setMsg("Not valid JSON");
     }
     try {
-      const { plan } = await apiFetch<{ plan: { slug: string } }>("/api/admin/plans", { method: "POST", body });
-      setMsg(`Saved plan “${plan.slug}”.`);
+      const res = await apiFetch<Record<string, unknown>>(endpoint, { method: "POST", body });
+      setMsg(`Saved: ${JSON.stringify(res)}`);
       router.refresh();
     } catch (err) {
       setMsg(errorMessage(err));
@@ -148,13 +158,35 @@ export function PlanCreator() {
   }
   return (
     <div className="space-y-2">
-      <Field label="Plan JSON" htmlFor="plan-json" hint="Items reference local problems by slug, or external problems by title + difficulty + url. Re-saving a slug replaces its items.">
-        <textarea id="plan-json" rows={12} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} className={monoInputClass} />
+      <Field label={label} htmlFor={`json-${endpoint}`} hint={hint}>
+        <textarea id={`json-${endpoint}`} rows={11} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} className={monoInputClass} />
       </Field>
       <div className="flex items-center justify-end gap-3">
-        {msg && <span className="text-sm text-ink-2">{msg}</span>}
-        <Button variant="secondary" onClick={submit}>Save plan</Button>
+        {msg && <span className="max-w-md truncate text-sm text-ink-2" title={msg}>{msg}</span>}
+        <Button variant="secondary" onClick={submit}>Save</Button>
       </div>
     </div>
+  );
+}
+
+export function CollectionImport() {
+  return (
+    <JsonPost
+      label="List or plan JSON"
+      hint="Platform collection (public). Members are existing problem slugs or LeetCode slugs; unknown ones are reported. Re-saving a slug replaces its members."
+      example={COLLECTION_EXAMPLE}
+      endpoint="/api/admin/collections"
+    />
+  );
+}
+
+export function CompanyImport() {
+  return (
+    <JsonPost
+      label="Company tags JSON"
+      hint="CodeForge bundles no company data. Import tags you are entitled to use; they enable the Company filter on Problems."
+      example={COMPANY_EXAMPLE}
+      endpoint="/api/admin/companies"
+    />
   );
 }

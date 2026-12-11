@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Circle, CircleCheck, CircleDot, ListChecks, Lock } from "lucide-react";
+import { Circle, CircleCheck, CircleDot, ExternalLink, ListChecks, Lock } from "lucide-react";
 import type { ProblemSummary } from "@/lib/problems";
 import { DifficultyBadge } from "@/components/ui/difficulty-badge";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -66,8 +66,13 @@ export function ProblemTable({
                   {p.label && <span className="mr-1.5 text-ink-muted">{p.label}.</span>}
                   {p.title}
                 </Link>
-                {p.source === "CUSTOM" && p.hiddenTestCount === 0 && (
+                {p.source === "CUSTOM" && p.judged && p.hiddenTestCount === 0 && (
                   <span className="ml-2 text-[11px] text-warning" title="Only sample tests are configured">samples only</span>
+                )}
+                {!p.judged && (
+                  <span className="ml-2 inline-flex items-center gap-1 text-[11px] text-ink-muted" title="No tests on CodeForge: opens the original problem">
+                    <ExternalLink className="size-3" aria-hidden />link
+                  </span>
                 )}
               </td>
               <td className="hidden py-2.5 pr-4 lg:table-cell">
@@ -83,7 +88,7 @@ export function ProblemTable({
                 </div>
               </td>
               <td className="hidden py-2.5 pr-4 md:table-cell"><SourceLabel p={p} /></td>
-              <td className="py-2.5 pr-4"><DifficultyBadge difficulty={p.difficulty} /></td>
+              <td className="py-2.5 pr-4"><span className="inline-flex items-center gap-1"><DifficultyBadge difficulty={p.difficulty} />{p.difficultyEstimated && <span className="text-[10px] text-ink-muted" title="Difficulty is CodeForge's estimate">est.</span>}</span></td>
               {showBookmark && (
                 <td className="py-1 pr-3"><BookmarkButton problemId={p.id} initial={p.bookmarked} /></td>
               )}

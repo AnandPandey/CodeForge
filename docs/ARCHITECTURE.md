@@ -8,7 +8,10 @@
 | Database | PostgreSQL 16 via Prisma 7 (`@prisma/adapter-pg`) | `prisma/schema.prisma` |
 | Auth | Local (bcrypt + DB sessions) or Supabase Auth | `lib/auth/`, `app/api/auth/*`, `proxy.ts` |
 | Judge | Node.js service in a hardened Docker container | `judge/` |
-| Curated content | Python builder → JSON → seed | `content/`, `prisma/seed.ts` |
+| Curated content | Python modules → judge-verified JSON → seed | `content/problemset/`, `content/built/`, `prisma/seed.ts` |
+| Catalog | NeetCode dataset (MIT) → problems + collections | `content/catalog.ts`, `content/vendor/` |
+| GitHub sync | OAuth App + Git Data API | `lib/github/`, `app/api/github/`, docs/GITHUB.md |
+| UI primitives | shadcn/ui (Radix + cva + `cn`) on CodeForge tokens | `components/ui/`, `components.json` |
 
 The judge is a separate process/container. **User code is never executed in the Next.js process.**
 
@@ -26,15 +29,17 @@ The judge is a separate process/container. **User code is never executed in the 
 - `UserProblemState` — solved/attempts/last verdict + code drafts (JSON per language).
 - `Bookmark`, `ProblemNote` — per user.
 - `Contest` — university contest archive (owner, university, year, round, visibility).
-- `StudyPlan`, `StudyPlanItem` (local problem or external reference), `StudyPlanCheck` (manual ticks for external items).
+- `Collection` + `CollectionProblem` — lists (Blind 75, NeetCode 150, …) and study plans; members are problems, never copies. `Company` + `ProblemCompany` — admin-imported tags. `Problem.leetcodeSlug` is unique, so a real problem exists once.
+- `UserProblemState.selfReported` — progress for problems CodeForge cannot judge.
+- `GithubConnection` (encrypted token, repo, settings) and `GithubSync` (one row per user/problem/language with status and error).
 
 Decision: the brief listed separate `CustomProblem/CustomTestCase/CustomSubmission` tables. They were unified with the curated ones so both kinds share one judge path, one workspace and one set of queries.
 
 ## Judging pipeline (`lib/judge/run.ts`)
 1. Load the problem and tests. Run → samples (or custom input; if the author stored a reference solution, it is run first to produce the expected output). Submit → samples + hidden, samples first.
-2. Build the program (`lib/judge/harness.ts`): for `FUNCTION` problems append a language-specific driver that parses one JSON argument per line, calls `Solution.<method>`, and prints the return value after a marker.
+2. Build the program (`lib/judge/harness.ts`, signatures in `lib/judge/spec.ts`): for `FUNCTION` problems append a language-specific driver that parses one JSON argument per line (lists, trees, nodes, design-class operations, codecs), calls the user's code, and prints the answer after a marker. Python/JS drivers interpret the embedded signature; Java/C++ drivers are generated per signature.
 3. `POST /execute` to the judge with source, inputs, time and memory limits. The judge never receives expected outputs.
-4. Grade each test with the problem's checker (`lib/judge/compare.ts`: exact lines, tokens, or float tolerance).
+4. Grade each test with the problem's checker (`lib/judge/compare.ts`: exact/structural JSON with float tolerance, order-insensitive, or a special judge in `lib/judge/special.ts`).
 5. Verdict = first failing test's status; all pass → `ACCEPTED`, or `PASSED_SAMPLES` if the problem has no hidden tests (not official, doesn't mark solved).
 6. Store the submission; for Submit, update `UserProblemState` (solved only on `ACCEPTED`; never un-solved).
 

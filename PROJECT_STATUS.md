@@ -1,52 +1,49 @@
 # CodeForge — Project Status
 
-_Last updated: 2026-12-10_
+_Last updated: 2026-12-11_
 
-## Current phase
-Phase 10 (QA) complete for the core product; Phase 11 docs written. Hosted deployment has not been performed.
+## Where things stand
+Phase 2 (catalog + NeetCode 150 judging + GitHub sync + shadcn/ui) is implemented and verified: lint, types, 112 unit tests, judge integration tests, production build, and 10/10 end-to-end tests (including the real-GitHub spec) pass on Next.js 16.5.1.
 
-## Definition of done — status
-| Requirement | Status | Evidence |
-| --- | --- | --- |
-| Register / log in / log out / reset / verify | ✅ (local auth) | E2E `standard-workflow.spec.ts`; manual |
-| Browse problems, open one, write Java, run, real compile + execution | ✅ | E2E + manual (javac errors, 2/2 samples) |
-| Real verdicts against real tests (AC/WA/CE/RE/TLE/MLE/OLE) | ✅ | E2E verdict test, judge integration tests |
-| Upload university contest HTML, extract, correct, add tests | ✅ | E2E `custom-contest-workflow.spec.ts`, parser unit tests |
-| Imported problem executable, submit, real results | ✅ | same E2E (sample-passing hack rejected by hidden tests) |
-| Hidden tests private | ✅ | E2E asserts API payloads + page HTML |
-| Submission history, solved status persist across refresh and re-login | ✅ | E2E |
-| Runs locally with documented steps; builds; tests pass | ✅ | README; `next build` ok; 41 unit + 15 integration + 5 E2E passing |
+## What exists
+**Platform (phase 1, merged):** auth (local or Supabase), roadmap, explorer, workspace (Monaco, 4 languages), sandboxed judge, HTML/ZIP contest importer with test management, contest archive, bookmarks, notes, submissions, dashboard, admin, Ctrl+K search, light/dark themes.
 
-## Architecture decisions
-- Kept the repo's stack: Next.js 16.4 App Router, React 19, Prisma 7 + `@prisma/adapter-pg`, Tailwind v4 with the existing token design system (dark default + light theme). shadcn/ui not added (the repo already had a consistent small kit).
-- Custom self-hosted judge (`judge/`) instead of Judge0/Piston (both need privileged containers; Judge0 needs cgroup v1). See docs/ARCHITECTURE.md and docs/SECURITY.md.
-- One `Problem`/`TestCase`/`Submission` model for curated and imported problems (instead of separate Custom* tables) so both use the identical judge path.
-- `FUNCTION` mode (LeetCode-style `Solution` class + generated drivers for 4 languages) and `STDIN_STDOUT` mode (contest style).
-- Sample-only problems return `PASSED_SAMPLES`, never `ACCEPTED`, and are not marked solved.
-- Auth: `AUTH_PROVIDER=local` (default) or `supabase`. Authorization in `lib/access.ts`; admins don't see other users' private problems.
-- `cacheComponents` disabled (all pages are per-user/dynamic). Tailwind source scanning restricted (`app/globals.css`) so it never scans the 18 MB dataset.
-- Migrations were squashed into a new `init` (the earlier single-user ContestLab schema was incompatible).
+**Phase 2:**
+- **Catalog**: 420 problems from NeetCode's public list (MIT; `content/vendor/`), facts only, NeetCode's difficulty kept verbatim and enforced by the content build. One `Problem` row per real problem (`leetcodeSlug` unique); Blind 75 / NeetCode 150 / practice list are `Collection`s.
+- **Judged content**: all 150 NeetCode 150 problems + 3 extra catalog problems + 4 CodeForge originals = **157 problems, 1,810 tests**, original statements, reference solutions run on the real judge to produce expected outputs. 37 phase-1 originals that duplicated catalog problems were retired by the seed.
+- **Judge drivers** for Python/Java/C++/JS: arrays, `list<…>`, `char`, `uint32`, linked lists (cycles, random pointers), trees (+ node references), graph nodes, in-place `void`, design classes, codecs. Checkers: exact/structural JSON, order-insensitive, nested order-insensitive, special judges (palindrome, topological order, alien dictionary).
+- **Link-out problems** (no CodeForge tests): reference page, free alternative link for premium problems, self-reported progress (labeled), notes, bookmarks.
+- **Filters**: list, topic, difficulty, judged/link-out, source, status, bookmark; company filter appears when an admin has imported tags.
+- **Admin**: import collections (e.g. NeetCode 250 if the admin may use it) and company tags; both accept only existing problem slugs.
+- **GitHub sync** (docs/GITHUB.md): OAuth, AES-256-GCM encrypted token, create/select repo (private default), auto + manual sync, retry, status, disconnect + revoke.
+- **shadcn/ui**: `components.json`, `cn()`, Button, Input/Textarea/NativeSelect, Label, Badge, Progress, Tabs, Dialog, AlertDialog (promise-based confirm replaces `window.confirm`), DropdownMenu, Checkbox, Tooltip on Radix. `components/ui/form.tsx` is a compatibility layer so existing call sites keep working. Selects are native `<select>` styled like shadcn inputs (keeps form semantics and mobile behavior).
 
-## Completed features
-Landing page (real stats) · auth pages · dashboard (stats, 7-day activity chart, streaks, topic & difficulty progress, recently solved, continue, bookmarks, recent submissions, contest progress) · roadmap (17 topics, stages from prerequisites, recommendations, search) · topic pages · problem explorer (search, topic/difficulty/source/status/bookmark filters, sort, pagination) · study plans (CodeForge Core 44, Blind 75 reference list, Contest Prep Sprint; filters; continue; manual ticks for external items) · workspace (resizable split panes, Monaco, 4 languages, font size, light/dark editor, reset, autosave to DB / localStorage for guests, custom input, test cases, results, submissions, notes, editorial & hints, bookmarks, shortcuts Ctrl+Enter / Ctrl+Shift+Enter / Ctrl+S) · judge (sandboxed, real metrics) · importer (HTML/HTM/ZIP, multi-file, drag & drop, configurable CSS selectors, sanitized preview, missing-field highlighting, tests from ZIP/JSON) · test manager (manual, JSON, ZIP, edit, delete, reorder, sample/hidden toggle, add examples, reference-solution validation and output generation) · contest archive (create/edit/delete, university/year/round, private/public with rights confirmation, search, progress, export/import packages) · bookmarks · notes (search) · submissions history · profile & password change · Ctrl+K global search · admin (stats, curated problems, topics CRUD, JSON dataset import, plan creation, public contests) · Supabase RLS lockdown SQL · docs.
+## Verified
+| Area | Evidence |
+| --- | --- |
+| Judged content | `npm run content:verify`: all 157 reference solutions pass all stored tests on the judge |
+| Drivers | 30 solution tests (Java/C++/JS) for linked lists, cycles, random lists, graphs, trees, in-place, design classes, codecs; compile test over all 90 distinct signature shapes × 4 languages; round-trip of every value type × 4 languages (it found and fixed a real C++ bug) |
+| Checkers/spec/catalog/GitHub logic | 112 unit tests |
+| GitHub | `scripts/github-live-check.ts` against real GitHub (15 checks: private default, single commit, layout, in-place update, no duplicates, no-op sync, auth error mapping); app-level e2e against real GitHub (auto-sync, update, manual sync, revoked token → retry, disconnect, token encrypted at rest and absent from responses) |
+| Lint / types | clean (4 warnings in an untracked `.github/modernize/` folder not created by this work) |
+| E2E | 10/10 Playwright tests pass on the final code (catalog, structures through the judge, phase-1 workflows, custom contest, GitHub sync against real GitHub) |
+| Production build | `next build` exits 0 (needed Next.js 16.4.2 → 16.5.1, see decisions) |
 
-## Tests
-- `npm test` — 41 unit tests: HTML parser (3 page styles, rules, XSS stripping, missing fields), heading classifier, ZIP traversal/bomb/limits, test pairing, JSON tests, checkers, driver generation, streaks.
-- `npm run test:integration` — 15 tests: real Java/C++/JS solutions through the judge, WA, CE, line numbers.
-- `npm run content:verify` — all 44 reference solutions pass all 316 tests on the judge.
-- `npm run test:e2e` — 5 Playwright tests: both required workflows end to end, verdicts, guest restrictions, cross-user privacy.
+## Decisions
+- **Next.js 16.4.2 → 16.5.1** (with `eslint-config-next`): `next build` began failing with a security error because 7 moderate advisories (GHSA-mfr8-8qww-v76h and others, affecting 16.0.0–16.4.4) apply to 16.4.2; confirmed independently with `npm audit`. 16.5.1 is a non-major fix and the full gate suite passes on it. Other transitive advisories reported by `npm audit` (Prisma CLI tooling, cheerio, DOMPurify via Monaco, …) were not addressed here.
+- Catalog uses only factual metadata from an MIT dataset; statements are original. NeetCode 250 and company tags are not bundled (not in that dataset / proprietary).
+- Difficulty: NeetCode's rating verbatim. Custom/imported problems default to an estimate flagged `difficultyEstimated` and shown as "est.".
+- Collections replace study-plan items; self-reported progress is allowed only for problems with no tests.
+- GitHub: one atomic commit per sync via the Git Data API; scope `repo`; GitHub App (finer-grained) was not used because the requirement was OAuth.
+- The judge output cap is 4 MB (large backtracking outputs); `.gitattributes` pins LF for `judge/` (CRLF broke the container entrypoint on Windows).
 
-## Not done / known limitations
-- **Supabase Auth path** is implemented but not exercised against a live Supabase project (no project available in this environment).
-- **Email delivery** in local mode: links are logged (and shown in development); no SMTP integration.
-- **Code formatting** button not implemented (Monaco ships no formatters for Python/Java/C++ without extra language servers).
-- **NeetCode 150/250** plans are not bundled (proprietary curation); admins can import any list as a plan.
-- **Light theme**: tokens verified via computed styles; the browser-pane screenshots did not reflect the switch, so it has not been visually reviewed.
-- Rate limiter is in-memory per process.
-- No hosted deployment has been done (Vercel/Supabase/judge host steps are documented in docs/DEPLOYMENT.md).
-- An existing Neon database from the earlier ContestLab milestones must be reset before `prisma migrate deploy` (migrations were squashed).
+## Known limitations / not done
+- **The browser OAuth redirect to github.com is untested** (needs a registered OAuth App and a human). Callback state check and code exchange are unit-tested; try the flow once by hand.
+- Design problems have lowered call limits (e.g. 2·10^4 operations); some binary-search problems accept O(n) solutions as LeetCode does (O(log n) is stated, not enforced).
+- Retiring superseded curated problems on seed deletes users' progress on them (acceptable here; note for deployed instances).
+- Supabase Auth path is implemented but untested against a live project. No SMTP in local mode. No code-format button. Light theme verified via computed styles only. Not deployed.
 
-## Exact next tasks (if continuing)
-1. Create a Supabase project, set `AUTH_PROVIDER=supabase`, and run the E2E suite against it.
-2. Deploy: app to Vercel, judge to a VM behind HTTPS; run `supabase/rls.sql`.
-3. Optional: shared rate limiter, SMTP mailer, an E2E test for multi-problem ZIP import, more curated problems via `content/build_problems.py`.
+## Next tasks
+1. Register a GitHub OAuth App and try the connect flow by hand.
+2. Review the remaining `npm audit` advisories (mostly dev tooling).
+3. Run a full-page visual pass of the pages touched by the shadcn migration.

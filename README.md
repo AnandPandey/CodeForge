@@ -2,10 +2,10 @@
 
 A free, self-hostable coding practice platform in the spirit of NeetCode and LeetCode:
 
-- a **DSA roadmap** (17 topics) and **44 original curated problems**, each with hidden judge tests;
+- a **DSA roadmap** (17 topics) and a **420-problem catalog** (NeetCode's public list: Blind 75, NeetCode 150 and the practice list) with NeetCode's difficulty ratings. **All 150 NeetCode 150 problems (plus a few extras) are judged here** with original statements and hidden tests; the rest link to the original problem and can be marked solved by hand;
 - a **real online judge** for **Python, Java, C++ and JavaScript**, running in a sandboxed Docker container;
 - an **importer for university contest problems**: upload `.html` / `.htm` pages (or a `.zip` with test files), review and correct what was extracted, add hidden tests, and solve them in the same workspace;
-- a Monaco **coding workspace**, study plans, a contest archive, bookmarks, notes, submissions, progress tracking, Ctrl+K search, an admin panel, and dark/light themes.
+- a Monaco **coding workspace**, lists and study plans (one record per problem, many lists), a contest archive, bookmarks, notes, submissions, progress tracking, Ctrl+K search, an admin panel, dark/light themes, and **GitHub solution sync** (OAuth, private repo by default, one commit per sync; see [docs/GITHUB.md](docs/GITHUB.md)).
 
 Everything runs locally with Docker Compose. No paid APIs, no credit card.
 
@@ -24,7 +24,7 @@ cp .env.example .env            # defaults work as-is for local development
 docker compose up -d --build    # PostgreSQL (port 5433) + judge (port 2358); first build takes a few minutes
 npm install
 npx prisma migrate deploy       # create the schema
-npm run db:seed                 # topics, 44 curated problems with tests, study plans (no users, no fake progress)
+npm run db:seed                 # topics, the 420-problem catalog, judged content, lists and plans (no users, no fake progress)
 npm run dev                     # http://localhost:3000
 ```
 
@@ -48,8 +48,8 @@ There is no free SMTP by default. Verification and password-reset links are **pr
 | `npm run test:integration` | Judge integration tests (needs the judge running) — real Java/C++/JS/Python solutions |
 | `npm run test:e2e` | Playwright end-to-end tests (needs the whole stack; run `npx playwright install chromium` once) |
 | `npm run db:seed` | Seed/refresh curated content (idempotent) |
-| `npm run content:build` | Regenerate `content/problems.json` from `content/build_problems.py` |
-| `npm run content:verify` | Run every curated reference solution through the real judge |
+| `npm run content:build` | Rebuild judged problems (`content/problemset/*.py` → `content/built/*.json`; needs the judge) |
+| `npm run content:verify` | Re-run every reference solution on the real judge against the stored tests |
 
 ---
 
@@ -98,13 +98,17 @@ Contests can be exported as a `.codeforge.json` package (including tests) and im
 
 ---
 
-## Adding curated problems
+## The problem catalog and difficulty
 
-Admins can import a JSON dataset (**Admin → Import JSON problem dataset**) in the format of `content/problems.json` (see `lib/dataset.ts` for the schema). To author many problems, follow `content/build_problems.py`: write the statement, a Python reference solution and a test generator; the script computes expected outputs, and `npm run content:verify` proves they pass on the real judge.
+`content/vendor/neetcode-problem-site-data.json` is NeetCode's public problem list from [neetcode-gh/leetcode](https://github.com/neetcode-gh/leetcode) (MIT, license in `content/vendor/`). From it CodeForge uses **only facts**: title, difficulty, pattern, list membership, and the LeetCode slug. **No statements are copied.** Difficulty is NeetCode's rating, verbatim, and the content build refuses a judged problem whose difficulty differs. Custom/imported problems get an estimated difficulty that is marked "est.".
 
-## Study plans
+- **One record per problem.** Blind 75, NeetCode 150 and the practice list are *collections* that reference problems, so a problem in several lists is still one row with one progress state.
+- **Judged vs link-out.** Problems with CodeForge tests open the full workspace. Others show a reference page (link to the original, a free LintCode link for LeetCode-premium ones, notes, bookmark) and can be marked solved by hand; that progress is labeled "self-reported".
+- **Not bundled:** NeetCode 250 membership (not in the MIT dataset) and company tags (LeetCode's are proprietary). Admins can import both from the Admin page if they have the right to use that data; the Company filter appears once tags exist.
 
-Bundled: **CodeForge Core** (all curated problems in roadmap order), **Blind 75 (reference list)** — titles and links to the public list, with CodeForge equivalents linked where they exist — and a **University Contest Prep Sprint**. NeetCode 150/250 are proprietary curations and are not bundled; admins can add any list as a plan from JSON (Admin page).
+## Authoring judged problems
+
+Judged problems are Python modules in `content/problemset/` (see [content/AUTHORING.md](content/AUTHORING.md)): an original statement, a LeetCode-compatible signature, a reference solution, and test generators. `npx tsx scripts/build-content.ts <module>` runs the reference on the real judge to produce expected outputs. FUNCTION problems support arrays, `list<…>`, linked lists (`ListNode`, cycles, random pointers), trees (`TreeNode`, node references), graph nodes, in-place `void` answers, design classes and codecs; answers can be compared exactly, order-insensitively, or by a special checker (e.g. any valid topological order).
 
 ## License / content
 Code: your repository's license. Curated statements in `content/` are original to this project.

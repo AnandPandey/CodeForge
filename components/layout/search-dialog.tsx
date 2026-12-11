@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpen, Code, LoaderCircle, Map as MapIcon, Search, Trophy } from "lucide-react";
 import { apiFetch } from "@/lib/client-api";
 import { DifficultyBadge } from "@/components/ui/difficulty-badge";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { Difficulty } from "@/app/generated/prisma/enums";
 
 type Results = {
@@ -43,10 +44,6 @@ export function SearchDialog() {
   }, []);
 
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 0);
-  }, [open]);
-
-  useEffect(() => {
     if (!q.trim()) return;
     const t = setTimeout(() => {
       setLoading(true);
@@ -60,8 +57,6 @@ export function SearchDialog() {
     }, 180);
     return () => clearTimeout(t);
   }, [q]);
-
-  if (!open) return null;
 
   const shown = q.trim() ? results : null;
   const rows: Row[] = shown
@@ -98,14 +93,9 @@ export function SearchDialog() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-[12vh]" onMouseDown={() => setOpen(false)}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Search"
-        className="w-full max-w-xl overflow-hidden rounded-xl border border-line bg-surface shadow-2xl"
-        onMouseDown={(e) => e.stopPropagation()}
-      >
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent showClose={false} className="p-0" onOpenAutoFocus={(e) => { e.preventDefault(); inputRef.current?.focus(); }} aria-describedby={undefined}>
+        <DialogTitle className="sr-only">Search</DialogTitle>
         <div className="flex items-center gap-2 border-b border-line px-3">
           <Search className="size-4 text-ink-muted" aria-hidden />
           <input
@@ -113,7 +103,6 @@ export function SearchDialog() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Escape") setOpen(false);
               if (e.key === "ArrowDown") {
                 e.preventDefault();
                 setActive((a) => Math.min(a + 1, rows.length - 1));
@@ -124,18 +113,16 @@ export function SearchDialog() {
               }
               if (e.key === "Enter") go(rows[active]);
             }}
-            placeholder="Search problems, tags, topics, plans, contests…"
+            placeholder="Search problems, tags, topics, lists, contests…"
             aria-label="Search"
             className="h-12 flex-1 bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
           />
           {loading && <LoaderCircle className="size-4 animate-spin text-ink-muted" aria-hidden />}
-          <kbd className="rounded border border-line px-1.5 text-[10px] text-ink-muted">Esc</kbd>
+          <kbd className="mr-6 rounded border border-line px-1.5 text-[10px] text-ink-muted">Esc</kbd>
         </div>
         <div className="max-h-[50vh] overflow-y-auto p-1.5">
           {!q.trim() && <p className="px-3 py-6 text-center text-sm text-ink-muted">Type to search. Try “graph”, “dp” or a contest name.</p>}
-          {shown && rows.length === 0 && (
-            <p className="px-3 py-6 text-center text-sm text-ink-muted">No results for “{q.trim()}”.</p>
-          )}
+          {shown && rows.length === 0 && <p className="px-3 py-6 text-center text-sm text-ink-muted">No results for “{q.trim()}”.</p>}
           {rows.map((row, i) => {
             const Icon = row.icon;
             const showGroup = i === 0 || rows[i - 1].group !== row.group;
@@ -146,9 +133,7 @@ export function SearchDialog() {
                   type="button"
                   onMouseEnter={() => setActive(i)}
                   onClick={() => go(row)}
-                  className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm ${
-                    i === active ? "bg-surface-2 text-ink" : "text-ink-2"
-                  }`}
+                  className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm ${i === active ? "bg-surface-2 text-ink" : "text-ink-2"}`}
                 >
                   <Icon className="size-4 shrink-0 text-ink-muted" aria-hidden />
                   <span className="min-w-0 flex-1 truncate">{row.label}</span>
@@ -158,8 +143,8 @@ export function SearchDialog() {
             );
           })}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 

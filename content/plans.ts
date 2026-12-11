@@ -1,135 +1,36 @@
 /**
- * Study plans. Local problems are referenced by slug. External items reference
- * well-known public practice problems by title and URL only (no statements are
- * copied); users tick those off manually, or solve the linked CodeForge problem
- * that practices the same idea.
+ * Study plans (ordered, sectioned collections). Lists such as Blind 75 and
+ * NeetCode 150 are generated from the catalog dataset in prisma/seed.ts.
  */
-type Item = { section: string; title: string; difficulty: "EASY" | "MEDIUM" | "HARD"; url?: string; local?: string };
+type PlanItem = { slug: string; section: string };
 
-const lc = (slug: string) => `https://leetcode.com/problems/${slug}/`;
+const sprint = (section: string, slugs: string[]): PlanItem[] => slugs.map((slug) => ({ slug, section }));
 
-const BLIND_75: Item[] = [
-  ["Array", "Two Sum", "EASY", "two-sum", "pair-sum-indices"],
-  ["Array", "Best Time to Buy and Sell Stock", "EASY", "best-time-to-buy-and-sell-stock", "single-trade-profit"],
-  ["Array", "Contains Duplicate", "EASY", "contains-duplicate", "duplicate-detector"],
-  ["Array", "Product of Array Except Self", "MEDIUM", "product-of-array-except-self", "product-except-self"],
-  ["Array", "Maximum Subarray", "MEDIUM", "maximum-subarray", "best-contiguous-sum"],
-  ["Array", "Maximum Product Subarray", "MEDIUM", "maximum-product-subarray"],
-  ["Array", "Find Minimum in Rotated Sorted Array", "MEDIUM", "find-minimum-in-rotated-sorted-array"],
-  ["Array", "Search in Rotated Sorted Array", "MEDIUM", "search-in-rotated-sorted-array", "rotated-array-search"],
-  ["Array", "3Sum", "MEDIUM", "3sum", "zero-sum-triplets"],
-  ["Array", "Container With Most Water", "MEDIUM", "container-with-most-water", "widest-water-container"],
-  ["Binary", "Sum of Two Integers", "MEDIUM", "sum-of-two-integers"],
-  ["Binary", "Number of 1 Bits", "EASY", "number-of-1-bits"],
-  ["Binary", "Counting Bits", "EASY", "counting-bits", "set-bit-table"],
-  ["Binary", "Missing Number", "EASY", "missing-number"],
-  ["Binary", "Reverse Bits", "EASY", "reverse-bits"],
-  ["Dynamic Programming", "Climbing Stairs", "EASY", "climbing-stairs", "stair-climbing-ways"],
-  ["Dynamic Programming", "Coin Change", "MEDIUM", "coin-change", "fewest-coins"],
-  ["Dynamic Programming", "Longest Increasing Subsequence", "MEDIUM", "longest-increasing-subsequence", "longest-rising-subsequence"],
-  ["Dynamic Programming", "Longest Common Subsequence", "MEDIUM", "longest-common-subsequence"],
-  ["Dynamic Programming", "Word Break", "MEDIUM", "word-break"],
-  ["Dynamic Programming", "Combination Sum IV", "MEDIUM", "combination-sum-iv"],
-  ["Dynamic Programming", "House Robber", "MEDIUM", "house-robber"],
-  ["Dynamic Programming", "House Robber II", "MEDIUM", "house-robber-ii"],
-  ["Dynamic Programming", "Decode Ways", "MEDIUM", "decode-ways"],
-  ["Dynamic Programming", "Unique Paths", "MEDIUM", "unique-paths"],
-  ["Dynamic Programming", "Jump Game", "MEDIUM", "jump-game", "reach-the-end"],
-  ["Graph", "Clone Graph", "MEDIUM", "clone-graph"],
-  ["Graph", "Course Schedule", "MEDIUM", "course-schedule", "course-plan-feasible"],
-  ["Graph", "Pacific Atlantic Water Flow", "MEDIUM", "pacific-atlantic-water-flow"],
-  ["Graph", "Number of Islands", "MEDIUM", "number-of-islands", "island-count"],
-  ["Graph", "Longest Consecutive Sequence", "MEDIUM", "longest-consecutive-sequence", "longest-consecutive-run"],
-  ["Graph", "Alien Dictionary", "HARD", "alien-dictionary"],
-  ["Graph", "Graph Valid Tree", "MEDIUM", "graph-valid-tree"],
-  ["Graph", "Number of Connected Components in an Undirected Graph", "MEDIUM", "number-of-connected-components-in-an-undirected-graph"],
-  ["Interval", "Insert Interval", "MEDIUM", "insert-interval"],
-  ["Interval", "Merge Intervals", "MEDIUM", "merge-intervals", "merge-overlapping-ranges"],
-  ["Interval", "Non-overlapping Intervals", "MEDIUM", "non-overlapping-intervals"],
-  ["Interval", "Meeting Rooms", "EASY", "meeting-rooms"],
-  ["Interval", "Meeting Rooms II", "MEDIUM", "meeting-rooms-ii", "meeting-rooms-needed"],
-  ["Linked List", "Reverse Linked List", "EASY", "reverse-linked-list", "reverse-linked-list"],
-  ["Linked List", "Linked List Cycle", "EASY", "linked-list-cycle"],
-  ["Linked List", "Merge Two Sorted Lists", "EASY", "merge-two-sorted-lists", "merge-sorted-lists"],
-  ["Linked List", "Remove Nth Node From End of List", "MEDIUM", "remove-nth-node-from-end-of-list"],
-  ["Linked List", "Reorder List", "MEDIUM", "reorder-list"],
-  ["Matrix", "Set Matrix Zeroes", "MEDIUM", "set-matrix-zeroes"],
-  ["Matrix", "Spiral Matrix", "MEDIUM", "spiral-matrix"],
-  ["Matrix", "Rotate Image", "MEDIUM", "rotate-image", "rotate-square-grid"],
-  ["Matrix", "Word Search", "MEDIUM", "word-search"],
-  ["String", "Longest Substring Without Repeating Characters", "MEDIUM", "longest-substring-without-repeating-characters", "longest-distinct-substring"],
-  ["String", "Longest Repeating Character Replacement", "MEDIUM", "longest-repeating-character-replacement"],
-  ["String", "Minimum Window Substring", "HARD", "minimum-window-substring", "smallest-covering-window"],
-  ["String", "Valid Anagram", "EASY", "valid-anagram"],
-  ["String", "Group Anagrams", "MEDIUM", "group-anagrams"],
-  ["String", "Valid Parentheses", "EASY", "valid-parentheses", "balanced-brackets"],
-  ["String", "Valid Palindrome", "EASY", "valid-palindrome", "alphanumeric-palindrome"],
-  ["String", "Longest Palindromic Substring", "MEDIUM", "longest-palindromic-substring"],
-  ["String", "Palindromic Substrings", "MEDIUM", "palindromic-substrings"],
-  ["String", "Encode and Decode Strings", "MEDIUM", "encode-and-decode-strings"],
-  ["Tree", "Maximum Depth of Binary Tree", "EASY", "maximum-depth-of-binary-tree", "tree-height"],
-  ["Tree", "Same Tree", "EASY", "same-tree"],
-  ["Tree", "Invert Binary Tree", "EASY", "invert-binary-tree"],
-  ["Tree", "Binary Tree Maximum Path Sum", "HARD", "binary-tree-maximum-path-sum"],
-  ["Tree", "Binary Tree Level Order Traversal", "MEDIUM", "binary-tree-level-order-traversal"],
-  ["Tree", "Serialize and Deserialize Binary Tree", "HARD", "serialize-and-deserialize-binary-tree"],
-  ["Tree", "Subtree of Another Tree", "EASY", "subtree-of-another-tree"],
-  ["Tree", "Construct Binary Tree from Preorder and Inorder Traversal", "MEDIUM", "construct-binary-tree-from-preorder-and-inorder-traversal"],
-  ["Tree", "Validate Binary Search Tree", "MEDIUM", "validate-binary-search-tree"],
-  ["Tree", "Kth Smallest Element in a BST", "MEDIUM", "kth-smallest-element-in-a-bst"],
-  ["Tree", "Lowest Common Ancestor of a Binary Search Tree", "MEDIUM", "lowest-common-ancestor-of-a-binary-search-tree"],
-  ["Tree", "Implement Trie (Prefix Tree)", "MEDIUM", "implement-trie-prefix-tree"],
-  ["Tree", "Design Add and Search Words Data Structure", "MEDIUM", "design-add-and-search-words-data-structure"],
-  ["Tree", "Word Search II", "HARD", "word-search-ii"],
-  ["Heap", "Merge k Sorted Lists", "HARD", "merge-k-sorted-lists", "merge-k-sorted"],
-  ["Heap", "Top K Frequent Elements", "MEDIUM", "top-k-frequent-elements", "most-frequent-values"],
-  ["Heap", "Find Median from Data Stream", "HARD", "find-median-from-data-stream"],
-].map(([section, title, difficulty, slug, local]) => ({
-  section,
-  title,
-  difficulty: difficulty as Item["difficulty"],
-  url: lc(slug!),
-  local,
-}));
-
-const CONTEST_PREP = [
-  "smallest-covering-window",
-  "minimum-reading-speed",
-  "tree-diameter",
-  "prefix-counter",
-  "merge-k-sorted",
-  "peaceful-queens",
-  "course-plan-feasible",
-  "signal-propagation-time",
-  "cheapest-network",
-  "meeting-rooms-needed",
-  "longest-rising-subsequence",
-  "edit-distance",
-  "grid-path-count",
-  "points-on-a-line",
-];
-
-export const PLANS = [
-  {
-    slug: "codeforge-core",
-    name: "CodeForge Core",
-    description:
-      "Every curated CodeForge problem, ordered along the roadmap from Arrays & Hashing to Math & Geometry. Each one is judged here with hidden tests.",
-    items: "ALL_LOCAL" as const,
-  },
-  {
-    slug: "blind-75",
-    name: "Blind 75 (reference list)",
-    description:
-      "The well-known Blind 75 interview list, as titles and links to the original problems. Where CodeForge has a problem practicing the same idea it is linked and judged here; other items link out and can be ticked off manually.",
-    items: BLIND_75,
-    attribution: "List compiled from the public 'Blind 75' post; problems link to LeetCode.",
-  },
+export const PLANS: { slug: string; name: string; description: string; items: PlanItem[] }[] = [
   {
     slug: "contest-prep-sprint",
     name: "University Contest Prep Sprint",
     description:
-      "Fourteen harder problems covering the techniques that show up most in university programming contests: binary search on the answer, graphs, shortest paths, MST, DP and geometry.",
-    items: CONTEST_PREP.map((local) => ({ section: "Sprint", local })),
+      "Harder judged problems covering the techniques that show up most in university programming contests: binary search on the answer, graphs and shortest paths, MST, DP and geometry.",
+    items: [
+      ...sprint("Searching", ["koko-eating-bananas", "median-of-two-sorted-arrays", "minimum-window-substring"]),
+      ...sprint("Graphs", ["course-schedule-ii", "network-delay-time", "min-cost-to-connect-all-points", "swim-in-rising-water", "cheapest-flights-within-k-stops", "tree-diameter"]),
+      ...sprint("Dynamic programming", ["longest-increasing-subsequence", "edit-distance", "burst-balloons", "unique-paths-ii"]),
+      ...sprint("Backtracking & math", ["n-queens-ii", "max-points-on-a-line", "prefix-counter"]),
+    ],
+  },
+  {
+    slug: "two-week-interview-sprint",
+    name: "Two-Week Interview Sprint",
+    description: "Thirty core judged problems, two or three a day, one pattern at a time. A compact warm-up before interviews.",
+    items: [
+      ...sprint("Days 1-2: Arrays & hashing", ["two-sum", "contains-duplicate", "group-anagrams", "top-k-frequent-elements"]),
+      ...sprint("Days 3-4: Pointers & windows", ["valid-palindrome", "3sum", "best-time-to-buy-and-sell-stock", "longest-substring-without-repeating-characters"]),
+      ...sprint("Days 5-6: Stacks & binary search", ["valid-parentheses", "daily-temperatures", "binary-search", "search-in-rotated-sorted-array"]),
+      ...sprint("Days 7-8: Linked lists & trees", ["reverse-linked-list", "merge-two-sorted-lists", "maximum-depth-of-binary-tree", "binary-tree-level-order-traversal", "validate-binary-search-tree"]),
+      ...sprint("Days 9-10: Heaps & backtracking", ["kth-largest-element-in-an-array", "subsets", "combination-sum"]),
+      ...sprint("Days 11-12: Graphs", ["number-of-islands", "clone-graph", "course-schedule"]),
+      ...sprint("Days 13-14: DP & greedy", ["climbing-stairs", "house-robber", "coin-change", "maximum-subarray", "jump-game", "merge-intervals", "longest-common-subsequence"]),
+    ],
   },
 ];

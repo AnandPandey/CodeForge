@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { SubmissionStatus } from "@/app/generated/prisma/enums";
+import { Badge } from "@/components/ui/badge";
 
 export const STATUS_META: Record<
   SubmissionStatus,
@@ -34,9 +35,9 @@ export function StatusBadge({ status }: { status: SubmissionStatus }) {
   const { label, icon: Icon, color } = STATUS_META[status];
   const spinning = status === "PENDING" || status === "RUNNING";
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-ink">
-      <Icon className={`size-3.5 shrink-0 ${color} ${spinning ? "animate-spin" : ""}`} aria-hidden />
+    <Badge variant="plain">
+      <Icon className={`shrink-0 ${color} ${spinning ? "animate-spin" : ""}`} aria-hidden />
       {label}
-    </span>
+    </Badge>
   );
 }

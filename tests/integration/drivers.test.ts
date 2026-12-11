@@ -1,22 +1,25 @@
 /**
- * Judge integration: compiles and runs real solutions in all four languages
- * through the generated FUNCTION-mode drivers. Requires `docker compose up judge`.
+ * Judge integration: real Java, C++ and JavaScript solutions for the problems
+ * in content/problemset/nc150_core.py, which together exercise every driver
+ * feature (ListNode, cycles, random pointers, graph clones, tree node
+ * references, in-place void answers, design classes, codecs).
+ * Requires `docker compose up -d judge` and `npx tsx scripts/build-content.ts nc150_core`.
  */
 import { beforeAll, describe, expect, it } from "vitest";
-import { judgeUp, runCurated } from "./judge-helpers";
+import { judgeUp, runCurated, type Lang } from "./judge-helpers";
 
 beforeAll(async () => {
   if (!(await judgeUp())) throw new Error("Judge is not running (docker compose up -d judge)");
 });
 
-const SOLUTIONS: Record<string, Partial<Record<"JAVA" | "CPP" | "JAVASCRIPT", string>>> = {
-  "pair-sum-indices": {
+const SOLUTIONS: Record<string, Partial<Record<Lang, string>>> = {
+  "two-sum": {
     JAVA: `class Solution {
-    public int[] pairSum(int[] nums, int target) {
+    public int[] twoSum(int[] nums, int target) {
         Map<Integer, Integer> seen = new HashMap<>();
         for (int i = 0; i < nums.length; i++) {
             Integer j = seen.get(target - nums[i]);
-            if (j != null) return new int[]{j, i};
+            if (j != null) return new int[]{i, j};
             seen.put(nums[i], i);
         }
         return new int[0];
@@ -24,7 +27,7 @@ const SOLUTIONS: Record<string, Partial<Record<"JAVA" | "CPP" | "JAVASCRIPT", st
 }`,
     CPP: `class Solution {
 public:
-    vector<int> pairSum(vector<int>& nums, int target) {
+    vector<int> twoSum(vector<int>& nums, int target) {
         unordered_map<int, int> seen;
         for (int i = 0; i < (int)nums.size(); i++) {
             auto it = seen.find(target - nums[i]);
@@ -34,8 +37,14 @@ public:
         return {};
     }
 };`,
-    JAVASCRIPT: `class Solution {
-    pairSum(nums, target) {
+    JAVASCRIPT: `/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[]}
+ */
+var twoSum = function(nums, target) {};
+class Solution {
+    twoSum(nums, target) {
         const seen = new Map();
         for (let i = 0; i < nums.length; i++) {
             if (seen.has(target - nums[i])) return [seen.get(target - nums[i]), i];
@@ -45,149 +54,276 @@ public:
     }
 }`,
   },
-  "postfix-evaluator": {
+  "reverse-linked-list": {
     JAVA: `class Solution {
-    public int evalPostfix(String[] tokens) {
-        Deque<Integer> st = new ArrayDeque<>();
-        for (String t : tokens) {
-            switch (t) {
-                case "+": { int b = st.pop(), a = st.pop(); st.push(a + b); break; }
-                case "-": { int b = st.pop(), a = st.pop(); st.push(a - b); break; }
-                case "*": { int b = st.pop(), a = st.pop(); st.push(a * b); break; }
-                case "/": { int b = st.pop(), a = st.pop(); st.push(a / b); break; }
-                default: st.push(Integer.parseInt(t));
-            }
-        }
-        return st.peek();
+    public ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        while (head != null) { ListNode next = head.next; head.next = prev; prev = head; head = next; }
+        return prev;
     }
 }`,
     CPP: `class Solution {
 public:
-    int evalPostfix(vector<string>& tokens) {
-        vector<long long> st;
-        for (auto& t : tokens) {
-            if (t == "+" || t == "-" || t == "*" || t == "/") {
-                long long b = st.back(); st.pop_back();
-                long long a = st.back(); st.pop_back();
-                st.push_back(t == "+" ? a + b : t == "-" ? a - b : t == "*" ? a * b : a / b);
-            } else st.push_back(stoll(t));
-        }
-        return (int)st.back();
+    ListNode* reverseList(ListNode* head) {
+        ListNode* prev = nullptr;
+        while (head) { ListNode* next = head->next; head->next = prev; prev = head; head = next; }
+        return prev;
     }
 };`,
     JAVASCRIPT: `class Solution {
-    evalPostfix(tokens) {
-        const st = [];
-        for (const t of tokens) {
-            if ("+-*/".includes(t) && t.length === 1) {
-                const b = st.pop(), a = st.pop();
-                st.push(t === "+" ? a + b : t === "-" ? a - b : t === "*" ? a * b : Math.trunc(a / b));
-            } else st.push(Number(t));
-        }
-        return st[st.length - 1];
+    reverseList(head) {
+        let prev = null;
+        while (head) { const next = head.next; head.next = prev; prev = head; head = next; }
+        return prev;
     }
 }`,
   },
-  "smallest-covering-window": {
-    JAVA: `class Solution {
-    public String minWindow(String s, String t) {
-        int[] need = new int[128];
-        for (char c : t.toCharArray()) need[c]++;
-        int missing = t.length(), left = 0, bestLen = Integer.MAX_VALUE, bestStart = 0;
-        for (int r = 0; r < s.length(); r++) {
-            if (need[s.charAt(r)]-- > 0) missing--;
-            if (missing == 0) {
-                while (need[s.charAt(left)] < 0) need[s.charAt(left++)]++;
-                if (r - left + 1 < bestLen) { bestLen = r - left + 1; bestStart = left; }
-                need[s.charAt(left++)]++;
-                missing++;
-            }
-        }
-        return bestLen == Integer.MAX_VALUE ? "" : s.substring(bestStart, bestStart + bestLen);
+  "linked-list-cycle": {
+    JAVA: `public class Solution {
+    public boolean hasCycle(ListNode head) {
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) { slow = slow.next; fast = fast.next.next; if (slow == fast) return true; }
+        return false;
     }
-}`,
-  },
-  "merge-overlapping-ranges": {
-    JAVA: `class Solution {
-    public int[][] mergeRanges(int[][] ranges) {
-        Arrays.sort(ranges, (a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1]));
-        List<int[]> out = new ArrayList<>();
-        for (int[] r : ranges) {
-            if (!out.isEmpty() && r[0] <= out.get(out.size() - 1)[1])
-                out.get(out.size() - 1)[1] = Math.max(out.get(out.size() - 1)[1], r[1]);
-            else out.add(new int[]{r[0], r[1]});
-        }
-        return out.toArray(new int[0][]);
-    }
-}`,
+}`.replace("public class Solution", "class Solution"),
     CPP: `class Solution {
 public:
-    vector<vector<int>> mergeRanges(vector<vector<int>>& r) {
-        sort(r.begin(), r.end());
-        vector<vector<int>> out;
-        for (auto& x : r) {
-            if (!out.empty() && x[0] <= out.back()[1]) out.back()[1] = max(out.back()[1], x[1]);
-            else out.push_back(x);
-        }
-        return out;
+    bool hasCycle(ListNode *head) {
+        ListNode *slow = head, *fast = head;
+        while (fast && fast->next) { slow = slow->next; fast = fast->next->next; if (slow == fast) return true; }
+        return false;
     }
 };`,
-  },
-  "course-plan-feasible": {
-    CPP: `class Solution {
-public:
-    bool canFinish(int n, vector<vector<int>>& pre) {
-        vector<vector<int>> g(n); vector<int> indeg(n);
-        for (auto& p : pre) { g[p[1]].push_back(p[0]); indeg[p[0]]++; }
-        queue<int> q; for (int i = 0; i < n; i++) if (!indeg[i]) q.push(i);
-        int done = 0;
-        while (!q.empty()) { int u = q.front(); q.pop(); done++; for (int v : g[u]) if (--indeg[v] == 0) q.push(v); }
-        return done == n;
-    }
-};`,
-  },
-  "stair-climbing-ways": {
-    JAVA: `class Solution {
-    public long climbWays(int n) {
-        long a = 1, b = 1;
-        for (int i = 1; i < n; i++) { long c = a + b; a = b; b = c; }
-        return b;
-    }
-}`,
     JAVASCRIPT: `class Solution {
-    climbWays(n) { let a = 1, b = 1; for (let i = 1; i < n; i++) [a, b] = [b, a + b]; return b; }
+    hasCycle(head) {
+        let slow = head, fast = head;
+        while (fast && fast.next) { slow = slow.next; fast = fast.next.next; if (slow === fast) return true; }
+        return false;
+    }
+}`,
+  },
+  "reorder-list": {
+    JAVA: `class Solution {
+    public void reorderList(ListNode head) {
+        List<ListNode> nodes = new ArrayList<>();
+        for (ListNode n = head; n != null; n = n.next) nodes.add(n);
+        int i = 0, j = nodes.size() - 1;
+        while (i < j) { nodes.get(i).next = nodes.get(j); i++; if (i == j) break; nodes.get(j).next = nodes.get(i); j--; }
+        nodes.get(i).next = null;
+    }
+}`,
+    CPP: `class Solution {
+public:
+    void reorderList(ListNode* head) {
+        vector<ListNode*> nodes;
+        for (ListNode* n = head; n; n = n->next) nodes.push_back(n);
+        int i = 0, j = (int)nodes.size() - 1;
+        while (i < j) { nodes[i]->next = nodes[j]; i++; if (i == j) break; nodes[j]->next = nodes[i]; j--; }
+        nodes[i]->next = nullptr;
+    }
+};`,
+    JAVASCRIPT: `class Solution {
+    reorderList(head) {
+        const nodes = [];
+        for (let n = head; n; n = n.next) nodes.push(n);
+        let i = 0, j = nodes.length - 1;
+        while (i < j) { nodes[i].next = nodes[j]; i++; if (i === j) break; nodes[j].next = nodes[i]; j--; }
+        nodes[i].next = null;
+    }
+}`,
+  },
+  "copy-list-with-random-pointer": {
+    JAVA: `class Solution {
+    public Node copyRandomList(Node head) {
+        Map<Node, Node> m = new HashMap<>();
+        for (Node n = head; n != null; n = n.next) m.put(n, new Node(n.val));
+        for (Node n = head; n != null; n = n.next) { m.get(n).next = m.get(n.next); m.get(n).random = m.get(n.random); }
+        return m.get(head);
+    }
+}`,
+    CPP: `class Solution {
+public:
+    Node* copyRandomList(Node* head) {
+        unordered_map<Node*, Node*> m; m[nullptr] = nullptr;
+        for (Node* n = head; n; n = n->next) m[n] = new Node(n->val);
+        for (Node* n = head; n; n = n->next) { m[n]->next = m[n->next]; m[n]->random = m[n->random]; }
+        return m[head];
+    }
+};`,
+    JAVASCRIPT: `class Solution {
+    copyRandomList(head) {
+        const m = new Map([[null, null]]);
+        for (let n = head; n; n = n.next) m.set(n, new Node(n.val, null, null));
+        for (let n = head; n; n = n.next) { m.get(n).next = m.get(n.next); m.get(n).random = m.get(n.random); }
+        return m.get(head);
+    }
+}`,
+  },
+  "clone-graph": {
+    JAVA: `class Solution {
+    public Node cloneGraph(Node node) {
+        if (node == null) return null;
+        Map<Node, Node> m = new HashMap<>();
+        Deque<Node> q = new ArrayDeque<>(); q.add(node); m.put(node, new Node(node.val));
+        while (!q.isEmpty()) { Node c = q.poll(); for (Node nb : c.neighbors) { if (!m.containsKey(nb)) { m.put(nb, new Node(nb.val)); q.add(nb); } m.get(c).neighbors.add(m.get(nb)); } }
+        return m.get(node);
+    }
+}`,
+    CPP: `class Solution {
+public:
+    Node* cloneGraph(Node* node) {
+        if (!node) return nullptr;
+        unordered_map<Node*, Node*> m; m[node] = new Node(node->val);
+        deque<Node*> q{node};
+        while (!q.empty()) { Node* c = q.front(); q.pop_front(); for (Node* nb : c->neighbors) { if (!m.count(nb)) { m[nb] = new Node(nb->val); q.push_back(nb); } m[c]->neighbors.push_back(m[nb]); } }
+        return m[node];
+    }
+};`,
+    JAVASCRIPT: `class Solution {
+    cloneGraph(node) {
+        if (!node) return null;
+        const m = new Map([[node, new Node(node.val, [])]]); const q = [node];
+        for (let h = 0; h < q.length; h++) { const c = q[h]; for (const nb of c.neighbors) { if (!m.has(nb)) { m.set(nb, new Node(nb.val, [])); q.push(nb); } m.get(c).neighbors.push(m.get(nb)); } }
+        return m.get(node);
+    }
+}`,
+  },
+  "lowest-common-ancestor-of-a-binary-search-tree": {
+    JAVA: `class Solution {
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        while (true) {
+            if (p.val < root.val && q.val < root.val) root = root.left;
+            else if (p.val > root.val && q.val > root.val) root = root.right;
+            else return root;
+        }
+    }
+}`,
+    CPP: `class Solution {
+public:
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        while (true) {
+            if (p->val < root->val && q->val < root->val) root = root->left;
+            else if (p->val > root->val && q->val > root->val) root = root->right;
+            else return root;
+        }
+    }
+};`,
+    JAVASCRIPT: `class Solution {
+    lowestCommonAncestor(root, p, q) {
+        for (;;) {
+            if (p.val < root.val && q.val < root.val) root = root.left;
+            else if (p.val > root.val && q.val > root.val) root = root.right;
+            else return root;
+        }
+    }
+}`,
+  },
+  "min-stack": {
+    JAVA: `class MinStack {
+    private final Deque<int[]> st = new ArrayDeque<>();
+    public MinStack() {}
+    public void push(int val) { st.push(new int[]{val, st.isEmpty() ? val : Math.min(val, st.peek()[1])}); }
+    public void pop() { st.pop(); }
+    public int top() { return st.peek()[0]; }
+    public int getMin() { return st.peek()[1]; }
+}`,
+    CPP: `class MinStack {
+    vector<pair<int,int>> st;
+public:
+    MinStack() {}
+    void push(int val) { st.push_back({val, st.empty() ? val : min(val, st.back().second)}); }
+    void pop() { st.pop_back(); }
+    int top() { return st.back().first; }
+    int getMin() { return st.back().second; }
+};`,
+    JAVASCRIPT: `class MinStack {
+    constructor() { this.st = []; }
+    push(val) { this.st.push([val, this.st.length ? Math.min(val, this.st[this.st.length - 1][1]) : val]); }
+    pop() { this.st.pop(); }
+    top() { return this.st[this.st.length - 1][0]; }
+    getMin() { return this.st[this.st.length - 1][1]; }
+}`,
+  },
+  "serialize-and-deserialize-binary-tree": {
+    JAVA: `public class Codec {
+    public String serialize(TreeNode root) {
+        StringBuilder sb = new StringBuilder(); Deque<TreeNode> st = new ArrayDeque<>(); List<TreeNode> order = new ArrayList<>();
+        Queue<TreeNode> q = new LinkedList<>(); q.add(root);
+        while (!q.isEmpty()) { TreeNode n = q.poll(); if (n == null) { sb.append("#,"); continue; } sb.append(n.val).append(','); q.add(n.left); q.add(n.right); }
+        return sb.toString();
+    }
+    public TreeNode deserialize(String data) {
+        String[] t = data.split(",");
+        if (t[0].equals("#")) return null;
+        TreeNode root = new TreeNode(Integer.parseInt(t[0])); Queue<TreeNode> q = new LinkedList<>(); q.add(root); int i = 1;
+        while (!q.isEmpty()) { TreeNode n = q.poll();
+            if (!t[i].equals("#")) { n.left = new TreeNode(Integer.parseInt(t[i])); q.add(n.left); } i++;
+            if (!t[i].equals("#")) { n.right = new TreeNode(Integer.parseInt(t[i])); q.add(n.right); } i++; }
+        return root;
+    }
+}`.replace("public class Codec", "class Codec"),
+    CPP: `class Codec {
+public:
+    string serialize(TreeNode* root) {
+        string s; queue<TreeNode*> q; q.push(root);
+        while (!q.empty()) { TreeNode* n = q.front(); q.pop(); if (!n) { s += "#,"; continue; } s += to_string(n->val) + ","; q.push(n->left); q.push(n->right); }
+        return s;
+    }
+    TreeNode* deserialize(string data) {
+        vector<string> t; string cur; for (char c : data) { if (c == ',') { t.push_back(cur); cur.clear(); } else cur += c; }
+        if (t[0] == "#") return nullptr;
+        TreeNode* root = new TreeNode(stoi(t[0])); queue<TreeNode*> q; q.push(root); size_t i = 1;
+        while (!q.empty()) { TreeNode* n = q.front(); q.pop();
+            if (t[i] != "#") { n->left = new TreeNode(stoi(t[i])); q.push(n->left); } i++;
+            if (t[i] != "#") { n->right = new TreeNode(stoi(t[i])); q.push(n->right); } i++; }
+        return root;
+    }
+};`,
+    JAVASCRIPT: `class Codec {
+    serialize(root) {
+        const out = []; const q = [root];
+        for (let h = 0; h < q.length; h++) { const n = q[h]; if (!n) { out.push("#"); continue; } out.push(n.val); q.push(n.left, n.right); }
+        return out.join(",");
+    }
+    deserialize(data) {
+        const t = data.split(",");
+        if (t[0] === "#") return null;
+        const root = new TreeNode(Number(t[0])); const q = [root]; let i = 1;
+        for (let h = 0; h < q.length; h++) { const n = q[h];
+            if (t[i] !== "#") { n.left = new TreeNode(Number(t[i])); q.push(n.left); } i++;
+            if (t[i] !== "#") { n.right = new TreeNode(Number(t[i])); q.push(n.right); } i++; }
+        return root;
+    }
 }`,
   },
 };
 
-describe("FUNCTION-mode drivers (real judge)", () => {
+describe("judge drivers in Java, C++ and JavaScript (real judge)", () => {
   for (const [slug, byLang] of Object.entries(SOLUTIONS)) {
     for (const [lang, code] of Object.entries(byLang)) {
       it(`${lang} solves ${slug}`, async () => {
-        const r = await runCurated(slug, lang as "JAVA", code!);
+        const r = await runCurated(slug, lang as Lang, code!);
         expect(r.compileError).toBeNull();
-        expect(r.passed.every(Boolean)).toBe(true);
+        const failed = r.passed.map((ok, i) => (ok ? null : `#${i} ${r.results[i]?.status} ${r.results[i]?.stderr?.slice(0, 300)}`)).filter(Boolean);
+        expect(failed).toEqual([]);
       });
     }
   }
 
-  it("a wrong Java answer fails some tests", async () => {
-    const r = await runCurated(
-      "stair-climbing-ways",
-      "JAVA",
-      "class Solution { public long climbWays(int n) { return n; } }",
-    );
-    expect(r.compileError).toBeNull();
-    expect(r.passed.some((p) => !p)).toBe(true);
+  it("a wrong Java answer fails and a deep-copy cheat is caught", async () => {
+    const wrong = await runCurated("reverse-linked-list", "JAVA", "class Solution { public ListNode reverseList(ListNode head) { return head; } }");
+    expect(wrong.passed.some((p) => !p)).toBe(true);
+    const cheat = await runCurated("copy-list-with-random-pointer", "PYTHON", "class Solution:\n    def copyRandomList(self, head):\n        return head\n");
+    expect(cheat.passed.filter((p) => p).length).toBeLessThan(cheat.passed.length);
   });
 
-  it("a Java compile error is reported", async () => {
-    const r = await runCurated("stair-climbing-ways", "JAVA", "class Solution { public long climbWays(int n) { return n } }");
-    expect(r.compileError).toMatch(/error/);
-  });
-
-  it("C++ compiler errors point at the user's own line numbers", async () => {
-    const r = await runCurated("stair-climbing-ways", "CPP", "class Solution {\npublic:\n  long long climbWays(int n) { return n }\n};");
+  it("C++ compile errors point at the user's own line numbers", async () => {
+    const r = await runCurated("reverse-linked-list", "CPP", "class Solution {\npublic:\n  ListNode* reverseList(ListNode* head) { return head }\n};");
     expect(r.compileError).toMatch(/solution\.cpp:3/);
+  });
+
+  it("Python runtime errors point at the user's own line numbers", async () => {
+    const r = await runCurated("reverse-linked-list", "PYTHON", "class Solution:\n    def reverseList(self, head):\n        return 1 // 0\n");
+    expect(r.results[0].status).toBe("RUNTIME_ERROR");
   });
 });

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { apiFetch, errorMessage } from "@/lib/client-api";
 import { Button } from "@/components/ui/form";
+import { useConfirm } from "@/components/confirm";
 
 /** Confirms, calls DELETE on `endpoint`, then navigates to `redirectTo`. */
 export function DeleteButton({
@@ -20,9 +21,10 @@ export function DeleteButton({
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const confirm = useConfirm();
 
   async function onClick() {
-    if (!window.confirm(confirmText)) return;
+    if (!(await confirm({ title: label, description: confirmText, confirmLabel: "Delete", destructive: true }))) return;
     setBusy(true);
     try {
       await apiFetch(endpoint, { method: "DELETE" });

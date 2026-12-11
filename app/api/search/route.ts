@@ -22,7 +22,7 @@ export const GET = route(async (req) => {
       orderBy: [{ source: "asc" }, { order: "asc" }],
     }),
     prisma.topic.findMany({ where: { OR: [{ name: ci }, { description: ci }] }, select: { slug: true, name: true }, take: 5 }),
-    prisma.studyPlan.findMany({
+    prisma.collection.findMany({
       where: {
         AND: [
           viewer ? { OR: [{ visibility: "PUBLIC" }, { ownerId: viewer.id }] } : { visibility: "PUBLIC" },

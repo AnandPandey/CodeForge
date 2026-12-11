@@ -8,13 +8,14 @@ import { ButtonLink } from "@/components/ui/form";
 export const dynamic = "force-dynamic";
 
 async function stats() {
-  const [problems, hiddenTests, topics, plans] = await Promise.all([
+  const [problems, judged, hiddenTests, topics, plans] = await Promise.all([
     prisma.problem.count({ where: { visibility: "PUBLIC", isDraft: false } }),
+    prisma.problem.count({ where: { visibility: "PUBLIC", isDraft: false, testCases: { some: {} } } }),
     prisma.testCase.count({ where: { isSample: false, problem: { visibility: "PUBLIC", isDraft: false } } }),
     prisma.topic.findMany({ orderBy: { order: "asc" }, select: { slug: true, name: true, _count: { select: { problems: true } } } }),
-    prisma.studyPlan.findMany({ where: { visibility: "PUBLIC" }, orderBy: { order: "asc" }, select: { slug: true, name: true, description: true, _count: { select: { items: true } } } }),
+    prisma.collection.findMany({ where: { visibility: "PUBLIC", problems: { some: {} } }, orderBy: [{ kind: "asc" }, { order: "asc" }], select: { slug: true, name: true, description: true, _count: { select: { problems: true } } } }),
   ]);
-  return { problems, hiddenTests, topics, plans };
+  return { problems, judged, hiddenTests, topics, plans };
 }
 
 const FEATURES = [
@@ -50,11 +51,10 @@ export default async function Landing() {
               <ButtonLink href={user ? "/import" : "/signup?next=/import"} variant="secondary" className="px-4 py-2.5"><Upload className="size-4" aria-hidden />Import a contest problem</ButtonLink>
             </div>
           </div>
-          <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-4">
+          <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-3">
             {[
-              ["Public problems", s.problems],
-              ["Hidden judge tests", s.hiddenTests],
-              ["Roadmap topics", s.topics.length],
+              ["Problems in the catalog", s.problems],
+              ["Judged with hidden tests", s.judged],
               ["Languages", 4],
             ].map(([label, v]) => (
               <div key={label}>
@@ -127,12 +127,12 @@ export default async function Landing() {
             </ol>
           </div>
           <div className="space-y-4">
-            <h2 className="text-2xl font-semibold tracking-tight">Study plans</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">Lists and study plans</h2>
             <ul className="space-y-2">
               {s.plans.map((p) => (
                 <li key={p.slug}>
                   <Link href={`/plans/${p.slug}`} className="block rounded-xl border border-line bg-surface p-4 hover:border-line-strong">
-                    <div className="flex items-center justify-between"><span className="font-medium">{p.name}</span><span className="text-xs text-ink-muted">{p._count.items} problems</span></div>
+                    <div className="flex items-center justify-between"><span className="font-medium">{p.name}</span><span className="text-xs text-ink-muted">{p._count.problems} problems</span></div>
                     <p className="mt-1 line-clamp-2 text-sm text-ink-muted">{p.description}</p>
                   </Link>
                 </li>

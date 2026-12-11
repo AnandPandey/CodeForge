@@ -3,10 +3,10 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Search, X } from "lucide-react";
+import { NativeSelect } from "@/components/ui/input";
 
-const select = "h-9 rounded-md border border-line bg-surface px-2 text-sm text-ink focus:border-accent focus:outline-none";
 
-export function ProblemFilters({ topics, signedIn }: { topics: { slug: string; name: string }[]; signedIn: boolean }) {
+export function ProblemFilters({ topics, lists, companies, signedIn }: { topics: { slug: string; name: string }[]; lists: { slug: string; name: string }[]; companies: { slug: string; name: string }[]; signedIn: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -28,7 +28,7 @@ export function ProblemFilters({ topics, signedIn }: { topics: { slug: string; n
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
 
-  const active = ["q", "difficulty", "topic", "status", "source", "bookmarked", "sort"].some((k) => params.get(k));
+  const active = ["q", "difficulty", "topic", "list", "company", "judged", "status", "source", "bookmarked", "sort"].some((k) => params.get(k));
   return (
     <div className="flex flex-wrap items-center gap-2">
       <div className="relative min-w-52 flex-1">
@@ -41,42 +41,57 @@ export function ProblemFilters({ topics, signedIn }: { topics: { slug: string; n
           className="h-9 w-full rounded-md border border-line bg-surface pr-3 pl-8 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
         />
       </div>
-      <select aria-label="Topic" className={select} value={params.get("topic") ?? ""} onChange={(e) => update("topic", e.target.value)}>
+      <NativeSelect aria-label="Topic" className="w-auto" value={params.get("topic") ?? ""} onChange={(e) => update("topic", e.target.value)}>
         <option value="">All topics</option>
         {topics.map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}
-      </select>
-      <select aria-label="Difficulty" className={select} value={params.get("difficulty") ?? ""} onChange={(e) => update("difficulty", e.target.value)}>
+      </NativeSelect>
+      <NativeSelect aria-label="List" className="w-auto" value={params.get("list") ?? ""} onChange={(e) => update("list", e.target.value)}>
+        <option value="">Any list</option>
+        {lists.map((l) => <option key={l.slug} value={l.slug}>{l.name}</option>)}
+      </NativeSelect>
+      {companies.length > 0 && (
+        <NativeSelect aria-label="Company" className="w-auto" value={params.get("company") ?? ""} onChange={(e) => update("company", e.target.value)}>
+          <option value="">Any company</option>
+          {companies.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+        </NativeSelect>
+      )}
+      <NativeSelect aria-label="Judging" className="w-auto" value={params.get("judged") ?? ""} onChange={(e) => update("judged", e.target.value)}>
+        <option value="">Judged and link-out</option>
+        <option value="true">Judged on CodeForge</option>
+        <option value="false">Link-out only</option>
+      </NativeSelect>
+      <NativeSelect aria-label="Difficulty" className="w-auto" value={params.get("difficulty") ?? ""} onChange={(e) => update("difficulty", e.target.value)}>
         <option value="">Any difficulty</option>
         <option value="EASY">Easy</option>
         <option value="MEDIUM">Medium</option>
         <option value="HARD">Hard</option>
-      </select>
-      <select aria-label="Source" className={select} value={params.get("source") ?? ""} onChange={(e) => update("source", e.target.value)}>
+      </NativeSelect>
+      <NativeSelect aria-label="Source" className="w-auto" value={params.get("source") ?? ""} onChange={(e) => update("source", e.target.value)}>
         <option value="">All sources</option>
         <option value="CURATED">CodeForge curated</option>
         <option value="CUSTOM">Imported / custom</option>
         {signedIn && <option value="MINE">Created by me</option>}
-      </select>
+      </NativeSelect>
       {signedIn && (
         <>
-          <select aria-label="Status" className={select} value={params.get("status") ?? ""} onChange={(e) => update("status", e.target.value)}>
+          <NativeSelect aria-label="Status" className="w-auto" value={params.get("status") ?? ""} onChange={(e) => update("status", e.target.value)}>
             <option value="">Any status</option>
             <option value="solved">Solved</option>
             <option value="attempted">Attempted, unsolved</option>
             <option value="unattempted">Not attempted</option>
-          </select>
-          <select aria-label="Bookmarked" className={select} value={params.get("bookmarked") ?? ""} onChange={(e) => update("bookmarked", e.target.value)}>
+          </NativeSelect>
+          <NativeSelect aria-label="Bookmarked" className="w-auto" value={params.get("bookmarked") ?? ""} onChange={(e) => update("bookmarked", e.target.value)}>
             <option value="">All</option>
             <option value="true">Bookmarked</option>
-          </select>
+          </NativeSelect>
         </>
       )}
-      <select aria-label="Sort" className={select} value={params.get("sort") ?? ""} onChange={(e) => update("sort", e.target.value)}>
+      <NativeSelect aria-label="Sort" className="w-auto" value={params.get("sort") ?? ""} onChange={(e) => update("sort", e.target.value)}>
         <option value="">Roadmap order</option>
         <option value="title">Title</option>
         <option value="difficulty">Difficulty</option>
         <option value="newest">Newest</option>
-      </select>
+      </NativeSelect>
       {active && (
         <button type="button" onClick={() => { setQ(""); router.replace(pathname); }} className="inline-flex h-9 items-center gap-1 rounded-md px-2 text-xs text-ink-muted hover:text-ink">
           <X className="size-3.5" aria-hidden /> Clear

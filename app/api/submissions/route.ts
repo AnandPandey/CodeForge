@@ -1,9 +1,11 @@
+import { after } from "next/server";
 import { json, parseBody, parseQuery, route } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { requireVisibleProblem } from "@/lib/access";
 import { judgeSubmission } from "@/lib/judge/run";
 import { rateLimit } from "@/lib/rate-limit";
+import { autoSyncSubmission } from "@/lib/github/sync";
 import { submissionCreateSchema, submissionQuerySchema } from "@/lib/validation";
 
 /** The signed-in user's own submissions only. */
@@ -59,5 +61,7 @@ export const POST = route(async (req) => {
     customInput: kind === "RUN" ? body.customInput : null,
   });
   const submission = await prisma.submission.findUniqueOrThrow({ where: { id } });
+  // Accepted submissions are pushed to the user's GitHub repo (when connected and enabled) after the response is sent.
+  if (kind === "SUBMIT" && submission.status === "ACCEPTED") after(() => autoSyncSubmission(user.id, problemId));
   return json({ submission }, 201);
 });
