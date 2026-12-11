@@ -56,6 +56,19 @@ enum Checker {
   TOKENS
   /// Tokens, numbers compared with 1e-6 absolute/relative tolerance.
   FLOAT
+  /// FUNCTION problems: JSON answer, top-level list order does not matter.
+  ANY_ORDER
+  /// FUNCTION problems: JSON answer, order of the list and of each inner list does not matter.
+  ANY_ORDER_NESTED
+  /// A problem-specific checker in lib/judge/special.ts (Problem.specialJudge names it).
+  SPECIAL
+}
+
+enum CollectionKind {
+  /// A well-known problem list (Blind 75, NeetCode 150, ...).
+  LIST
+  /// A study plan with sections.
+  PLAN
 }
 
 enum SubmissionStatus {
@@ -89,20 +102,20 @@ enum TokenType {
 // ---------------------------------------------------------------------------
 
 model User {
-  id            String    @id @default(cuid())
-  email         String    @unique
+  id                String    @id @default(cuid())
+  email             String    @unique
   /// Supabase Auth user id when AUTH_PROVIDER=supabase.
-  authId        String?   @unique
+  authId            String?   @unique
   /// bcrypt hash when AUTH_PROVIDER=local. Never selected outside lib/auth.
-  passwordHash  String?
-  name          String?
-  username      String?   @unique
-  bio           String?
-  role          Role      @default(USER)
-  emailVerified DateTime?
-  preferredLanguage Language @default(PYTHON)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  passwordHash      String?
+  name              String?
+  username          String?   @unique
+  bio               String?
+  role              Role      @default(USER)
+  emailVerified     DateTime?
+  preferredLanguage Language  @default(PYTHON)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
   sessions    Session[]
   tokens      AuthToken[]
@@ -112,8 +125,9 @@ model User {
   notes       ProblemNote[]
   contests    Contest[]
   problems    Problem[]          @relation("ProblemOwner")
-  plans       StudyPlan[]
-  planChecks  StudyPlanCheck[]
+  collections Collection[]
+  github      GithubConnection?
+  githubSyncs GithubSync[]
 }
 
 model Session {
@@ -207,22 +221,28 @@ model Problem {
   /// Drafts are visible only to their owner (and admins).
   isDraft    Boolean       @default(false)
 
-  title        String
-  slug         String      @unique
-  difficulty   Difficulty  @default(MEDIUM)
-  mode         ProblemMode @default(STDIN_STDOUT)
+  title               String
+  slug                String      @unique
+  difficulty          Difficulty  @default(MEDIUM)
+  mode                ProblemMode @default(STDIN_STDOUT)
   /// Free-form tags (e.g. "hash-map", "prefix-sum"). Roadmap topics use ProblemTopic.
-  tags         String[]    @default([])
-  statement    String
-  inputFormat  String?
-  outputFormat String?
-  constraints  String?
-  hints        String[]    @default([])
-  editorial    String?
+  tags                String[]    @default([])
+  statement           String
+  inputFormat         String?
+  outputFormat        String?
+  constraints         String?
+  hints               String[]    @default([])
+  editorial           String?
   /// Displayed examples: [{ input, output, explanation? }]
-  examples     Json        @default("[]")
-  externalUrl  String?
-  attribution  String?
+  examples            Json        @default("[]")
+  externalUrl         String?
+  /// Free alternative link when the canonical source is behind a paywall (e.g. LintCode for LeetCode premium).
+  altUrl              String?
+  attribution         String?
+  /// LeetCode slug for catalog problems; one Problem row per real problem (no duplicates across lists).
+  leetcodeSlug        String?     @unique
+  /// True when difficulty is CodeForge's estimate (imported/custom problems) rather than verified source metadata.
+  difficultyEstimated Boolean     @default(false)
 
   /// FUNCTION mode only: { name, params: [{ name, type }], returnType }.
   functionSpec     Json?
@@ -230,6 +250,8 @@ model Problem {
   starterTemplates Json  @default("{}")
 
   checker       Checker @default(LINES)
+  /// Name of the special checker when checker = SPECIAL.
+  specialJudge  String?
   timeLimitMs   Int     @default(2000)
   memoryLimitKb Int     @default(262144)
 
@@ -249,7 +271,9 @@ model Problem {
   states      UserProblemState[]
   bookmarks   Bookmark[]
   notes       ProblemNote[]
-  planItems   StudyPlanItem[]
+  collections CollectionProblem[]
+  companies   ProblemCompany[]
+  githubSyncs GithubSync[]
 
   @@index([contestId, order])
   @@index([difficulty])
@@ -314,6 +338,8 @@ model UserProblemState {
   problem   Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
 
   solved          Boolean           @default(false)
+  /// Marked solved by the user for a problem CodeForge cannot judge (practiced on the original site).
+  selfReported    Boolean           @default(false)
   solvedAt        DateTime?
   attempts        Int               @default(0)
   lastStatus      SubmissionStatus?
@@ -353,51 +379,113 @@ model ProblemNote {
 }
 
 // ---------------------------------------------------------------------------
-// Study plans
+// Collections (problem lists and study plans) and company tags
 // ---------------------------------------------------------------------------
 
-model StudyPlan {
-  id          String     @id @default(cuid())
-  slug        String     @unique
+/// A list or plan. Problems join collections through CollectionProblem, so a
+/// problem that appears in Blind 75 and NeetCode 150 is still one Problem row.
+model Collection {
+  id          String         @id @default(cuid())
+  slug        String         @unique
   name        String
   description String
-  /// Platform plans have no owner.
+  kind        CollectionKind @default(LIST)
+  /// Where the membership data came from, shown in the UI.
+  attribution String?
+  sourceUrl   String?
+  /// Platform collections have no owner.
   ownerId     String?
-  owner       User?      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  visibility  Visibility @default(PUBLIC)
-  order       Int        @default(0)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  owner       User?          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  visibility  Visibility     @default(PUBLIC)
+  order       Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
 
-  items StudyPlanItem[]
+  problems CollectionProblem[]
+
+  @@index([ownerId])
 }
 
-/// A plan entry. Links to a local problem when one exists; otherwise it is an
-/// external reference (title + URL) that users tick off manually.
-model StudyPlanItem {
-  id          String      @id @default(cuid())
-  planId      String
-  plan        StudyPlan   @relation(fields: [planId], references: [id], onDelete: Cascade)
-  order       Int
-  section     String
-  problemId   String?
-  problem     Problem?    @relation(fields: [problemId], references: [id], onDelete: SetNull)
-  title       String
-  difficulty  Difficulty
-  externalUrl String?
+model CollectionProblem {
+  collectionId String
+  problemId    String
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  problem      Problem    @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  order        Int
+  section      String?
 
-  checks StudyPlanCheck[]
-
-  @@index([planId, order])
+  @@id([collectionId, problemId])
   @@index([problemId])
+  @@index([collectionId, order])
 }
 
-model StudyPlanCheck {
-  userId    String
-  itemId    String
-  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  item      StudyPlanItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
-  createdAt DateTime      @default(now())
+/// Company tags are admin-imported only (no proprietary data is bundled).
+model Company {
+  id       String           @id @default(cuid())
+  slug     String           @unique
+  name     String
+  problems ProblemCompany[]
+}
 
-  @@id([userId, itemId])
+model ProblemCompany {
+  problemId String
+  companyId String
+  problem   Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@id([problemId, companyId])
+  @@index([companyId])
+}
+
+// ---------------------------------------------------------------------------
+// GitHub solution sync
+// ---------------------------------------------------------------------------
+
+model GithubConnection {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  githubUserId   Int
+  login          String
+  /// OAuth access token, AES-256-GCM encrypted with GITHUB_TOKEN_ENCRYPTION_KEY. Never sent to the browser.
+  tokenEncrypted String
+  scopes         String
+  repoOwner      String?
+  repoName       String?
+  repoPrivate    Boolean?
+  repoBranch     String?
+  autoSync       Boolean  @default(true)
+  /// Include solutions to custom/contest problems (their titles appear in the repo; consider this for public repos).
+  includeCustom  Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+enum SyncStatus {
+  PENDING
+  SYNCED
+  FAILED
+}
+
+/// One file per (user, problem, language) in the solutions repo; updated in place on re-sync.
+model GithubSync {
+  id           String     @id @default(cuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problemId    String
+  problem      Problem    @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  language     Language
+  submissionId String
+  path         String
+  status       SyncStatus @default(PENDING)
+  error        String?
+  commitSha    String?
+  fileSha      String?
+  attempts     Int        @default(0)
+  syncedAt     DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([userId, problemId, language])
+  @@index([userId, status])
 }

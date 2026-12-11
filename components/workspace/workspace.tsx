@@ -10,6 +10,8 @@ import type { SubmissionDetail } from "@/lib/judge-types";
 import { LANGUAGES } from "@/constants/languages";
 import type { Language, ProblemMode } from "@/app/generated/prisma/enums";
 import { Button } from "@/components/ui/form";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { NativeSelect, Textarea } from "@/components/ui/input";
 import { useTheme } from "@/components/layout/theme-toggle";
 import { CodeEditor, type EditorMount } from "./code-editor";
 import { SubmissionHistory, submissionsKey } from "./submission-history";
@@ -18,6 +20,7 @@ import { TestCasesPanel, type SampleCase } from "./test-cases-panel";
 import { NotesPanel } from "./notes-panel";
 import { readLocalDrafts, useAutosave, type SaveStatus } from "./use-autosave";
 import { ResizeHandle, useResizable } from "./use-resizable";
+import { useConfirm } from "@/components/confirm";
 
 export type WorkspaceProblem = {
   id: string;
@@ -75,6 +78,7 @@ export function Workspace({
   preferredLanguage: Language;
 }) {
   const queryClient = useQueryClient();
+  const confirm = useConfirm();
   const siteTheme = useTheme();
   const [language, setLanguage] = useState<Language>(preferredLanguage);
   const [fontSize, setFontSize] = useState(14);
@@ -157,8 +161,8 @@ export function Workspace({
     queue(language, value);
   }
 
-  function resetCode() {
-    if (!window.confirm("Replace your code for this language with the starter template?")) return;
+  async function resetCode() {
+    if (!(await confirm({ title: "Reset to the starter template?", description: "Your code for this language will be replaced.", confirmLabel: "Reset", destructive: true }))) return;
     replaceCode(language, starterFor(problem, language));
   }
 
@@ -219,51 +223,44 @@ export function Workspace({
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => void flush());
   };
 
-  const tabClass = (active: boolean) =>
-    `rounded-md px-3 py-1.5 text-xs whitespace-nowrap transition-colors ${active ? "bg-surface-2 text-ink" : "text-ink-muted hover:text-ink"}`;
-
   const sampleOnly = problem.hiddenTestCount === 0;
 
   return (
     <div className="flex h-[calc(100dvh-3.5rem)] flex-col">
-      <div role="tablist" className="flex gap-1 border-b border-line px-3 py-2 lg:hidden">
-        {(["problem", "code"] as const).map((v) => (
-          <button key={v} role="tab" aria-selected={mobileView === v} onClick={() => setMobileView(v)} className={tabClass(mobileView === v)}>
-            {v === "problem" ? "Problem" : "Code"}
-          </button>
-        ))}
-      </div>
+      <Tabs value={mobileView} onValueChange={(v) => setMobileView(v as "problem" | "code")} className="border-b border-line px-3 py-2 lg:hidden">
+        <TabsList aria-label="Panel">
+          <TabsTrigger value="problem">Problem</TabsTrigger>
+          <TabsTrigger value="code">Code</TabsTrigger>
+        </TabsList>
+      </Tabs>
 
       <div ref={setRowEl} className="flex min-h-0 flex-1" style={{ "--left": `${leftPct}%` } as React.CSSProperties}>
         {/* Left: problem */}
         <div className={`${mobileView === "problem" ? "flex" : "hidden"} min-w-0 flex-1 flex-col lg:flex lg:w-[var(--left)] lg:flex-none`}>
-          <div role="tablist" aria-label="Problem panel" className="flex gap-1 overflow-x-auto border-b border-line px-3 py-1.5">
-            {(
-              [
-                ["description", "Description"],
-                ...(editorial ? [["editorial", "Editorial & hints"]] : []),
-                ["notes", "Notes"],
-                ["submissions", "Submissions"],
-              ] as [LeftTab, string][]
-            ).map(([id, label]) => (
-              <button key={id} role="tab" aria-selected={leftTab === id} onClick={() => setLeftTab(id)} className={tabClass(leftTab === id)}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            {leftTab === "description" && statement}
-            {leftTab === "editorial" && editorial}
-            {leftTab === "notes" && <NotesPanel problemId={problem.id} initial={note} signedIn={signedIn} />}
-            {leftTab === "submissions" &&
-              (signedIn ? (
-                <SubmissionHistory problemId={problem.id} onLoadCode={loadSubmission} />
-              ) : (
-                <p className="p-5 text-sm text-ink-muted">
-                  <Link href={`/login?next=/problems/${problem.slug}`} className="text-accent hover:underline">Log in</Link> to see your submission history.
-                </p>
-              ))}
-          </div>
+          <Tabs value={leftTab} onValueChange={(v) => setLeftTab(v as LeftTab)} className="flex min-h-0 flex-1 flex-col">
+            <TabsList aria-label="Problem panel" className="overflow-x-auto border-b border-line px-3 py-1.5">
+              <TabsTrigger value="description">Description</TabsTrigger>
+              {editorial && <TabsTrigger value="editorial">Editorial &amp; hints</TabsTrigger>}
+              <TabsTrigger value="notes">Notes</TabsTrigger>
+              <TabsTrigger value="submissions">Submissions</TabsTrigger>
+            </TabsList>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <TabsContent value="description">{statement}</TabsContent>
+              <TabsContent value="editorial">{editorial}</TabsContent>
+              <TabsContent value="notes">
+                <NotesPanel problemId={problem.id} initial={note} signedIn={signedIn} />
+              </TabsContent>
+              <TabsContent value="submissions">
+                {signedIn ? (
+                  <SubmissionHistory problemId={problem.id} onLoadCode={loadSubmission} />
+                ) : (
+                  <p className="p-5 text-sm text-ink-muted">
+                    <Link href={`/login?next=/problems/${problem.slug}`} className="text-accent hover:underline">Log in</Link> to see your submission history.
+                  </p>
+                )}
+              </TabsContent>
+            </div>
+          </Tabs>
         </div>
 
         <div className="hidden border-l border-line lg:flex">
@@ -276,16 +273,16 @@ export function Workspace({
           className={`${mobileView === "code" ? "flex" : "hidden"} min-w-0 flex-1 flex-col lg:flex ${draggingX || draggingY ? "select-none" : ""}`}
         >
           <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
-            <select
+            <NativeSelect
               value={language}
               onChange={(e) => changeLanguage(e.target.value as Language)}
               aria-label="Language"
-              className="rounded-md border border-line bg-surface px-2 py-1.5 text-sm text-ink focus:border-accent focus:outline-none"
+              className="w-auto py-1.5"
             >
               {LANGUAGES.map((l) => (
                 <option key={l.id} value={l.id}>{l.label}</option>
               ))}
-            </select>
+            </NativeSelect>
             <Button variant="ghost" className="px-2 py-1.5 text-xs" onClick={resetCode} title="Reset to starter code">
               <RotateCcw className="size-3.5" aria-hidden />
               <span className="sr-only sm:not-sr-only">Reset</span>
@@ -347,19 +344,13 @@ export function Workspace({
             <ResizeHandle axis="y" dragging={draggingY} label="Resize editor and results" onPointerDown={startDragY} />
           </div>
 
-          <div className="flex min-h-0 flex-1 flex-col bg-surface">
-            <div role="tablist" className="flex items-center gap-1 border-b border-line px-3 py-1.5">
-              {(
-                [
-                  ["tests", "Test cases"],
-                  ["custom", "Custom input"],
-                  ["result", "Result"],
-                ] as const
-              ).map(([id, label]) => (
-                <button key={id} role="tab" aria-selected={bottomTab === id} onClick={() => setBottomTab(id)} className={tabClass(bottomTab === id)}>
-                  {label}
-                </button>
-              ))}
+          <Tabs value={bottomTab} onValueChange={(v) => setBottomTab(v as BottomTab)} className="flex min-h-0 flex-1 flex-col bg-surface">
+            <div className="flex items-center gap-1 border-b border-line px-3 py-1.5">
+              <TabsList aria-label="Console">
+                <TabsTrigger value="tests">Test cases</TabsTrigger>
+                <TabsTrigger value="custom">Custom input</TabsTrigger>
+                <TabsTrigger value="result">Result</TabsTrigger>
+              </TabsList>
               {sampleOnly && (
                 <span className="ml-auto hidden items-center gap-1 text-[11px] text-warning sm:inline-flex" title="Submit runs only the sample tests; results are not official">
                   <TriangleAlert className="size-3" aria-hidden /> Sample tests only
@@ -367,26 +358,21 @@ export function Workspace({
               )}
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">
-              {bottomTab === "tests" && <TestCasesPanel samples={problem.sampleTestCases} hiddenCount={problem.hiddenTestCount} />}
-              {bottomTab === "custom" && (
+              <TabsContent value="tests">
+                <TestCasesPanel samples={problem.sampleTestCases} hiddenCount={problem.hiddenTestCount} />
+              </TabsContent>
+              <TabsContent value="custom">
                 <div className="space-y-2 p-4">
                   <label htmlFor="custom-input" className="block text-xs text-ink-muted">
                     {problem.mode === "FUNCTION"
                       ? "One argument per line, in JSON notation (e.g. [1,2,3] then 5). Press Run to execute."
                       : "Standard input for your program. Press Run to execute."}
                   </label>
-                  <textarea
-                    id="custom-input"
-                    value={customInput}
-                    onChange={(e) => setCustomInput(e.target.value)}
-                    spellCheck={false}
-                    rows={6}
-                    className="w-full resize-y rounded-md border border-line bg-canvas p-2.5 font-mono text-xs text-ink focus:border-accent focus:outline-none"
-                  />
+                  <Textarea id="custom-input" value={customInput} onChange={(e) => setCustomInput(e.target.value)} spellCheck={false} rows={6} className="resize-y p-2.5 font-mono text-xs" />
                 </div>
-              )}
-              {bottomTab === "result" &&
-                (run?.error ? (
+              </TabsContent>
+              <TabsContent value="result">
+                {run?.error ? (
                   <ServiceError {...run.error} />
                 ) : run?.submissionId ? (
                   <SubmissionResult id={run.submissionId} sampleOnly={sampleOnly} />
@@ -396,12 +382,11 @@ export function Workspace({
                     {run.kind === "RUN" ? (run.custom ? "Running on your input…" : "Running on sample tests…") : "Judging against all tests…"}
                   </p>
                 ) : (
-                  <p className="p-4 text-sm text-ink-muted">
-                    Run your code on the samples (Ctrl+Enter) or submit it (Ctrl+Shift+Enter) to see results here.
-                  </p>
-                ))}
+                  <p className="p-4 text-sm text-ink-muted">Run your code on the samples (Ctrl+Enter) or submit it (Ctrl+Shift+Enter) to see results here.</p>
+                )}
+              </TabsContent>
             </div>
-          </div>
+          </Tabs>
         </div>
       </div>
     </div>

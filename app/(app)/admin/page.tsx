@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Panel } from "@/components/ui/panel";
 import { ButtonLink } from "@/components/ui/form";
 import { DifficultyBadge } from "@/components/ui/difficulty-badge";
-import { DatasetImport, PlanCreator, TopicManager } from "@/components/admin/admin-tools";
+import { CollectionImport, CompanyImport, DatasetImport, TopicManager } from "@/components/admin/admin-tools";
 
 export const metadata = { title: "Admin" };
 
@@ -23,13 +23,13 @@ export default async function AdminPage() {
       prisma.contest.count(),
     ]),
     prisma.problem.findMany({
-      where: { source: "CURATED" },
+      where: { source: "CURATED", testCases: { some: {} } },
       orderBy: { order: "asc" },
       select: { id: true, slug: true, title: true, difficulty: true, referenceCode: true, _count: { select: { testCases: true } } },
     }),
     prisma.topic.findMany({ orderBy: { order: "asc" }, include: { _count: { select: { problems: true } } } }),
     prisma.contest.findMany({ where: { visibility: "PUBLIC" }, orderBy: { createdAt: "desc" }, include: { owner: { select: { email: true } }, _count: { select: { problems: true } } } }),
-    prisma.studyPlan.findMany({ orderBy: { order: "asc" }, include: { _count: { select: { items: true } } } }),
+    prisma.collection.findMany({ orderBy: [{ kind: "asc" }, { order: "asc" }], include: { _count: { select: { problems: true } } } }),
     judgeHealth(),
   ]);
   const [users, curatedCount, customCount, hiddenTests, submissions, contests] = counts;
@@ -62,16 +62,17 @@ export default async function AdminPage() {
         </Panel>
         <div className="space-y-6">
           <Panel title="Import JSON problem dataset"><div className="p-4"><DatasetImport /></div></Panel>
-          <Panel title={`Study plans (${plans.length})`}>
+          <Panel title="Company tags"><div className="p-4"><CompanyImport /></div></Panel>
+          <Panel title={`Lists & plans (${plans.length})`}>
             <ul className="divide-y divide-line">
               {plans.map((p) => (
                 <li key={p.id} className="flex items-center justify-between px-4 py-2 text-sm">
                   <Link href={`/plans/${p.slug}`} className="text-ink hover:text-accent">{p.name}</Link>
-                  <span className="text-xs text-ink-muted">{p._count.items} items · {p.ownerId ? "user" : "platform"}</span>
+                  <span className="text-xs text-ink-muted">{p._count.problems} problems · {p.kind.toLowerCase()} · {p.ownerId ? "user" : "platform"}</span>
                 </li>
               ))}
             </ul>
-            <div className="border-t border-line p-4"><PlanCreator /></div>
+            <div className="border-t border-line p-4"><CollectionImport /></div>
           </Panel>
         </div>
       </div>

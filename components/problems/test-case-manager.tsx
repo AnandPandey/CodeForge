@@ -8,6 +8,7 @@ import type { OwnerTestCase } from "@/lib/problems";
 import { Button, FormError, monoInputClass } from "@/components/ui/form";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { SubmissionStatus } from "@/app/generated/prisma/enums";
+import { useConfirm } from "@/components/confirm";
 
 const formatBytes = (n: number) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`);
 const pre = "max-h-40 overflow-auto rounded-md bg-canvas p-2 font-mono text-xs whitespace-pre-wrap text-ink-2";
@@ -87,6 +88,7 @@ export function TestCaseManager({
   hasReference: boolean;
 }) {
   const router = useRouter();
+  const confirm = useConfirm();
   const [cases, setCases] = useState(initial);
   const [editing, setEditing] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
@@ -147,9 +149,9 @@ export function TestCaseManager({
       setEditing(null);
     });
 
-  const remove = (id: string) => {
-    if (!window.confirm("Delete this test case?")) return;
-    run(id, async () => {
+  const remove = async (id: string) => {
+    if (!(await confirm({ title: "Delete this test case?", confirmLabel: "Delete", destructive: true }))) return;
+    await run(id, async () => {
       await apiFetch(`${base}/${id}`, { method: "DELETE" });
       setCases((cs) => cs.filter((c) => c.id !== id));
     });
@@ -244,8 +246,8 @@ export function TestCaseManager({
               type="button"
               className={iconButton}
               disabled={busy === tc.id}
-              onClick={() => {
-                if (tc.isSample || window.confirm("Make this test a visible sample? Its contents will be shown to solvers.")) update(tc.id, { isSample: !tc.isSample });
+              onClick={async () => {
+                if (tc.isSample || (await confirm({ title: "Make this test a visible sample?", description: "Its contents will be shown to solvers.", confirmLabel: "Make sample" }))) update(tc.id, { isSample: !tc.isSample });
               }}
               aria-label={tc.isSample ? "Make hidden" : "Make sample"}
               title={tc.isSample ? "Make hidden" : "Make sample"}
@@ -315,7 +317,7 @@ export function TestCaseManager({
               <FlaskConical className="size-4" aria-hidden />{busy === "validate" ? "Running reference…" : "Check with reference"}
             </Button>
             {validation && [...validation.values()].some((v) => !v.matches && v.status === "WRONG_ANSWER") && (
-              <Button variant="ghost" onClick={() => window.confirm("Overwrite mismatching expected outputs with the reference solution's output?") && validate(true)} disabled={busy !== null}>
+              <Button variant="ghost" onClick={async () => (await confirm({ title: "Use the reference solution's outputs?", description: "Mismatching expected outputs are overwritten.", confirmLabel: "Overwrite", destructive: true })) && validate(true)} disabled={busy !== null}>
                 Use reference outputs
               </Button>
             )}

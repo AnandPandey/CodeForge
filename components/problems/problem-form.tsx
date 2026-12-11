@@ -4,13 +4,14 @@ import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { CircleCheck, TriangleAlert } from "lucide-react";
 import { ApiClientError, apiFetch, errorMessage } from "@/lib/client-api";
-import { functionStarter, STDIO_STARTERS, type FunctionSpec } from "@/lib/templates";
+import { functionStarter, STDIO_STARTERS } from "@/lib/templates";
+import { isFunctionSig, type ProblemSig } from "@/lib/judge/spec";
 import { LANGUAGES } from "@/constants/languages";
 import { Difficulty, ProblemMode, type Language } from "@/app/generated/prisma/enums";
 import { DIFFICULTY_META } from "@/components/ui/difficulty-badge";
 import { Button, ButtonLink, Field, FormError, inputClass, monoInputClass } from "@/components/ui/form";
 import { ExamplesEditor, type Example } from "./examples-editor";
-import { SignatureEditor } from "./signature-editor";
+import { EMPTY_SPEC, SignatureEditor } from "./signature-editor";
 import { StarterEditor, type Templates } from "./starter-editor";
 
 export type ProblemFormValues = {
@@ -33,9 +34,11 @@ export type ProblemFormValues = {
   externalUrl: string | null;
   attribution: string | null;
   examples: Example[];
-  functionSpec: FunctionSpec | null;
+  functionSpec: ProblemSig | null;
   starterTemplates: Templates;
-  checker: "LINES" | "TOKENS" | "FLOAT";
+  checker: "LINES" | "TOKENS" | "FLOAT" | "ANY_ORDER" | "ANY_ORDER_NESTED" | "SPECIAL";
+  specialJudge?: string | null;
+  difficultyEstimated?: boolean;
   timeLimitMs: number;
   memoryLimitKb: number;
   visibility: "PRIVATE" | "PUBLIC";
@@ -50,7 +53,6 @@ export type CreateExtras = {
   originalHtml?: string | null;
 };
 
-const EMPTY_SPEC: FunctionSpec = { name: "", params: [{ name: "", type: "int" }], returnType: "int" };
 
 export const blankProblem = (contestId: string | null = null): ProblemFormValues => ({
   contestId,
@@ -153,7 +155,7 @@ export function ProblemForm({
   const [confirmRights, setConfirmRights] = useState(false);
   const [curated, setCurated] = useState(initial.source === "CURATED");
   const [examples, setExamples] = useState<Example[]>(initial.examples);
-  const [spec, setSpec] = useState<FunctionSpec>(initial.functionSpec ?? EMPTY_SPEC);
+  const [spec, setSpec] = useState<ProblemSig>(initial.functionSpec ?? EMPTY_SPEC);
   const [templates, setTemplates] = useState<Templates>(initial.starterTemplates);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -171,8 +173,11 @@ export function ProblemForm({
 
   function generateStarter(language: Language) {
     if (!isFunction) return STDIO_STARTERS[language];
-    if (!spec.name.trim()) return null;
-    return functionStarter({ ...spec, params: spec.params.filter((p) => p.name.trim()) }, language);
+    if (isFunctionSig(spec)) {
+      if (!spec.name.trim()) return null;
+      return functionStarter({ ...spec, params: spec.params.filter((p) => p.name.trim()) }, language);
+    }
+    return functionStarter(spec, language);
   }
 
   async function onSubmit(e: FormEvent) {
@@ -371,6 +376,8 @@ export function ProblemForm({
             <option value="LINES">Exact lines (ignores trailing spaces and blank lines)</option>
             <option value="TOKENS">Tokens (ignores all whitespace layout)</option>
             <option value="FLOAT">Tokens with 1e-6 tolerance for numbers</option>
+            <option value="ANY_ORDER">Function answers: list order does not matter</option>
+            <option value="ANY_ORDER_NESTED">Function answers: list and inner-list order do not matter</option>
           </select>
         </Field>
       </Section>

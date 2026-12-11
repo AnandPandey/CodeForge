@@ -1,5 +1,5 @@
 import { json, route } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth";
-import { listPlans } from "@/lib/plans";
+import { listCollections } from "@/lib/collections";
 
-export const GET = route(async () => json({ plans: await listPlans(await getCurrentUser()) }));
+export const GET = route(async () => json({ collections: await listCollections(await getCurrentUser()) }));

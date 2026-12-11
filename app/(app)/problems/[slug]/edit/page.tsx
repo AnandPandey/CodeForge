@@ -5,7 +5,7 @@ import { requireUserPage } from "@/lib/auth";
 import { canEditProblem } from "@/lib/access";
 import { getProblemForEdit } from "@/lib/problems";
 import { getEditorLookups } from "@/lib/editor-data";
-import type { FunctionSpec } from "@/lib/templates";
+import type { ProblemSig } from "@/lib/judge/spec";
 import { PageHeader } from "@/components/layout/page-header";
 import type { Example } from "@/components/problems/examples-editor";
 import { ProblemForm, Section } from "@/components/problems/problem-form";
@@ -79,9 +79,10 @@ export default async function EditProblemPage({ params }: { params: Promise<{ sl
           externalUrl: problem.externalUrl,
           attribution: problem.attribution,
           examples,
-          functionSpec: problem.functionSpec as FunctionSpec | null,
+          functionSpec: problem.functionSpec as ProblemSig | null,
           starterTemplates: problem.starterTemplates as Templates,
           checker: problem.checker,
+          specialJudge: problem.specialJudge,
           timeLimitMs: problem.timeLimitMs,
           memoryLimitKb: problem.memoryLimitKb,
           visibility: problem.visibility,

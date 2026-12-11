@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getWorkspaceData } from "@/lib/problems";
 import { EditorialPanel, ProblemStatement } from "@/components/workspace/problem-statement";
 import { Workspace } from "@/components/workspace/workspace";
+import { ReferenceProblem } from "@/components/workspace/reference-problem";
 
 export const metadata: Metadata = { title: "Solve" };
 
@@ -13,6 +14,8 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
   const data = await getWorkspaceData(user, slug);
   if (!data) notFound();
   const { problem, savedCode, note, related } = data;
+  // Catalog entries without tests cannot be run or judged: show the reference page instead of an editor.
+  if (!problem.hasTests && problem.source === "CURATED") return <ReferenceProblem problem={problem} signedIn={Boolean(user)} note={note} />;
   const hasEditorial = problem.hints.length > 0 || Boolean(problem.editorial);
   return (
     <Workspace

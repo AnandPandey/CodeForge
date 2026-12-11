@@ -1,0 +1,4 @@
+# The judge image runs these inside Linux: they must keep LF line endings on Windows checkouts.
+judge/* text eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf

@@ -8,7 +8,7 @@ User code runs only inside the judge container, never in the web server.
 | Separate process & container | `judge` service in `docker-compose.yml`, bound to `127.0.0.1:2358` |
 | Unprivileged execution | Each concurrency slot has its own Linux user (uid 1500–1507); jobs run as that uid, so concurrent jobs cannot read each other's files or signal each other |
 | Resource limits | `prlimit`: CPU seconds, address space (Python/C++), max processes 128, max file size 16 MB, 64 open files, no core dumps; JVM `-Xmx`, Node `--max-old-space-size`; wall-clock timeout with process-group kill and `pkill -U` cleanup |
-| Output cap | 1 MB stdout per test, 16 KB stderr |
+| Output cap | 4 MB stdout per test, 16 KB stderr |
 | No network | iptables owner-match rule rejects all egress from sandbox uids; the judge refuses to start if the rule cannot be installed (override: `JUDGE_ALLOW_NETWORK=1`, not recommended) |
 | Filesystem | Read-only root FS; jobs in private `0700` dirs on a size-limited tmpfs, deleted after each job |
 | Secrets | Child processes get a scrubbed environment (PATH, HOME, LANG only); `/proc/1/environ` is unreadable to sandbox users |
@@ -47,3 +47,9 @@ Zod schemas on every body/query (`lib/validation.ts`), 2 MB JSON body cap, 64 KB
 
 ## Headers
 `X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy` on all responses (`next.config.ts`).
+
+## GitHub integration
+See [GITHUB.md](GITHUB.md#security): AES-256-GCM encrypted tokens held server-side only, anti-CSRF `state`, narrowest classic scope (`repo`), token revoked on disconnect, tokens never in API responses (tested), per-user rate limits.
+
+## Catalog and imports
+Catalog data is factual metadata from an MIT-licensed dataset (no copied statements). Collection and company imports accept only slugs of problems that already exist, so an admin cannot create phantom catalog entries; user-created plans are private to their owner and only reference problems the user can see.

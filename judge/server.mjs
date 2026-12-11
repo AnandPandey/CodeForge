@@ -25,7 +25,7 @@ const BASE_UID = 1500; // runner0..runner7 are created in the Dockerfile
 const MAX_SOURCE_BYTES = 128 * 1024;
 const MAX_INPUT_BYTES = 8 * 1024 * 1024;
 const MAX_TESTS = 100;
-const MAX_OUTPUT_BYTES = 1024 * 1024; // per test, stdout
+const MAX_OUTPUT_BYTES = 4 * 1024 * 1024; // per test, stdout
 const MAX_STDERR_BYTES = 16 * 1024;
 const COMPILE_TIMEOUT_MS = 20000;
 

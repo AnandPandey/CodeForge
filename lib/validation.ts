@@ -9,7 +9,8 @@ import {
   SubmissionStatus,
   Visibility,
 } from "@/app/generated/prisma/enums";
-import { FUNCTION_TYPES, MAX_CODE_BYTES } from "@/constants/languages";
+import { MAX_CODE_BYTES } from "@/constants/languages";
+import { validateSig, type ProblemSig } from "@/lib/judge/spec";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 const optionalText = (max: number) =>
@@ -23,10 +24,6 @@ const slug = z
 const code = z
   .string()
   .refine((s) => Buffer.byteLength(s) <= MAX_CODE_BYTES, `Code exceeds ${MAX_CODE_BYTES} bytes`);
-const identifier = z
-  .string()
-  .regex(/^[A-Za-z_][A-Za-z0-9_]*$/, "Must be a valid identifier")
-  .max(64);
 
 export const id = z.string().trim().min(1).max(64);
 export const languageSchema = z.enum(Language);
@@ -64,13 +61,13 @@ export const contestUpdateSchema = z
 
 // ---------- Problems ----------
 
-export const functionSpecSchema = z.object({
-  name: identifier,
-  params: z
-    .array(z.object({ name: identifier, type: z.enum(FUNCTION_TYPES) }))
-    .max(10),
-  returnType: z.enum(FUNCTION_TYPES),
-});
+/** A problem signature (function, design class or codec); see lib/judge/spec.ts. */
+export const functionSpecSchema = z
+  .custom<ProblemSig>((v) => typeof v === "object" && v !== null, "Invalid signature")
+  .superRefine((v, ctx) => {
+    const err = validateSig(v);
+    if (err) ctx.addIssue({ code: "custom", message: err });
+  });
 
 const exampleSchema = z.object({
   input: z.string().max(10_000),
@@ -95,6 +92,8 @@ const problemFields = {
   externalUrl: z.url().max(500).nullish(),
   attribution: optionalText(500),
   checker: z.enum(Checker).optional(),
+  specialJudge: optionalText(60),
+  difficultyEstimated: z.boolean().optional(),
   visibility: z.enum(Visibility).optional(),
   isDraft: z.boolean().optional(),
   source: z.enum(ProblemSource).optional(),
@@ -127,6 +126,9 @@ export const problemQuerySchema = z.object({
   difficulty: z.enum(Difficulty).optional(),
   topic: z.string().trim().max(50).optional(),
   tag: z.string().trim().max(50).optional(),
+  list: z.string().trim().max(80).optional(),
+  company: z.string().trim().max(80).optional(),
+  judged: z.enum(["true", "false"]).transform((v) => v === "true").optional(),
   source: z.enum(["CURATED", "CUSTOM", "MINE"]).optional(),
   status: z.enum(["solved", "attempted", "unattempted"]).optional(),
   bookmarked: z.enum(["true", "false"]).transform((v) => v === "true").optional(),

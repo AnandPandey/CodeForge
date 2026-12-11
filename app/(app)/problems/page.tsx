@@ -18,10 +18,12 @@ export default async function ProblemsPage({ searchParams }: { searchParams: Pro
   const user = await getCurrentUser();
   const parsed = problemQuerySchema.safeParse(Object.fromEntries(Object.entries(raw).filter(([, v]) => v)));
   const filters = (parsed.success ? parsed.data : {}) as Filters;
-  const [result, topics, totals] = await Promise.all([
+  const [result, topics, totals, lists, companies] = await Promise.all([
     listProblems(user, { ...filters, pageSize: 50 }),
     prisma.topic.findMany({ orderBy: { order: "asc" }, select: { slug: true, name: true } }),
     listProblems(user, { pageSize: 1 }),
+    prisma.collection.findMany({ where: { visibility: "PUBLIC", problems: { some: {} } }, orderBy: [{ kind: "asc" }, { order: "asc" }], select: { slug: true, name: true } }),
+    prisma.company.findMany({ where: { problems: { some: {} } }, orderBy: { name: "asc" }, select: { slug: true, name: true } }),
   ]);
   const filtered = Object.keys(filters).some((k) => k !== "page");
   const solved = user ? (await listProblems(user, { status: "solved", pageSize: 1 })).total : 0;
@@ -42,7 +44,7 @@ export default async function ProblemsPage({ searchParams }: { searchParams: Pro
         actions={user && <ButtonLink href="/import" variant="secondary"><FileUp className="size-4" aria-hidden />Import from HTML</ButtonLink>}
       />
       <Suspense>
-        <ProblemFilters topics={topics} signedIn={Boolean(user)} />
+        <ProblemFilters topics={topics} lists={lists} companies={companies} signedIn={Boolean(user)} />
       </Suspense>
       <Panel title={`${result.total} ${filtered ? "matching " : ""}problem${result.total === 1 ? "" : "s"}`}>
         <ProblemTable problems={result.problems} filtered={filtered} showBookmark={Boolean(user)} />

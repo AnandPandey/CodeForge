@@ -16,6 +16,8 @@ export const problemDetailInclude = (viewer: Viewer) =>
   ({
     contest: { select: { id: true, title: true, slug: true } },
     topics: { select: topicSelect },
+    companies: { select: { company: { select: { slug: true, name: true } } } },
+    collections: { select: { collection: { select: { slug: true, name: true } } }, where: { collection: { visibility: "PUBLIC" } } },
     testCases: {
       where: { isSample: true },
       orderBy: [{ order: "asc" }, { createdAt: "asc" }],
@@ -23,7 +25,7 @@ export const problemDetailInclude = (viewer: Viewer) =>
     },
     states: {
       where: { userId: uid(viewer) },
-      select: { solved: true, solvedAt: true, attempts: true, lastStatus: true, lastSubmittedAt: true },
+      select: { solved: true, selfReported: true, solvedAt: true, attempts: true, lastStatus: true, lastSubmittedAt: true },
     },
     bookmarks: { where: { userId: uid(viewer) }, select: { createdAt: true } },
     _count: { select: { testCases: { where: { isSample: false } } } },
@@ -33,12 +35,15 @@ type ProblemDetailRow = Prisma.ProblemGetPayload<{ include: ReturnType<typeof pr
 
 export function serializeProblemDetail(p: ProblemDetailRow, viewer: Viewer) {
   // Strip private fields: reference solution and the raw uploaded HTML.
-  const { testCases, states, bookmarks, _count, topics, referenceCode, referenceLanguage, originalHtml, ...rest } = p;
+  const { testCases, states, bookmarks, _count, topics, companies, collections, referenceCode, referenceLanguage, originalHtml, ...rest } = p;
   void referenceCode;
   void originalHtml;
   return {
     ...rest,
     topics: topics.map((t) => t.topic),
+    companies: companies.map((c) => c.company),
+    lists: collections.map((c) => c.collection),
+    hasTests: testCases.length > 0 || _count.testCases > 0,
     sampleTestCases: testCases,
     hiddenTestCount: _count.testCases,
     hasReference: Boolean(referenceLanguage),
@@ -66,6 +71,9 @@ export const problemSummarySelect = (viewer: Viewer) =>
     ownerId: true,
     contestId: true,
     createdAt: true,
+    difficultyEstimated: true,
+    externalUrl: true,
+    testCases: { take: 1, select: { id: true } },
     topics: { select: topicSelect },
     contest: { select: { id: true, title: true, slug: true } },
     states: {
@@ -78,9 +86,11 @@ export const problemSummarySelect = (viewer: Viewer) =>
 
 type ProblemSummaryRow = Prisma.ProblemGetPayload<{ select: ReturnType<typeof problemSummarySelect> }>;
 
-export function serializeProblemSummary({ states, bookmarks, topics, _count, ...rest }: ProblemSummaryRow) {
+export function serializeProblemSummary({ states, bookmarks, topics, _count, testCases, ...rest }: ProblemSummaryRow) {
   return {
     ...rest,
+    /** False for catalog entries CodeForge cannot run (link-out problems). */
+    judged: testCases.length > 0,
     topics: topics.map((t) => t.topic),
     hiddenTestCount: _count.testCases,
     state: states[0] ?? null,
@@ -95,6 +105,9 @@ export type ProblemFilters = {
   difficulty?: Difficulty;
   topic?: string;
   tag?: string;
+  list?: string;
+  company?: string;
+  judged?: boolean;
   source?: ProblemSource | "MINE";
   status?: "solved" | "attempted" | "unattempted";
   bookmarked?: boolean;
@@ -113,6 +126,10 @@ export function problemFilterWhere(viewer: Viewer, f: ProblemFilters): Prisma.Pr
   if (f.difficulty) and.push({ difficulty: f.difficulty });
   if (f.topic) and.push({ topics: { some: { topic: { slug: f.topic } } } });
   if (f.tag) and.push({ tags: { has: f.tag } });
+  if (f.list) and.push({ collections: { some: { collection: { slug: f.list, OR: [{ visibility: "PUBLIC" }, { ownerId: uid(viewer) }] } } } });
+  if (f.company) and.push({ companies: { some: { company: { slug: f.company } } } });
+  if (f.judged === true) and.push({ testCases: { some: {} } });
+  if (f.judged === false) and.push({ testCases: { none: {} } });
   if (f.source === "MINE") and.push({ ownerId: uid(viewer) });
   else if (f.source) and.push({ source: f.source });
   if (f.bookmarked) and.push({ bookmarks: { some: me } });

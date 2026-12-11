@@ -2,11 +2,11 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { ApiError } from "@/lib/api";
 import { LANGUAGES } from "@/constants/languages";
-import type { FunctionSpec } from "@/lib/templates";
+import type { ProblemSig } from "./spec";
 import type { TestResult } from "@/lib/judge-types";
 import type { Language, SubmissionKind, SubmissionStatus } from "@/app/generated/prisma/enums";
-import { buildProgram, splitFunctionOutput } from "./harness";
-import { outputsMatch } from "./compare";
+import { buildProgram, remapErrorLines, splitFunctionOutput } from "./harness";
+import { answersMatch, outputsMatch, type CheckerKind } from "./compare";
 import { executeOnJudge, JudgeUnavailableError, type JudgeLanguage, type JudgeRunStatus } from "./client";
 
 const judgeLanguage = (l: Language) => LANGUAGES.find((x) => x.id === l)!.judge as JudgeLanguage;
@@ -17,7 +17,8 @@ type ProblemForJudge = {
   id: string;
   mode: "FUNCTION" | "STDIN_STDOUT";
   functionSpec: unknown;
-  checker: "LINES" | "TOKENS" | "FLOAT";
+  checker: CheckerKind;
+  specialJudge?: string | null;
   timeLimitMs: number;
   memoryLimitKb: number;
 };
@@ -48,7 +49,7 @@ export async function executeTests(
   code: string,
   tests: { input: string; expected: string | null }[],
 ): Promise<{ compileError: string | null; tests: ExecutedTest[] }> {
-  const spec = problem.mode === "FUNCTION" ? (problem.functionSpec as FunctionSpec | null) : null;
+  const spec = problem.mode === "FUNCTION" ? (problem.functionSpec as ProblemSig | null) : null;
   const response = await executeOnJudge({
     language: judgeLanguage(language),
     source: buildProgram(problem.mode, spec, language, code),
@@ -56,7 +57,7 @@ export async function executeTests(
     timeLimitMs: problem.timeLimitMs,
     memoryLimitMb: Math.round(problem.memoryLimitKb / 1024),
   });
-  if (!response.compile.ok) return { compileError: response.compile.output || "Compilation failed", tests: [] };
+  if (!response.compile.ok) return { compileError: remapErrorLines(language, response.compile.output || "Compilation failed"), tests: [] };
 
   const graded = response.results.map((r, i): ExecutedTest => {
     let actual: string | null = r.stdout;
@@ -70,8 +71,13 @@ export async function executeTests(
     if (r.status !== "OK") status = RUN_STATUS[r.status];
     else if (actual === null) status = "RUNTIME_ERROR";
     else if (tests[i].expected === null) status = "ACCEPTED";
-    else status = outputsMatch(actual, tests[i].expected!, problem.checker) ? "ACCEPTED" : "WRONG_ANSWER";
-    return { status, actual, userOutput, stderr: r.stderr, timeMs: r.timeMs, memoryKb: r.memoryKb };
+    else {
+      const ok = spec
+        ? answersMatch(actual, tests[i].expected!, problem.checker, { input: tests[i].input, specialJudge: problem.specialJudge })
+        : outputsMatch(actual, tests[i].expected!, problem.checker);
+      status = ok ? "ACCEPTED" : "WRONG_ANSWER";
+    }
+    return { status, actual, userOutput, stderr: remapErrorLines(language, r.stderr), timeMs: r.timeMs, memoryKb: r.memoryKb };
   });
   return { compileError: null, tests: graded };
 }

@@ -1,27 +1,7 @@
-/** Solved-of-total bar: one hue on a same-ramp track, value stated in text beside it. */
-export function Meter({
-  value,
-  total,
-  label,
-  className = "",
-}: {
-  value: number;
-  total: number;
-  label: string;
-  className?: string;
-}) {
-  const pct = total === 0 ? 0 : Math.min(100, (value / total) * 100);
-  return (
-    <div
-      role="meter"
-      aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={total}
-      aria-valuenow={value}
-      title={`${label}: ${value} of ${total} solved`}
-      className={`h-1.5 w-full overflow-hidden rounded-full bg-accent-track ${className}`}
-    >
-      <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
-    </div>
-  );
+import { Progress } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
+
+/** Solved-of-total bar (shadcn Progress): one hue on a same-ramp track, the value stated in text beside it. */
+export function Meter({ value, total, label, className = "" }: { value: number; total: number; label: string; className?: string }) {
+  return <Progress aria-label={label} title={`${label}: ${value} of ${total} solved`} value={value} max={Math.max(total, 1)} className={cn(className)} />;
 }
