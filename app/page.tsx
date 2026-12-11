@@ -40,7 +40,6 @@ const LANGS = [
 export default async function Landing() {
   const [user, s] = await Promise.all([getCurrentUser(), stats()]);
   const start = user ? "/dashboard" : "/roadmap";
-  const originals = s.plans.find((p) => p.slug === "codeforge-originals");
   const STATS = [
     { label: "Problems in the catalog", value: s.problems, icon: Layers, tone: "blue" },
     { label: "Judged with hidden tests", value: s.judged, icon: CheckCheck, tone: "green" },
@@ -56,7 +55,6 @@ export default async function Landing() {
             <div className="max-w-3xl space-y-6">
               <p className="tone-violet inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-xs text-ink-2 backdrop-blur">
                 <Sparkles className="tone-text size-3.5" aria-hidden /> Free coding practice with a real judge
-                {originals && <span className="tone-chip rounded-full px-2 py-0.5 font-medium">{originals._count.problems} original problems</span>}
               </p>
               <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-6xl">
                 Practice DSA — and the contest problems <span className="grad-text">LeetCode doesn&apos;t have</span>.
