@@ -14,7 +14,7 @@ export async function AppHeader({ wide = false }: { wide?: boolean }) {
     <header className="sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur">
       <div className={`mx-auto flex h-14 items-center gap-2 px-4 sm:gap-3 sm:px-6 ${wide ? "" : "max-w-7xl"}`}>
         <MobileNav />
-        <Logo href={user ? "/dashboard" : "/"} />
+        <Logo href="/" />
         <NavLinks className="ml-4 hidden md:flex" />
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
           <SearchButton />
