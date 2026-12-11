@@ -32,6 +32,15 @@ JUDGE_API_TOKEN=<long-random-secret> docker compose up -d judge
 ```
 Put it behind HTTPS (Caddy/Cloudflare) and set `JUDGE_URL=https://judge.example.com` and the same `JUDGE_API_TOKEN` in Vercel. Do not expose the judge without the token.
 
+## Production checklist
+The app refuses to start in production (`NODE_ENV=production`) unless these hold (see `lib/env-guard.ts`; `ALLOW_INSECURE_DEFAULTS=1` bypasses it only to test a production build locally):
+- `JUDGE_API_TOKEN`: random, at least 16 characters, identical on the app and the judge. Generate with `openssl rand -hex 32`.
+- `ADMIN_EMAILS`: your real email, not `admin@codeforge.local`.
+- `DATABASE_URL`: not the development `codeforge:codeforge` credential.
+- Warnings (not errors): `APP_URL`/`JUDGE_URL` still on localhost; GitHub variables only partly set.
+
+On the judge host also set `JUDGE_PRODUCTION=1` so the judge itself refuses a weak token, and keep it behind HTTPS.
+
 ## Limits you will hit (be realistic)
 - **Vercel Hobby**: serverless functions have a maximum duration (check the current plan limits). A Submit waits for the judge synchronously; big test sets in Java can take several seconds. Keep test suites reasonable, or self-host the app (`npm start` on the same VM as the judge) to avoid timeouts. Cold starts add ~1 s to the first request. Hobby is for non-commercial use.
 - **Supabase free**: limited database size (currently 500 MB) and projects pause after a period of inactivity; check current quotas. Curated content uses ~20 MB; uploaded tests count toward the limit.
@@ -47,5 +56,5 @@ There is no free, unlimited production hosting for an online judge. If a compone
 | Judge exits with “could not install firewall rules” | Container needs `NET_ADMIN` (already in compose). On restricted hosts set `JUDGE_ALLOW_NETWORK=1` only if you accept sandboxed code having network access |
 | Every Java run is TLE | Host is overloaded; Java gets 2× the time limit + 0.5 s already. Lower `JUDGE_CONCURRENCY` |
 | `P1001 Can't reach database` | `docker compose up -d db`; port is **5433** locally |
-| Dev server hangs compiling CSS | Make sure `app/globals.css` keeps `source(none)` + explicit `@source` lines (Tailwind must not scan `content/problems.json`) |
+| Dev server hangs compiling CSS | Make sure `app/globals.css` keeps `source(none)` + explicit `@source` lines (Tailwind must not scan `content/built/*.json`) |
 | 429 errors while testing | Rate limits are 50× looser in development; restart the dev server to reset counters |

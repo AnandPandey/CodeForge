@@ -27,6 +27,8 @@ services:
     environment:
       JUDGE_API_TOKEN: ${JUDGE_API_TOKEN:-dev-judge-token-change-me}
       JUDGE_CONCURRENCY: ${JUDGE_CONCURRENCY:-2}
+      # Set JUDGE_PRODUCTION=1 on a real host: the judge then refuses to start with a weak token.
+      JUDGE_PRODUCTION: ${JUDGE_PRODUCTION:-0}
     ports:
       # Bound to loopback only: never expose the judge directly to the internet.
       - "127.0.0.1:2358:2358"
