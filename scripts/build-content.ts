@@ -76,7 +76,7 @@ async function buildModule(name: string) {
       continue;
     }
     const cat = catalog.get(p.slug);
-    if (name !== "originals") {
+    if (!/^originals(_|$)/.test(name)) {
       if (!cat) fail("slug is not in the NeetCode dataset (content/vendor)");
       else if (cat.difficulty.toUpperCase() !== p.difficulty) fail(`difficulty ${p.difficulty} != dataset ${cat.difficulty}`);
     }

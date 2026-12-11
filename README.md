@@ -2,6 +2,7 @@
 
 A free, self-hostable coding practice platform in the spirit of NeetCode and LeetCode:
 
+- **CodeForge Originals**: 104 problems written for this platform (original tasks, statements and hidden tests, all judged),
 - a **DSA roadmap** (17 topics) and a **420-problem catalog** (NeetCode's public list: Blind 75, NeetCode 150 and the practice list) with NeetCode's difficulty ratings. **All 150 NeetCode 150 problems (plus a few extras) are judged here** with original statements and hidden tests; the rest link to the original problem and can be marked solved by hand;
 - a **real online judge** for **Python, Java, C++ and JavaScript**, running in a sandboxed Docker container;
 - an **importer for university contest problems**: upload `.html` / `.htm` pages (or a `.zip` with test files), review and correct what was extracted, add hidden tests, and solve them in the same workspace;
