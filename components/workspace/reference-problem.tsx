@@ -37,7 +37,7 @@ export function ReferenceProblem({ problem, signedIn, note }: { problem: Problem
         <div className="flex gap-2.5 rounded-lg border border-line bg-surface p-4 text-sm text-ink-2">
           <Info className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
           <div className="space-y-2">
-            <Markdown>{problem.statement}</Markdown>
+            <Markdown highlight>{problem.statement}</Markdown>
             <div className="flex flex-wrap gap-3 pt-1">
               {problem.externalUrl && (
                 <a href={problem.externalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-strong">
