@@ -25,3 +25,11 @@ This validates every test input against the signature, runs your Python referenc
    - Numbers must fit in a signed 32-bit int unless the type is `long` (also stay below 2^53 for JavaScript).
 7. **Reference solution**: LeetCode-style Python 3 (`class Solution` / the design class / `Codec`). `ListNode`, `TreeNode`, `Node`, `typing`, `collections`, `heapq`, `bisect`, `itertools`, `functools`, `math` are available. It must be correct and comfortably fast (the build prints its max time; stay under ~1/3 of `time_limit_ms`).
 8. Only create/edit your own module file. Do not change shared code (`lib/`, `cf.py`, `build.py`, scripts). If something you need is missing, report it.
+
+## CodeForge Originals (`originals*.py` modules)
+
+Modules named `originals.py` or `originals_<theme>.py` hold problems that exist only on CodeForge. They are exempt from rules 1-2 above (there is no dataset entry) and instead follow these rules:
+
+- **Genuinely new tasks.** Do not author a problem that is the same task as a LeetCode, NeetCode or well-known textbook problem under another name. Invent a new scenario *and* a new input/output task, so that nobody can look up the answer. Familiar techniques (two pointers, DP, BFS ...) are fine; copied tasks are not.
+- Slug: lowercase kebab-case, unique across `content/problemset/*.py` and not in `content/vendor/neetcode-problem-site-data.json`. Title in Title Case. Difficulty is *your* honest estimate; it is shown as "est." in the UI.
+- Everything else (signature conventions, checkers, tests, reference solutions, time limits) is unchanged.
