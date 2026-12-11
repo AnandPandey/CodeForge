@@ -17,6 +17,10 @@ import path from "node:path";
 
 const PORT = Number(process.env.JUDGE_PORT || 2358);
 const TOKEN = process.env.JUDGE_API_TOKEN || "";
+if (process.env.JUDGE_PRODUCTION === "1" && (TOKEN.length < 16 || TOKEN === "dev-judge-token-change-me")) {
+  console.error("[judge] refusing to start: JUDGE_PRODUCTION=1 requires a random JUDGE_API_TOKEN of at least 16 characters (not the development default).");
+  process.exit(1);
+}
 const SLOTS = Math.max(1, Math.min(8, Number(process.env.JUDGE_CONCURRENCY || 2)));
 const MAX_QUEUE = Number(process.env.JUDGE_MAX_QUEUE || 32);
 const SANDBOX_ROOT = process.env.JUDGE_SANDBOX_DIR || "/sandbox";
