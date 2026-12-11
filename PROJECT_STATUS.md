@@ -3,18 +3,18 @@
 _Last updated: 2026-12-11_
 
 ## Where things stand
-Phase 2 (catalog + NeetCode 150 judging + GitHub sync + shadcn/ui) is implemented and verified: lint, types, 112 unit tests, judge integration tests, production build, and 10/10 end-to-end tests (including the real-GitHub spec) pass on Next.js 16.5.1.
+Phase 2 (catalog + CodeForge 150 judging + GitHub sync + shadcn/ui) is implemented and verified: lint, types, 112 unit tests, judge integration tests, production build, and 10/10 end-to-end tests (including the real-GitHub spec) pass on Next.js 16.5.1.
 
 ## What exists
 **Platform (phase 1, merged):** auth (local or Supabase), roadmap, explorer, workspace (Monaco, 4 languages), sandboxed judge, HTML/ZIP contest importer with test management, contest archive, bookmarks, notes, submissions, dashboard, admin, Ctrl+K search, light/dark themes.
 
 **Phase 2:**
-- **Catalog**: 420 problems from NeetCode's public list (MIT; `content/vendor/`), facts only, NeetCode's difficulty kept verbatim and enforced by the content build. One `Problem` row per real problem (`leetcodeSlug` unique); Blind 75 / NeetCode 150 / practice list are `Collection`s.
-- **Judged content**: all 150 NeetCode 150 problems + 3 extra catalog problems + **150 CodeForge originals** = **303 problems, 3,535 tests**, original statements, reference solutions run on the real judge to produce expected outputs. 37 phase-1 originals that duplicated catalog problems were retired by the seed.
+- **Catalog**: 420 problems from NeetCode's public list (MIT; `content/vendor/`), facts only, NeetCode's difficulty kept verbatim and enforced by the content build. One `Problem` row per real problem (`leetcodeSlug` unique); Blind 75 / CodeForge 150 / practice list are `Collection`s.
+- **Judged content**: all 150 CodeForge 150 problems + 3 extra catalog problems + **150 CodeForge originals** = **303 problems, 3,535 tests**, original statements, reference solutions run on the real judge to produce expected outputs. 37 phase-1 originals that duplicated catalog problems were retired by the seed.
 - **Judge drivers** for Python/Java/C++/JS: arrays, `list<…>`, `char`, `uint32`, linked lists (cycles, random pointers), trees (+ node references), graph nodes, in-place `void`, design classes, codecs. Checkers: exact/structural JSON, order-insensitive, nested order-insensitive, special judges (palindrome, topological order, alien dictionary).
 - **Link-out problems** (no CodeForge tests): reference page, free alternative link for premium problems, self-reported progress (labeled), notes, bookmarks.
 - **Filters**: list, topic, difficulty, judged/link-out, source, status, bookmark; company filter appears when an admin has imported tags.
-- **Admin**: import collections (e.g. NeetCode 250 if the admin may use it) and company tags; both accept only existing problem slugs.
+- **Admin**: import collections (e.g. CodeForge 250 if the admin may use it) and company tags; both accept only existing problem slugs.
 - **GitHub sync** (docs/GITHUB.md): OAuth, AES-256-GCM encrypted token, create/select repo (private default), auto + manual sync, retry, status, disconnect + revoke.
 - **shadcn/ui**: `components.json`, `cn()`, Button, Input/Textarea/NativeSelect, Label, Badge, Progress, Tabs, Dialog, AlertDialog (promise-based confirm replaces `window.confirm`), DropdownMenu, Checkbox, Tooltip on Radix. `components/ui/form.tsx` is a compatibility layer so existing call sites keep working. Selects are native `<select>` styled like shadcn inputs (keeps form semantics and mobile behavior).
 
@@ -31,7 +31,7 @@ Phase 2 (catalog + NeetCode 150 judging + GitHub sync + shadcn/ui) is implemente
 
 ## Decisions
 - **Next.js 16.4.2 → 16.5.1** (with `eslint-config-next`): `next build` began failing with a security error because 7 moderate advisories (GHSA-mfr8-8qww-v76h and others, affecting 16.0.0–16.4.4) apply to 16.4.2; confirmed independently with `npm audit`. 16.5.1 is a non-major fix and the full gate suite passes on it. Other transitive advisories reported by `npm audit` (Prisma CLI tooling, cheerio, DOMPurify via Monaco, …) were not addressed here.
-- Catalog uses only factual metadata from an MIT dataset; statements are original. NeetCode 250 and company tags are not bundled (not in that dataset / proprietary).
+- Catalog uses only factual metadata from an MIT dataset; statements are original. CodeForge 250 and company tags are not bundled (not in that dataset / proprietary).
 - Difficulty: NeetCode's rating verbatim. Custom/imported problems default to an estimate flagged `difficultyEstimated` and shown as "est.".
 - Collections replace study-plan items; self-reported progress is allowed only for problems with no tests.
 - GitHub: one atomic commit per sync via the Git Data API; scope `repo`; GitHub App (finer-grained) was not used because the requirement was OAuth.

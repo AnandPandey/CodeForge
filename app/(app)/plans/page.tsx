@@ -25,7 +25,7 @@ export default async function PlansPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{plans.map((c, i) => <PlanCard key={c.id} c={c} index={i + 3} signedIn={Boolean(user)} />)}</div>
       </section>
       <p className="text-xs text-ink-muted">
-        List membership and difficulty come from NeetCode&apos;s public, MIT-licensed dataset. NeetCode 250 and company tags are not part of that dataset; an admin can import lists they are allowed to use.
+        List membership and difficulty ratings are compiled from NeetCode&apos;s public, MIT-licensed dataset. CodeForge 250 and company tags are not part of that dataset; an admin can import lists they are allowed to use.
       </p>
     </div>
   );

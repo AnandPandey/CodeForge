@@ -3,7 +3,7 @@
 A free, self-hostable coding practice platform in the spirit of NeetCode and LeetCode:
 
 - **CodeForge Originals**: 150 problems written for this platform (original tasks, statements and hidden tests, all judged),
-- a **DSA roadmap** (17 topics) and a **420-problem catalog** (NeetCode's public list: Blind 75, NeetCode 150 and the practice list) with NeetCode's difficulty ratings. **All 150 NeetCode 150 problems (plus a few extras) are judged here** with original statements and hidden tests; the rest link to the original problem and can be marked solved by hand;
+- a **DSA roadmap** (17 topics) and a **420-problem catalog** (NeetCode's public list: Blind 75, CodeForge 150 and the practice list) with NeetCode's difficulty ratings. **All 150 CodeForge 150 problems (plus a few extras) are judged here** with original statements and hidden tests; the rest link to the original problem and can be marked solved by hand;
 - a **real online judge** for **Python, Java, C++ and JavaScript**, running in a sandboxed Docker container;
 - an **importer for university contest problems**: upload `.html` / `.htm` pages (or a `.zip` with test files), review and correct what was extracted, add hidden tests, and solve them in the same workspace;
 - a Monaco **coding workspace**, lists and study plans (one record per problem, many lists), a contest archive, bookmarks, notes, submissions, progress tracking, Ctrl+K search, an admin panel, dark/light themes, and **GitHub solution sync** (OAuth, private repo by default, one commit per sync; see [docs/GITHUB.md](docs/GITHUB.md)).
@@ -103,9 +103,9 @@ Contests can be exported as a `.codeforge.json` package (including tests) and im
 
 `content/vendor/neetcode-problem-site-data.json` is NeetCode's public problem list from [neetcode-gh/leetcode](https://github.com/neetcode-gh/leetcode) (MIT, license in `content/vendor/`). From it CodeForge uses **only facts**: title, difficulty, pattern, list membership, and the LeetCode slug. **No statements are copied.** Difficulty is NeetCode's rating, verbatim, and the content build refuses a judged problem whose difficulty differs. Custom/imported problems get an estimated difficulty that is marked "est.".
 
-- **One record per problem.** Blind 75, NeetCode 150 and the practice list are *collections* that reference problems, so a problem in several lists is still one row with one progress state.
+- **One record per problem.** Blind 75, CodeForge 150 and the practice list are *collections* that reference problems, so a problem in several lists is still one row with one progress state.
 - **Judged vs link-out.** Problems with CodeForge tests open the full workspace. Others show a reference page (link to the original, a free LintCode link for LeetCode-premium ones, notes, bookmark) and can be marked solved by hand; that progress is labeled "self-reported".
-- **Not bundled:** NeetCode 250 membership (not in the MIT dataset) and company tags (LeetCode's are proprietary). Admins can import both from the Admin page if they have the right to use that data; the Company filter appears once tags exist.
+- **Not bundled:** CodeForge 250 membership (not in the MIT dataset) and company tags (LeetCode's are proprietary). Admins can import both from the Admin page if they have the right to use that data; the Company filter appears once tags exist.
 
 ## Authoring judged problems
 

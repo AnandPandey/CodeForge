@@ -109,30 +109,30 @@ async function main() {
     {
       slug: "blind-75",
       name: "Blind 75",
-      description: "The well-known 75-problem interview list. Membership and difficulty come from NeetCode's public dataset.",
+      description: "The well-known 75-problem interview list.",
       items: catalog.filter((e) => e.blind75).map((e) => ({ slug: e.slug, section: e.pattern })),
       fromDataset: true,
     },
     {
       slug: "neetcode-150",
-      name: "NeetCode 150",
+      name: "CodeForge 150",
       description: "Blind 75 plus 75 more problems, grouped by pattern. Every problem in this list is judged on CodeForge with hidden tests.",
       items: catalog.filter((e) => e.neetcode150).map((e) => ({ slug: e.slug, section: e.pattern })),
       fromDataset: true,
     },
     {
       slug: "neetcode-all",
-      name: "NeetCode Practice List",
+      name: "CodeForge Practice List",
       description:
-        "Every DSA problem on NeetCode's public practice list, grouped by pattern. Problems without CodeForge tests link to the original and can be marked solved by hand.",
+        "Every DSA problem in the CodeForge practice list, grouped by pattern. Problems without CodeForge tests link to the original and can be marked solved by hand.",
       items: catalog.map((e) => ({ slug: e.slug, section: e.pattern })),
       fromDataset: true,
     },
     {
       slug: "neetcode-250",
-      name: "NeetCode 250",
+      name: "CodeForge 250",
       description:
-        "NeetCode 250 membership is not part of NeetCode's MIT-licensed dataset, so it is not bundled. An admin can import a list they are allowed to use from the Admin page.",
+        "CodeForge 250 is not bundled: its membership is not part of the public, MIT-licensed dataset the other lists are compiled from. An admin can import a list they are allowed to use from the Admin page.",
       items: [],
       fromDataset: false,
       adminManaged: true,
@@ -140,7 +140,7 @@ async function main() {
     {
       slug: "codeforge-originals",
       name: "CodeForge Originals",
-      description: "Problems written for CodeForge that are not part of the NeetCode lists.",
+      description: "Problems written for CodeForge that are not part of the other lists.",
       items: originals.map((p) => ({ slug: p.slug, section: "Originals" })),
       fromDataset: false,
     },
