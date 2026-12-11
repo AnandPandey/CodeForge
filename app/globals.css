@@ -37,6 +37,14 @@
   --color-critical: #d64545;
 
   --color-editor: #141413;
+
+  /* Semantic highlight palette for statements (each color means one thing). */
+  --color-hl-num: #e5a43b;   /* numbers, limits, requirements ("at most", "exactly") */
+  --color-hl-var: #b9a2ff;   /* variables and identifiers */
+  --color-hl-str: #5fcf9c;   /* strings, outputs */
+  --color-hl-kw: #f08aa3;    /* literals: true / false / null */
+  --color-hl-cplx: #4fd1c5;  /* complexity: O(n) */
+  --color-hl-not: #f27d7d;   /* prohibitions ("do not", "never") */
 }
 
 @theme inline {
@@ -66,6 +74,15 @@
   --color-serious: #c2552b;
   --color-critical: #c22f2f;
   --color-editor: #ffffff;
+  --color-easy: #0d7d58;
+  --color-medium: #946300;
+  --color-hard: #c23838;
+  --color-hl-num: #9a5d00;
+  --color-hl-var: #6a49d6;
+  --color-hl-str: #0f7a56;
+  --color-hl-kw: #c2305a;
+  --color-hl-cplx: #0b7f77;
+  --color-hl-not: #c22f2f;
 }
 
 body {
@@ -124,3 +141,58 @@ body {
 .prose-cf blockquote { border-left: 3px solid var(--color-line-strong); padding-left: 0.75rem; color: var(--color-ink-muted); }
 .prose-cf strong { color: var(--color-ink); }
 .prose-cf .katex { font-size: 1.02em; }
+
+/* ---- Statement highlighting -------------------------------------------- */
+/* Attention words inserted by lib/markdown-attention.ts */
+.prose-cf mark {
+  background: transparent;
+  color: inherit;
+  border-radius: 4px;
+  padding: 0.02em 0.28em;
+  font-weight: 600;
+}
+.prose-cf mark.hl-must { color: var(--color-hl-num); background: color-mix(in srgb, var(--color-hl-num) 14%, transparent); }
+.prose-cf mark.hl-not { color: var(--color-hl-not); background: color-mix(in srgb, var(--color-hl-not) 13%, transparent); }
+.prose-cf mark.hl-data { color: var(--color-hl-var); background: color-mix(in srgb, var(--color-hl-var) 13%, transparent); }
+.prose-cf mark.hl-ret { color: var(--color-accent-strong); background: var(--color-accent-track); }
+.prose-cf mark.hl-cplx {
+  color: var(--color-hl-cplx);
+  background: color-mix(in srgb, var(--color-hl-cplx) 14%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+/* Tokens inside inline code */
+.tok-num { color: var(--color-hl-num); }
+.tok-var { color: var(--color-hl-var); }
+.tok-str { color: var(--color-hl-str); }
+.tok-kw { color: var(--color-hl-kw); }
+.tok-op { color: var(--color-ink-muted); }
+.prose-cf code.code-cplx { color: var(--color-hl-cplx); background: color-mix(in srgb, var(--color-hl-cplx) 14%, transparent); }
+.prose-cf strong { color: var(--color-ink); font-weight: 650; }
+
+/* Tone classes: one hue per section kind (set --tone, reuse everywhere). */
+.tone-accent { --tone: var(--color-accent-strong); }
+.tone-in { --tone: var(--color-accent-strong); }
+.tone-out { --tone: var(--color-hl-str); }
+.tone-example { --tone: var(--color-hl-var); }
+.tone-limits { --tone: var(--color-hl-num); }
+.tone-related { --tone: var(--color-hl-cplx); }
+.tone-hint { --tone: var(--color-hl-num); }
+.tone-chip { color: var(--tone); background: color-mix(in srgb, var(--tone) 15%, transparent); }
+.tone-text { color: var(--tone); }
+.tone-edge { border-left: 3px solid var(--tone); }
+.tone-card { border: 1px solid color-mix(in srgb, var(--tone) 28%, var(--color-line)); background: color-mix(in srgb, var(--tone) 6%, transparent); }
+
+/* Constraints read as a scannable list: tinted bullets, roomier rows. */
+.prose-cf.constraints ul { list-style: none; padding-left: 0; display: grid; gap: 0.4rem; }
+.prose-cf.constraints li { position: relative; padding-left: 1.1rem; margin: 0; }
+.prose-cf.constraints li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.7em;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 9999px;
+  background: var(--color-hl-num);
+}

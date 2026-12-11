@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Cpu, ExternalLink, Pencil, TriangleAlert } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, ArrowUpRight, Braces, Clock, Cpu, ExternalLink, FlaskConical, Lightbulb, Link2, Pencil, Ruler, TriangleAlert } from "lucide-react";
 import { isClassSig, isRoundtripSig, type Param, type ProblemSig } from "@/lib/judge/spec";
 import type { ProblemDetail } from "@/lib/problems";
 import type { Difficulty } from "@/app/generated/prisma/enums";
@@ -10,12 +10,32 @@ import { BookmarkButton } from "@/components/problems/bookmark-button";
 
 type Example = { input: string; output: string; explanation?: string };
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+type Tone = "accent" | "in" | "out" | "example" | "limits" | "related" | "hint";
+
+/** Section with a tinted icon chip: each kind of information keeps one color across the page. */
+function Section({ title, icon: Icon, tone = "accent", children }: { title: string; icon?: React.ComponentType<{ className?: string }>; tone?: Tone; children: React.ReactNode }) {
   return (
-    <section className="space-y-2">
-      <h2 className="text-sm font-semibold text-ink">{title}</h2>
+    <section className={`space-y-3 tone-${tone}`}>
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+        {Icon && (
+          <span className="tone-chip inline-flex size-6 items-center justify-center rounded-md">
+            <Icon className="size-3.5" aria-hidden />
+          </span>
+        )}
+        {title}
+      </h2>
       {children}
     </section>
+  );
+}
+
+/** A labelled sample block with a colored edge (blue = input, green = output). */
+function IoBlock({ label, tone, children }: { label: string; tone: "in" | "out"; children: string }) {
+  return (
+    <div className={`tone-${tone}`}>
+      <p className="tone-text mb-1 text-[11px] font-semibold tracking-wider uppercase">{label}</p>
+      <pre className={`${pre} tone-edge`}>{children}</pre>
+    </div>
   );
 }
 
@@ -93,10 +113,10 @@ export function ProblemStatement({
         </div>
       )}
 
-      <Markdown>{problem.statement}</Markdown>
+      <Markdown highlight>{problem.statement}</Markdown>
 
       {problem.mode === "FUNCTION" && spec && (
-        <Section title={isClassSig(spec) ? "Class" : isRoundtripSig(spec) ? "Codec" : "Function"}>
+        <Section title={isClassSig(spec) ? "Class" : isRoundtripSig(spec) ? "Codec" : "Function"} icon={Braces} tone="accent">
           <p className="text-xs text-ink-muted">
             {isClassSig(spec)
               ? "Implement this class. The judge calls the operations in the order the test lists them."
@@ -108,39 +128,44 @@ export function ProblemStatement({
           <pre className={pre}>{signatureText(spec)}</pre>
         </Section>
       )}
-      {problem.inputFormat && <Section title="Input"><Markdown>{problem.inputFormat}</Markdown></Section>}
-      {problem.outputFormat && <Section title="Output"><Markdown>{problem.outputFormat}</Markdown></Section>}
+      {problem.inputFormat && <Section title="Input" icon={ArrowDownToLine} tone="in"><Markdown highlight>{problem.inputFormat}</Markdown></Section>}
+      {problem.outputFormat && <Section title="Output" icon={ArrowUpFromLine} tone="out"><Markdown highlight>{problem.outputFormat}</Markdown></Section>}
 
       {examples.map((ex, i) => (
-        <Section key={i} title={`Example ${i + 1}`}>
-          <div className="space-y-2">
-            <div>
-              <p className="mb-1 text-xs text-ink-muted">Input</p>
-              <pre className={pre}>{ex.input}</pre>
-            </div>
-            <div>
-              <p className="mb-1 text-xs text-ink-muted">Output</p>
-              <pre className={pre}>{ex.output}</pre>
-            </div>
+        <Section key={i} title={`Example ${i + 1}`} icon={FlaskConical} tone="example">
+          <div className="space-y-3">
+            <IoBlock label="Input" tone="in">{ex.input}</IoBlock>
+            <IoBlock label="Output" tone="out">{ex.output}</IoBlock>
             {ex.explanation && (
-              <div className="text-sm text-ink-2">
-                <span className="text-xs text-ink-muted">Explanation</span>
-                <Markdown>{ex.explanation}</Markdown>
+              <div className="tone-hint tone-card flex gap-2.5 rounded-lg p-3">
+                <Lightbulb className="tone-text mt-0.5 size-4 shrink-0" aria-hidden />
+                <div className="min-w-0 text-sm">
+                  <p className="tone-text mb-0.5 text-[11px] font-semibold tracking-wider uppercase">Explanation</p>
+                  <Markdown highlight>{ex.explanation}</Markdown>
+                </div>
               </div>
             )}
           </div>
         </Section>
       ))}
 
-      {problem.constraints && <Section title="Constraints"><Markdown>{problem.constraints}</Markdown></Section>}
+      {problem.constraints && <Section title="Constraints" icon={Ruler} tone="limits"><Markdown highlight className="constraints">{problem.constraints}</Markdown></Section>}
 
       {related.length > 0 && (
-        <Section title="Related problems">
-          <ul className="space-y-1.5">
+        <Section title="Related problems" icon={Link2} tone="related">
+          <ul className="space-y-2">
             {related.map((r) => (
-              <li key={r.slug} className="flex items-center justify-between gap-3 text-sm">
-                <Link href={`/problems/${r.slug}`} className="text-ink-2 hover:text-accent">{r.title}</Link>
-                <DifficultyBadge difficulty={r.difficulty} />
+              <li key={r.slug}>
+                <Link
+                  href={`/problems/${r.slug}`}
+                  className="group flex items-center justify-between gap-4 rounded-lg border border-line bg-surface px-3.5 py-2.5 transition-colors hover:border-line-strong hover:bg-surface-2"
+                >
+                  <span className="min-w-0 text-sm leading-snug font-medium text-ink group-hover:text-accent-strong">{r.title}</span>
+                  <span className="flex shrink-0 items-center gap-2">
+                    <DifficultyBadge difficulty={r.difficulty} />
+                    <ArrowUpRight className="size-3.5 text-ink-muted opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -155,22 +180,22 @@ export function EditorialPanel({ hints, editorial }: { hints: string[]; editoria
   return (
     <div className="space-y-6 p-5">
       {hints.length > 0 && (
-        <Section title="Hints">
+        <Section title="Hints" icon={Lightbulb} tone="hint">
           <div className="space-y-2">
             {hints.map((h, i) => (
               <details key={i} className="rounded-lg border border-line px-3 py-2">
                 <summary className="cursor-pointer text-sm text-ink-2">Hint {i + 1}</summary>
-                <div className="pt-2"><Markdown>{h}</Markdown></div>
+                <div className="pt-2"><Markdown highlight>{h}</Markdown></div>
               </details>
             ))}
           </div>
         </Section>
       )}
       {editorial && (
-        <Section title="Editorial">
+        <Section title="Editorial" icon={Braces} tone="accent">
           <details className="rounded-lg border border-line px-3 py-2">
             <summary className="cursor-pointer text-sm text-ink-2">Reveal the approach</summary>
-            <div className="pt-2"><Markdown>{editorial}</Markdown></div>
+            <div className="pt-2"><Markdown highlight>{editorial}</Markdown></div>
           </details>
         </Section>
       )}
