@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { loadCatalog, PATTERN_TOPICS, referenceStatement } from "@/content/catalog";
 import { TOPICS } from "@/content/topics";
-import { PLANS } from "@/content/plans";
+import { readFileSync } from "node:fs";
+import { PLANS, PLAN_META } from "@/content/plans";
 
 const catalog = loadCatalog();
 
@@ -41,9 +42,26 @@ describe("problem catalog (NeetCode dataset)", () => {
   });
 });
 
+const judged: { slug: string; difficulty: string; origin: string }[] = JSON.parse(readFileSync("content/judged-index.json", "utf8"));
+
 describe("study plans", () => {
-  it("only reference problems that exist in the catalog or originals", () => {
-    const slugs = new Set([...catalog.map((e) => e.slug), "tree-diameter", "prefix-counter", "cheapest-network", "tree-height"]);
-    for (const plan of PLANS) for (const it of plan.items) expect(slugs.has(it.slug), `${plan.slug}: ${it.slug}`).toBe(true);
+  const known = new Set([...catalog.map((e) => e.slug), ...judged.map((j) => j.slug)]);
+  it("only reference problems that exist in the catalog or the judged originals", () => {
+    for (const plan of PLANS) for (const it of plan.items) expect(known.has(it.slug), `${plan.slug}: ${it.slug}`).toBe(true);
+  });
+  it("list each problem once per plan and are big enough to be worth following", () => {
+    for (const plan of PLANS) {
+      const slugs = plan.items.map((i) => i.slug);
+      expect(new Set(slugs).size, `${plan.slug} has duplicates`).toBe(slugs.length);
+      expect(slugs.length, plan.slug).toBeGreaterThanOrEqual(15);
+    }
+  });
+  it("have presentation info (level, duration) and unique slugs", () => {
+    expect(new Set(PLANS.map((p) => p.slug)).size).toBe(PLANS.length);
+    for (const plan of PLANS) expect(PLAN_META[plan.slug], plan.slug).toBeDefined();
+    for (const slug of Object.keys(PLAN_META)) expect(PLANS.some((p) => p.slug === slug), `meta for unknown plan ${slug}`).toBe(true);
+  });
+  it("judged index has unique slugs", () => {
+    expect(new Set(judged.map((j) => j.slug)).size).toBe(judged.length);
   });
 });
