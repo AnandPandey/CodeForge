@@ -237,8 +237,27 @@ export function validateSigInput(sig: ProblemSig, input: string): string | null 
   return null;
 }
 
+/**
+ * Words that are keywords in at least one supported language. A function, method,
+ * class or parameter with one of these names would not compile in that language's
+ * starter code (e.g. `register` in C++), so signatures may not use them.
+ */
+export const RESERVED_NAMES: ReadonlySet<string> = new Set(
+  (
+    // C++
+    "alignas alignof and and_eq asm auto bitand bitor bool break case catch char class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq " +
+    // Java
+    "abstract assert boolean byte extends final finally implements import instanceof interface native null package strictfp super synchronized throws transient var " +
+    // JavaScript
+    "await debugger delete export function in let of typeof with yield arguments eval undefined " +
+    // Python
+    "as async def del elif except from global is lambda nonlocal pass raise None True False"
+  ).split(" "),
+);
+
 export function validateSig(sig: ProblemSig): string | null {
-  const ident = /^[A-Za-z_][A-Za-z0-9_]*$/;
+  const plain = /^[A-Za-z_][A-Za-z0-9_]*$/;
+  const ident = { test: (n: string) => plain.test(n) && !RESERVED_NAMES.has(n) };
   const checkParams = (ps: Param[]) => {
     for (const p of ps) {
       if (!ident.test(p.name)) return `Invalid parameter name "${p.name}"`;
