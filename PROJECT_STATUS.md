@@ -39,12 +39,11 @@ Phase 2 (catalog + NeetCode 150 judging + GitHub sync + shadcn/ui) is implemente
 
 ## Known limitations / not done
 - **The browser OAuth redirect to github.com is untested** (needs a registered OAuth App and a human). Callback state check and code exchange are unit-tested; try the flow once by hand.
-- A throwaway private repo `AnandPandey/codeforge-sync-test-mxi3haz4` was created for live testing; deleting it needs the `delete_repo` scope, so it must be deleted manually.
 - Design problems have lowered call limits (e.g. 2·10^4 operations); some binary-search problems accept O(n) solutions as LeetCode does (O(log n) is stated, not enforced).
 - Retiring superseded curated problems on seed deletes users' progress on them (acceptable here; note for deployed instances).
 - Supabase Auth path is implemented but untested against a live project. No SMTP in local mode. No code-format button. Light theme verified via computed styles only. Not deployed.
 
 ## Next tasks
-1. Register a GitHub OAuth App and try the connect flow by hand; delete the test repo.
+1. Register a GitHub OAuth App and try the connect flow by hand.
 2. Review the remaining `npm audit` advisories (mostly dev tooling).
 3. Run a full-page visual pass of the pages touched by the shadcn migration.
