@@ -1,5 +1,15 @@
 # CodeForge
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-codeforge--coding.vercel.app-3b82f6?style=for-the-badge&logo=vercel)](https://codeforge-coding.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-AnandPandey%2FCodeForge-181717?style=for-the-badge&logo=github)](https://github.com/AnandPandey/CodeForge)
+
+**Live:** https://codeforge-coding.vercel.app/ ·
+[Roadmap](https://codeforge-coding.vercel.app/roadmap) ·
+[Problems](https://codeforge-coding.vercel.app/problems) ·
+[Sign up](https://codeforge-coding.vercel.app/signup)
+
+![CodeForge landing page](linkedin-post/images/01-landing.png)
+
 A free, self-hostable coding practice platform in the spirit of NeetCode and LeetCode:
 
 - **CodeForge Originals**: 150 problems written for this platform (original tasks, statements and hidden tests, all judged),
@@ -11,6 +21,13 @@ A free, self-hostable coding practice platform in the spirit of NeetCode and Lee
 Everything runs locally with Docker Compose. No paid APIs, no credit card.
 
 > The original statements are written for CodeForge. Where a problem practices the same idea as a well-known public problem, it links to it for further study.
+
+## Screenshots
+
+| Problem workspace | Features |
+| --- | --- |
+| ![Workspace](linkedin-post/images/05-problem-workspace.png) | ![Features](linkedin-post/images/02-landing-features.png) |
+| ![Roadmap](linkedin-post/images/04-roadmap.png) | ![Problems](linkedin-post/images/03-problems.png) |
 
 ---
 
