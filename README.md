@@ -55,6 +55,30 @@ There is no free SMTP by default. Verification and password-reset links are **pr
 
 ---
 
+## Deploy your own
+
+CodeForge has three parts: the **Next.js app**, **PostgreSQL**, and the **judge**. The live demo runs the app on Vercel and the database on Supabase; the judge needs a long-running Docker host, so it cannot run on Vercel.
+
+| Part | Where | Cost |
+| --- | --- | --- |
+| App | [Vercel](https://vercel.com) (Hobby) | Free |
+| Database | [Supabase](https://supabase.com) Postgres | Free tier |
+| Judge | Any Docker host (your PC + Cloudflare Tunnel, Oracle Always Free VM, or a small VPS) | Free to a few USD/month |
+
+1. **Fork and clone** this repo.
+2. **Database:** create a Supabase project, copy the pooled connection string into `DATABASE_URL` and the direct one into `DIRECT_URL`, then run `npx prisma migrate deploy` and `npm run db:seed`. Run `supabase/rls.sql` in the SQL editor.
+3. **Judge:** on your Docker host run
+   ```bash
+   JUDGE_API_TOKEN=$(openssl rand -hex 32) docker compose up -d judge
+   ```
+   and put it behind HTTPS (Caddy or Cloudflare). Never expose it without the token.
+4. **App:** import the repo in Vercel and set `APP_URL`, `DATABASE_URL`, `DIRECT_URL`, `AUTH_PROVIDER`, `ADMIN_EMAILS`, `JUDGE_URL` and the same `JUDGE_API_TOKEN` (see `.env.example`). Build command: `npm run build`.
+5. **Check:** open `https://YOUR-APP/api/health`; it should report the database and judge as `ok`.
+
+The app refuses to start in production with weak defaults (short judge token, default admin email, dev database password). Full details, limits and troubleshooting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+---
+
 ## Scripts
 
 | Command | What it does |
