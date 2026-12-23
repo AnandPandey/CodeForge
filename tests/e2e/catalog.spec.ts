@@ -30,10 +30,10 @@ test("explorer filters by list and judging, and link-out problems explain themse
   await page.goto("/problems?list=blind-75&judged=true");
   await expect(page.getByRole("link", { name: "Two Sum", exact: true })).toBeVisible();
   // A catalog problem without CodeForge tests opens a reference page, not an editor.
-  await page.goto("/problems/majority-element");
-  await expect(page.getByRole("heading", { name: "Majority Element" })).toBeVisible();
+  await page.goto("/problems/length-of-last-word");
+  await expect(page.getByRole("heading", { name: "Length of Last Word" })).toBeVisible();
   await expect(page.getByText(/cannot be run or judged/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Open the original problem" })).toHaveAttribute("href", /leetcode\.com\/problems\/majority-element/);
+  await expect(page.getByRole("link", { name: "Open the original problem" })).toHaveAttribute("href", /leetcode\.com\/problems\/length-of-last-word/);
   await expect(page.locator(".monaco-editor")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Submit" })).toHaveCount(0);
 

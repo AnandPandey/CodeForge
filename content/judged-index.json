@@ -10,6 +10,16 @@
   "module": "nc150_arrays_window_stack"
  },
  {
+  "slug": "4sum",
+  "title": "4Sum",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "add-two-numbers",
   "title": "Add Two Numbers",
   "difficulty": "MEDIUM",
@@ -39,6 +49,16 @@
   ],
   "origin": "original",
   "module": "originals_b2_arrays_stack"
+ },
+ {
+  "slug": "asteroid-collision",
+  "title": "Asteroid Collision",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "autosuggest-most-used-word",
@@ -143,6 +163,16 @@
   "module": "nc150_arrays_window_stack"
  },
  {
+  "slug": "best-time-to-buy-and-sell-stock-ii",
+  "title": "Best Time to Buy and Sell Stock II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
   "title": "Best Time to Buy and Sell Stock with Cooldown",
   "difficulty": "MEDIUM",
@@ -193,6 +223,16 @@
   "module": "nc150_trees"
  },
  {
+  "slug": "binary-tree-zigzag-level-order-traversal",
+  "title": "Binary Tree Zigzag Level Order Traversal",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b3_lists_trees"
+ },
+ {
   "slug": "bit-transition-counts",
   "title": "Bit Transition Counts",
   "difficulty": "EASY",
@@ -221,6 +261,16 @@
   ],
   "origin": "original",
   "module": "originals_search_lists"
+ },
+ {
+  "slug": "boats-to-save-people",
+  "title": "Boats to Save People",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
  },
  {
   "slug": "bookend-subarrays",
@@ -307,6 +357,26 @@
   "module": "originals_arrays_pointers"
  },
  {
+  "slug": "candy",
+  "title": "Candy",
+  "difficulty": "HARD",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
+ },
+ {
+  "slug": "capacity-to-ship-packages-within-d-days",
+  "title": "Capacity to Ship Packages Within D Days",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
+ },
+ {
   "slug": "car-fleet",
   "title": "Car Fleet",
   "difficulty": "MEDIUM",
@@ -315,6 +385,16 @@
   ],
   "origin": "catalog",
   "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "car-pooling",
+  "title": "Car Pooling",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "heap"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "chain-lamp-resets",
@@ -479,6 +559,26 @@
   "module": "nc150_heap_backtracking_intervals"
  },
  {
+  "slug": "combinations",
+  "title": "Combinations",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b4_graphs_dp"
+ },
+ {
+  "slug": "construct-binary-tree-from-inorder-and-postorder-traversal",
+  "title": "Construct Binary Tree from Inorder and Postorder Traversal",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b3_lists_trees"
+ },
+ {
   "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
   "title": "Construct Binary Tree from Preorder and Inorder Traversal",
   "difficulty": "MEDIUM",
@@ -610,6 +710,16 @@
   ],
   "origin": "catalog",
   "module": "nc150_arrays_window_stack"
+ },
+ {
+  "slug": "decode-string",
+  "title": "Decode String",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "decode-ways",
@@ -886,6 +996,16 @@
   "module": "originals_heap_backtracking"
  },
  {
+  "slug": "find-all-anagrams-in-a-string",
+  "title": "Find All Anagrams in a String",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "find-first-and-last-position-of-element-in-sorted-array",
   "title": "Find First and Last Position of Element in Sorted Array",
   "difficulty": "MEDIUM",
@@ -916,6 +1036,16 @@
   "module": "nc150_binsearch_lists"
  },
  {
+  "slug": "find-pivot-index",
+  "title": "Find Pivot Index",
+  "difficulty": "EASY",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "find-the-duplicate-number",
   "title": "Find the Duplicate Number",
   "difficulty": "MEDIUM",
@@ -927,6 +1057,16 @@
   "module": "nc150_binsearch_lists"
  },
  {
+  "slug": "first-missing-positive",
+  "title": "First Missing Positive",
+  "difficulty": "HARD",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "folded-message-kth-letter",
   "title": "Folded Message Kth Letter",
   "difficulty": "MEDIUM",
@@ -935,6 +1075,16 @@
   ],
   "origin": "original",
   "module": "originals_window_stack"
+ },
+ {
+  "slug": "frequency-of-the-most-frequent-element",
+  "title": "Frequency of the Most Frequent Element",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "frequency-regroup-list",
@@ -955,6 +1105,16 @@
   ],
   "origin": "original",
   "module": "originals_b2_search_trees"
+ },
+ {
+  "slug": "fruit-into-baskets",
+  "title": "Fruit into Basket",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "gas-station",
@@ -1100,6 +1260,17 @@
   "module": "nc150_dp"
  },
  {
+  "slug": "house-robber-iii",
+  "title": "House Robber III",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "trees",
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b3_lists_trees"
+ },
+ {
   "slug": "hummed-tune-stretch",
   "title": "Hummed Tune Stretch",
   "difficulty": "MEDIUM",
@@ -1130,6 +1301,16 @@
   "module": "nc150_heap_backtracking_intervals"
  },
  {
+  "slug": "integer-to-roman",
+  "title": "Integer to Roman",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "interleaving-string",
   "title": "Interleaving String",
   "difficulty": "MEDIUM",
@@ -1148,6 +1329,16 @@
   ],
   "origin": "catalog",
   "module": "nc150_trees"
+ },
+ {
+  "slug": "is-graph-bipartite",
+  "title": "Is Graph Bipartite?",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b4_graphs_dp"
  },
  {
   "slug": "jump-game",
@@ -1258,6 +1449,16 @@
   ],
   "origin": "original",
   "module": "originals_graphs"
+ },
+ {
+  "slug": "largest-number",
+  "title": "Largest Number",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
  },
  {
   "slug": "largest-rectangle-in-histogram",
@@ -1393,6 +1594,16 @@
   "module": "nc150_dp"
  },
  {
+  "slug": "longest-palindromic-subsequence",
+  "title": "Longest Palindromic Subsequence",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b4_graphs_dp"
+ },
+ {
   "slug": "longest-palindromic-substring",
   "title": "Longest Palindromic Substring",
   "difficulty": "MEDIUM",
@@ -1465,6 +1676,16 @@
   "module": "originals_window_stack"
  },
  {
+  "slug": "majority-element",
+  "title": "Majority Element",
+  "difficulty": "EASY",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "majority-switch-mask",
   "title": "Majority Switch Mask",
   "difficulty": "EASY",
@@ -1503,6 +1724,16 @@
   ],
   "origin": "catalog",
   "module": "extras_neetcode"
+ },
+ {
+  "slug": "maximal-square",
+  "title": "Maximal Square",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b4_graphs_dp"
  },
  {
   "slug": "maximum-depth-of-binary-tree",
@@ -1588,6 +1819,16 @@
   "module": "nc150_binsearch_lists"
  },
  {
+  "slug": "merge-sorted-array",
+  "title": "Merge Sorted Array",
+  "difficulty": "EASY",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "merge-triplets-to-form-target-triplet",
   "title": "Merge Triplets to Form Target Triplet",
   "difficulty": "MEDIUM",
@@ -1606,6 +1847,16 @@
   ],
   "origin": "catalog",
   "module": "nc150_binsearch_lists"
+ },
+ {
+  "slug": "middle-of-the-linked-list",
+  "title": "Middle of the Linked List",
+  "difficulty": "EASY",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b3_lists_trees"
  },
  {
   "slug": "min-cost-climbing-stairs",
@@ -1649,6 +1900,16 @@
   "module": "nc150_heap_backtracking_intervals"
  },
  {
+  "slug": "minimum-path-sum",
+  "title": "Minimum Path Sum",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b4_graphs_dp"
+ },
+ {
   "slug": "minimum-seed-posts",
   "title": "Minimum Seed Posts",
   "difficulty": "MEDIUM",
@@ -1658,6 +1919,16 @@
   ],
   "origin": "original",
   "module": "originals_graphs"
+ },
+ {
+  "slug": "minimum-size-subarray-sum",
+  "title": "Minimum Size Subarray Sum",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "sliding-window"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "minimum-window-substring",
@@ -1699,6 +1970,16 @@
   ],
   "origin": "original",
   "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "move-zeroes",
+  "title": "Move Zeroes",
+  "difficulty": "EASY",
+  "topics": [
+   "two-pointers"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
  },
  {
   "slug": "multiply-strings",
@@ -1832,6 +2113,16 @@
   "module": "originals_dp_greedy"
  },
  {
+  "slug": "open-the-lock",
+  "title": "Open the Lock",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b4_graphs_dp"
+ },
+ {
   "slug": "ordered-depot-tour",
   "title": "Ordered Depot Tour",
   "difficulty": "HARD",
@@ -1935,6 +2226,16 @@
   "module": "nc150_greedy_math_bits"
  },
  {
+  "slug": "path-sum",
+  "title": "Path Sum",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b3_lists_trees"
+ },
+ {
   "slug": "peak-values-list",
   "title": "Peak Values List",
   "difficulty": "EASY",
@@ -1943,6 +2244,16 @@
   ],
   "origin": "original",
   "module": "originals_search_lists"
+ },
+ {
+  "slug": "perfect-squares",
+  "title": "Perfect Squares",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "dynamic-programming"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b4_graphs_dp"
  },
  {
   "slug": "permutation-in-string",
@@ -1963,6 +2274,16 @@
   ],
   "origin": "catalog",
   "module": "nc150_heap_backtracking_intervals"
+ },
+ {
+  "slug": "permutations-ii",
+  "title": "Permutations II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "backtracking"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b4_graphs_dp"
  },
  {
   "slug": "plank-floor-tilings",
@@ -2137,6 +2458,16 @@
   "module": "nc150_dp"
  },
  {
+  "slug": "remove-k-digits",
+  "title": "Remove K Digits",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
+ },
+ {
   "slug": "remove-nth-node-from-end-of-list",
   "title": "Remove Nth Node From End of List",
   "difficulty": "MEDIUM",
@@ -2217,6 +2548,16 @@
   ],
   "origin": "catalog",
   "module": "nc150_core"
+ },
+ {
+  "slug": "reverse-linked-list-ii",
+  "title": "Reverse Linked List II",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b3_lists_trees"
  },
  {
   "slug": "reverse-nodes-in-k-group",
@@ -2301,6 +2642,16 @@
   "module": "originals_b2_search_trees"
  },
  {
+  "slug": "roman-to-integer",
+  "title": "Roman to Integer",
+  "difficulty": "EASY",
+  "topics": [
+   "math-geometry"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "rotate-image",
   "title": "Rotate Image",
   "difficulty": "MEDIUM",
@@ -2310,6 +2661,16 @@
   ],
   "origin": "catalog",
   "module": "nc150_greedy_math_bits"
+ },
+ {
+  "slug": "rotate-list",
+  "title": "Rotate List",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b3_lists_trees"
  },
  {
   "slug": "rotation-families",
@@ -2402,6 +2763,16 @@
   "module": "nc150_binsearch_lists"
  },
  {
+  "slug": "search-insert-position",
+  "title": "Search Insert Position",
+  "difficulty": "EASY",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
+ },
+ {
   "slug": "serialize-and-deserialize-binary-tree",
   "title": "Serialize and Deserialize Binary Tree",
   "difficulty": "HARD",
@@ -2452,6 +2823,26 @@
   ],
   "origin": "original",
   "module": "originals_dp_greedy"
+ },
+ {
+  "slug": "shortest-path-in-binary-matrix",
+  "title": "Shortest Path in Binary Matrix",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "graphs"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b4_graphs_dp"
+ },
+ {
+  "slug": "simplify-path",
+  "title": "Simplify Path",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "stack"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "single-number",
@@ -2514,6 +2905,26 @@
   "module": "originals_heap_backtracking"
  },
  {
+  "slug": "sort-colors",
+  "title": "Sort Colors",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
+  "slug": "sort-list",
+  "title": "Sort List",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "linked-list"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b3_lists_trees"
+ },
+ {
   "slug": "sorted-band-counts",
   "title": "Sorted Band Counts",
   "difficulty": "EASY",
@@ -2545,6 +2956,16 @@
   "module": "nc150_greedy_math_bits"
  },
  {
+  "slug": "split-array-largest-sum",
+  "title": "Split Array Largest Sum",
+  "difficulty": "HARD",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
+ },
+ {
   "slug": "sprinkler-min-radius",
   "title": "Sprinkler Minimum Radius",
   "difficulty": "MEDIUM",
@@ -2554,6 +2975,16 @@
   ],
   "origin": "original",
   "module": "originals_search_lists"
+ },
+ {
+  "slug": "sqrtx",
+  "title": "Sqrt(x)",
+  "difficulty": "EASY",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "stage-show-streak-limit",
@@ -2607,6 +3038,16 @@
   "module": "originals_b2_dp_misc"
  },
  {
+  "slug": "subarray-sum-equals-k",
+  "title": "Subarray Sum Equals K",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "arrays-hashing"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b1_arrays_math"
+ },
+ {
   "slug": "subsets",
   "title": "Subsets",
   "difficulty": "MEDIUM",
@@ -2646,6 +3087,16 @@
   ],
   "origin": "original",
   "module": "originals_trees_tries"
+ },
+ {
+  "slug": "successful-pairs-of-spells-and-potions",
+  "title": "Successful Pairs of Spells and Potions",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "sum-capped-gap-pairs",
@@ -2696,6 +3147,16 @@
   ],
   "origin": "catalog",
   "module": "nc150_graphs"
+ },
+ {
+  "slug": "symmetric-tree",
+  "title": "Symmetric Tree",
+  "difficulty": "EASY",
+  "topics": [
+   "trees"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b3_lists_trees"
  },
  {
   "slug": "tag-registry-hierarchy",
@@ -2882,6 +3343,16 @@
   ],
   "origin": "original",
   "module": "originals_heap_backtracking"
+ },
+ {
+  "slug": "two-city-scheduling",
+  "title": "Two City Scheduling",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "greedy"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_b2_search_stack"
  },
  {
   "slug": "two-sum",
