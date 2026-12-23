@@ -886,6 +886,16 @@
   "module": "originals_heap_backtracking"
  },
  {
+  "slug": "find-first-and-last-position-of-element-in-sorted-array",
+  "title": "Find First and Last Position of Element in Sorted Array",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "catalog",
+  "module": "extras_catalog_2"
+ },
+ {
   "slug": "find-median-from-data-stream",
   "title": "Find Median From Data Stream",
   "difficulty": "HARD",
@@ -2706,6 +2716,16 @@
   ],
   "origin": "original",
   "module": "originals_intervals_bits_math"
+ },
+ {
+  "slug": "target-frequency-in-sorted-array",
+  "title": "Target Frequency in a Sorted Array",
+  "difficulty": "MEDIUM",
+  "topics": [
+   "binary-search"
+  ],
+  "origin": "original",
+  "module": "originals_b3_target_frequency"
  },
  {
   "slug": "target-sum",
